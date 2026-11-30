@@ -4,8 +4,8 @@
     "slug": "scripting",
     "page": "benchmarks/scripting/",
     "category": "Runtime / language comparison",
-    "description": "Startup-sensitive snippets, sustained computation, and file/data workloads. Compare all participating languages with checked outputs and retained samples.",
-    "systems": "Nift + 6 runtimes",
+    "description": "Runtime 2.0 startup-sensitive snippets, sustained computation, collections and JSON construction with checked outputs and retained samples.",
+    "systems": "Nift + 8 runtimes",
     "workload": "15 workload families"
   },
   {
@@ -13,7 +13,7 @@
     "slug": "website-generator",
     "page": "benchmarks/website-generator/",
     "category": "Build systems / corpus scaling",
-    "description": "From 100 to 10,000 pages: full builds, Nift incremental and targeted builds, elapsed time, and memory\u2014with output equivalence and state boundaries attached.",
+    "description": "From 100 to 10,000 pages: full builds, Nift incremental builds, elapsed time and memory\u2014with output equivalence and state boundaries attached.",
     "systems": "Nift, Hugo, Astro, VitePress",
     "workload": "3 corpus sizes"
   },

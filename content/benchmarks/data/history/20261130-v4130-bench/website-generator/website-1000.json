@@ -1,0 +1,1502 @@
+{
+  "schema": 5,
+  "publishable": true,
+  "machine": {
+    "kernel": "6.8.0-149-generic",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 2000.000\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 4\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4000.00\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 2000.000\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 4\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4000.00\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 2000.000\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 2\ncpu cores\t: 4\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4000.00\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 2000.000\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 3\ncpu cores\t: 4\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4000.00\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\n",
+    "meminfo": "MemTotal:        8131776 kB\nMemFree:         5673420 kB\nMemAvailable:    7663188 kB\nBuffers:           76724 kB\nCached:          2058388 kB\nSwapCached:            0 kB\nActive:           216684 kB\nInactive:        1962848 kB\nActive(anon):      45396 kB\nInactive(anon):        0 kB\nActive(file):     171288 kB\nInactive(file):  1962848 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:        507900 kB\nSwapFree:         507900 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               676 kB\nWriteback:             0 kB\nAnonPages:         44452 kB\nMapped:            40272 kB\nShmem:               976 kB\nKReclaimable:     161116 kB\nSlab:             225476 kB\nSReclaimable:     161116 kB\nSUnreclaim:        64360 kB\nKernelStack:        2224 kB\nPageTables:         1796 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     4573788 kB\nCommitted_AS:     132032 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       16280 kB\nVmallocChunk:          0 kB\nPercpu:             2336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      106356 kB\nDirectMap2M:     4087808 kB\nDirectMap1G:     6291456 kB\n",
+    "cpu_affinity": [
+      0
+    ],
+    "python": "3.12.3",
+    "revision": "c8ebd809494e07c329fd006556d3c2afe6fcd66e",
+    "dirty": false,
+    "cache_policy": "OS caches uncontrolled; no machine-cold claim",
+    "rss_policy": "Linux wait4 waited-child high-water RSS; not aggregate process-tree RSS"
+  },
+  "pages": 1000,
+  "workload": "minimal generated HTML page throughput; not a real-site migration",
+  "notes": [
+    "Tool-native sources; VitePress custom minimal theme still hydrates client assets.",
+    "One CPU affinity recommended; Nift build threads=1; GOMAXPROCS=1.",
+    "Cold means entire fresh fixture; warm-full cleans output and retains internal build state.",
+    "VitePress also generates one 404 page; validated and disclosed, excluded from corpus count.",
+    "wait4 RSS not aggregate tree RSS; see measurement policy."
+  ],
+  "tools": {
+    "Nift": {
+      "version": "Nift v4.13.0",
+      "sha256": "c1fa47ecfded618b66c25e788ae02ad29e1ec4d5ae1024f6371eedbb2b1e0a71"
+    },
+    "Hugo": {
+      "version": "hugo v0.170.1-c8b03de9564cf846a3986e879727d638bb96ab33 linux/amd64 BuildDate=2026-11-17T16:38:13Z VendorInfo=gohugoio",
+      "sha256": "94cc3c468e7ed34b560fcb4c85eccc618f402cdbc4da606ecec54ef280bce3ef"
+    },
+    "Node.js": {
+      "version": "v24.22.3",
+      "sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "Astro": "7.4.13",
+    "VitePress": "1.6.4"
+  },
+  "jobs": [
+    {
+      "id": "Nift/application-cold",
+      "samples": [
+        {
+          "wall_ms": 357.1481,
+          "peak_rss_kib": 8684,
+          "cpu_ms": 351.759,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "82b36bcd5a25ed868c0d9475cf0a34d63c0add8ff73ca055f2f8476498b91358",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 333.832149,
+          "peak_rss_kib": 8500,
+          "cpu_ms": 329.326,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "60f7a5d7b0928718bc52bf39d8dfa42861929286e1f859b79718066ff9de9257",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 333.596884,
+          "peak_rss_kib": 8632,
+          "cpu_ms": 328.006,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "0dc9c2933f1ba056b17102d1de5aeca14c3498c2e981ebda46ee044742ee8500",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 326.820897,
+          "peak_rss_kib": 8552,
+          "cpu_ms": 322.277,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "3f0243d8daab2547d087700db881b523aa72efc04a6c04358d16c4fa205ab0ea",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 346.158157,
+          "peak_rss_kib": 8556,
+          "cpu_ms": 341.992,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "20b4fad332e15b6d514df75fe41c45549b289123e7274d7df86c667517594fb6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 327.306472,
+          "peak_rss_kib": 8688,
+          "cpu_ms": 321.822,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "c506b1c79adf8a7312240daef9e19750ca962108a58ed4803a9b32ecfe2978fb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "--all"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 333.596884,
+        "min_ms": 326.820897,
+        "max_ms": 346.158157,
+        "p90_ms": 341.2277538,
+        "p95_ms": 343.6929554,
+        "p99_ms": 345.66511668000004,
+        "median_peak_rss_kib": 8556
+      }
+    },
+    {
+      "id": "Hugo/application-cold",
+      "samples": [
+        {
+          "wall_ms": 323.867174,
+          "peak_rss_kib": 68224,
+          "cpu_ms": 323.186,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 350.861877,
+          "peak_rss_kib": 69632,
+          "cpu_ms": 350.249,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 334.004108,
+          "peak_rss_kib": 69632,
+          "cpu_ms": 333.448,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 317.682328,
+          "peak_rss_kib": 68224,
+          "cpu_ms": 317.109,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 320.238679,
+          "peak_rss_kib": 68480,
+          "cpu_ms": 319.698,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 354.458397,
+          "peak_rss_kib": 68864,
+          "cpu_ms": 352.488,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/.benchmark-tools/hugo",
+        "--quiet",
+        "--destination",
+        "public"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 334.004108,
+        "min_ms": 317.682328,
+        "max_ms": 354.458397,
+        "p90_ms": 353.019789,
+        "p95_ms": 353.73909299999997,
+        "p99_ms": 354.31453619999996,
+        "median_peak_rss_kib": 68864
+      }
+    },
+    {
+      "id": "Astro/application-cold",
+      "samples": [
+        {
+          "wall_ms": 6791.898764,
+          "peak_rss_kib": 539392,
+          "cpu_ms": 6779.173,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6027.210159,
+          "peak_rss_kib": 546900,
+          "cpu_ms": 6015.91,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6034.133236,
+          "peak_rss_kib": 548412,
+          "cpu_ms": 6024.547,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 5683.361018,
+          "peak_rss_kib": 545268,
+          "cpu_ms": 5674.584,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 5637.02862,
+          "peak_rss_kib": 549292,
+          "cpu_ms": 5626.693,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 5738.550968,
+          "peak_rss_kib": 565180,
+          "cpu_ms": 5728.943,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/node_modules/.bin/astro",
+        "build",
+        "--silent"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 5738.550968,
+        "min_ms": 5637.02862,
+        "max_ms": 6034.133236,
+        "p90_ms": 6031.3640052,
+        "p95_ms": 6032.748620599999,
+        "p99_ms": 6033.856312919999,
+        "median_peak_rss_kib": 548412
+      }
+    },
+    {
+      "id": "VitePress/application-cold",
+      "samples": [
+        {
+          "wall_ms": 18243.955858,
+          "peak_rss_kib": 703700,
+          "cpu_ms": 13369.848,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "287d20d0964d8f21c5b6d40bd75347c64c921a4873f2f969f7f2e263847c146a",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14984.343765,
+          "peak_rss_kib": 697516,
+          "cpu_ms": 11058.993,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "894ff3d7c2779a2111b4f93f979ee7f7f0f3303c68b83bcd440c15944ae6ec39",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14645.528664,
+          "peak_rss_kib": 694128,
+          "cpu_ms": 10947.036,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "da263d1194e6d030deeda9a2abf2643155f4355ec0f199db90d269c4ef87580a",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14328.047496,
+          "peak_rss_kib": 706188,
+          "cpu_ms": 10764.205,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "60266efc48ecd8516771e9286c6577602e23049467d57ebefcee5cb81871dfbc",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14364.07445,
+          "peak_rss_kib": 682744,
+          "cpu_ms": 10780.603,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "58a7dbf2fdfe74d20c9b19a1675759aa8c33688fd76eb12f7b0ecad6dd9f0413",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14301.241895,
+          "peak_rss_kib": 690964,
+          "cpu_ms": 10631.097,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "981d85bfd720c7143681d5dc733469f39c883ffa130337d70086b82c92627e82",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/node_modules/.bin/vitepress",
+        "build",
+        "docs"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 14364.07445,
+        "min_ms": 14301.241895,
+        "max_ms": 14984.343765,
+        "p90_ms": 14848.8177246,
+        "p95_ms": 14916.5807448,
+        "p99_ms": 14970.79116096,
+        "median_peak_rss_kib": 694128
+      }
+    },
+    {
+      "id": "Nift/warm-full",
+      "samples": [
+        {
+          "wall_ms": 347.819409,
+          "peak_rss_kib": 8688,
+          "cpu_ms": 343.927,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "7532ab19a4d51b724c80a596276373443eaff7267353e94a36f8615f44dfe40b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 265.184413,
+          "peak_rss_kib": 8756,
+          "cpu_ms": 260.775,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "5185130eb0733889424d88f36286dbc9194f587dfcc341712d6d28b98bfbfd17",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 291.974682,
+          "peak_rss_kib": 8632,
+          "cpu_ms": 288.37,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "a3d075c37996633f55c74753c72a90d3ed9906c040db306cc9c8f65d4f9a93a0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 308.069383,
+          "peak_rss_kib": 8556,
+          "cpu_ms": 304.018,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "dfce941cbe7def8ead3b3d4e28b4511fba5e11cb785654e0c330244e87c720ba",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 311.665117,
+          "peak_rss_kib": 8504,
+          "cpu_ms": 307.475,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "7a0258f3c156bda5a18fde8b82e87768b18988537885c707d33104ecf94dea37",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 319.475598,
+          "peak_rss_kib": 8624,
+          "cpu_ms": 315.088,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "1c6521cdaafc691832ffcae0c0ef8e5a1832ab1e558f20c999a35e563ebf1e02",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/tools/bin/nift",
+            "build",
+            "--all"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "--all"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 308.069383,
+        "min_ms": 265.184413,
+        "max_ms": 319.475598,
+        "p90_ms": 316.3514056,
+        "p95_ms": 317.9135018,
+        "p99_ms": 319.16317876,
+        "median_peak_rss_kib": 8624
+      }
+    },
+    {
+      "id": "Hugo/warm-full",
+      "samples": [
+        {
+          "wall_ms": 365.555075,
+          "peak_rss_kib": 68352,
+          "cpu_ms": 364.987,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 325.153464,
+          "peak_rss_kib": 67840,
+          "cpu_ms": 322.734,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 370.688115,
+          "peak_rss_kib": 68736,
+          "cpu_ms": 368.043,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 377.924522,
+          "peak_rss_kib": 68224,
+          "cpu_ms": 375.449,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 365.827761,
+          "peak_rss_kib": 68480,
+          "cpu_ms": 363.421,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 374.530059,
+          "peak_rss_kib": 68864,
+          "cpu_ms": 371.699,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/.benchmark-tools/hugo",
+            "--quiet",
+            "--destination",
+            "public"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/.benchmark-tools/hugo",
+        "--quiet",
+        "--destination",
+        "public"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 370.688115,
+        "min_ms": 325.153464,
+        "max_ms": 377.924522,
+        "p90_ms": 376.5667368,
+        "p95_ms": 377.24562940000004,
+        "p99_ms": 377.78874348000005,
+        "median_peak_rss_kib": 68480
+      }
+    },
+    {
+      "id": "Astro/warm-full",
+      "samples": [
+        {
+          "wall_ms": 6323.696383,
+          "peak_rss_kib": 537712,
+          "cpu_ms": 6314.112,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6011.785277,
+          "peak_rss_kib": 550980,
+          "cpu_ms": 6000.934,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6844.34384,
+          "peak_rss_kib": 569912,
+          "cpu_ms": 6827.144,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 7694.336602,
+          "peak_rss_kib": 544396,
+          "cpu_ms": 7675.378,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6601.069048,
+          "peak_rss_kib": 542648,
+          "cpu_ms": 6586.026,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 6389.521639,
+          "peak_rss_kib": 571840,
+          "cpu_ms": 6377.935,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/astro",
+            "build",
+            "--silent"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/node_modules/.bin/astro",
+        "build",
+        "--silent"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 6601.069048,
+        "min_ms": 6011.785277,
+        "max_ms": 7694.336602,
+        "p90_ms": 7354.339497200001,
+        "p95_ms": 7524.3380496,
+        "p99_ms": 7660.33689152,
+        "median_peak_rss_kib": 550980
+      }
+    },
+    {
+      "id": "VitePress/warm-full",
+      "samples": [
+        {
+          "wall_ms": 15356.116771,
+          "peak_rss_kib": 684184,
+          "cpu_ms": 11361.815,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e431b680603b5b1b22a8b086b367ae35890d14826de44734f3989ae0943c80b3",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 0,
+          "warmup": true,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 14199.189577,
+          "peak_rss_kib": 694284,
+          "cpu_ms": 10540.818,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "8fe5acd5361aedf2742bf1d7c8efedb54e1fcf9a697adbfff0340079548b2a65",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 1,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 15579.008579,
+          "peak_rss_kib": 702864,
+          "cpu_ms": 11665.22,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "f9d6e118f2ecf0245a064ed4f50ffac4042dbb79db6e3fc86ed1817529c43994",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 2,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 15169.538895,
+          "peak_rss_kib": 699504,
+          "cpu_ms": 11360.985,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "4dc309a8dabdcce6838753da4beb9c37b4c7a7cf5aa8c466f4abc2fe0050ac35",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 3,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 15381.222328,
+          "peak_rss_kib": 706816,
+          "cpu_ms": 11526.908,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b2b82b6005de37311c6aa9412b6c36a0dd22f2cbed583eb441ea083cb4905351",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 4,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        },
+        {
+          "wall_ms": 15426.205744,
+          "peak_rss_kib": 697088,
+          "cpu_ms": 11659.083,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "6e89551c626f4145ce8952a9d90f1b566df36f5252798579de34e63660ce4285",
+          "stderr_sha256": "fc7c6405aac8fbf4c47ba4c22feb0b41275820b184b493e71c8b989328869cf8",
+          "round": 5,
+          "warmup": false,
+          "correct": true,
+          "command": [
+            "/opt/campaign/website/node_modules/.bin/vitepress",
+            "build",
+            "docs"
+          ],
+          "validation": {
+            "routes": 1000,
+            "content_checked": 1000
+          }
+        }
+      ],
+      "command": [
+        "/opt/campaign/website/node_modules/.bin/vitepress",
+        "build",
+        "docs"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 15381.222328,
+        "min_ms": 14199.189577,
+        "max_ms": 15579.008579,
+        "p90_ms": 15517.887445,
+        "p95_ms": 15548.448011999999,
+        "p99_ms": 15572.896465599999,
+        "median_peak_rss_kib": 699504
+      }
+    },
+    {
+      "id": "Nift/incremental/no-op",
+      "samples": [
+        {
+          "wall_ms": 90.014313,
+          "peak_rss_kib": 6680,
+          "cpu_ms": 87.886,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "22db499293d212548c68f3eb78c601fb9ad1d0360c6549081b7ff3dc4bed9c77",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 87.077181,
+          "peak_rss_kib": 6892,
+          "cpu_ms": 84.9,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "891a14c701d9f840eb994793b9a9d1e890f56bc0c31c57dd36e7508b1078ad61",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 90.156484,
+          "peak_rss_kib": 6768,
+          "cpu_ms": 87.987,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "bace67b9de62faf0218f5d3eae00099ab93a926230c413b38512b78034d53279",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 89.745839,
+          "peak_rss_kib": 6764,
+          "cpu_ms": 87.426,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "3493646a2f2983865f0a4f2b0196b1b4547aa4b52821f61535996050c80ce2af",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 87.392985,
+          "peak_rss_kib": 6812,
+          "cpu_ms": 84.933,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "684f8c3570e1c124663a383f194f930326223eaecf89431c70771727354913ab",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 90.004312,
+          "peak_rss_kib": 6684,
+          "cpu_ms": 87.794,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "10d5af994db820e6aae722ed7d018c4ab593eb286c3ba424847f673c3596cb07",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 89.745839,
+        "min_ms": 87.077181,
+        "max_ms": 90.156484,
+        "p90_ms": 90.0956152,
+        "p95_ms": 90.1260496,
+        "p99_ms": 90.15039712000001,
+        "median_peak_rss_kib": 6768
+      }
+    },
+    {
+      "id": "Nift/incremental/one-page",
+      "samples": [
+        {
+          "wall_ms": 96.766142,
+          "peak_rss_kib": 8132,
+          "cpu_ms": 94.508,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "efa7a122180c42b9ac204a1767c1350c753a45df7299c471bd2194f920e11378",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 90.84325,
+          "peak_rss_kib": 8132,
+          "cpu_ms": 88.81,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "67047229b11898baa47ed4da630b8b54de3ac32a5ec0856ba7a261e72e34328b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 91.76956,
+          "peak_rss_kib": 8128,
+          "cpu_ms": 89.604,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "85dff82e5fca37dff06dec2a6b9b48e7ef7a7defd90e155ca3a5942463860f41",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 91.256515,
+          "peak_rss_kib": 8296,
+          "cpu_ms": 89.04,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b71e8772e90fb5eb1661d7c752b256f77a1532168fc0a52fd831fa0505b6f46c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 92.142543,
+          "peak_rss_kib": 8048,
+          "cpu_ms": 89.81,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "9e6002ec1d5c00ab4a9823582be02d20e14a9bde2324729bece5b01c3c045b54",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 94.68446,
+          "peak_rss_kib": 8172,
+          "cpu_ms": 92.729,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "f6a080234e3f6bf57e7c702962f8d24d9591d6ba880b1f08532ff42f9ea92fc5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 91.76956,
+        "min_ms": 90.84325,
+        "max_ms": 94.68446,
+        "p90_ms": 93.6676932,
+        "p95_ms": 94.1760766,
+        "p99_ms": 94.58278332,
+        "median_peak_rss_kib": 8132
+      }
+    },
+    {
+      "id": "Nift/incremental/shared-template",
+      "samples": [
+        {
+          "wall_ms": 414.955053,
+          "peak_rss_kib": 8684,
+          "cpu_ms": 412.354,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "87714f3e7689682f7fe53b4d12d6dcd3e565cdc3f4bc3169463f03ec2f69b60b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 415.485258,
+          "peak_rss_kib": 8728,
+          "cpu_ms": 413.436,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "59684436e30fe77f9585b5dfeb0becd1a754b077d8802b94e3a8fde59256a349",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 409.274863,
+          "peak_rss_kib": 8732,
+          "cpu_ms": 406.922,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "6c88ba70e0271be5ec0636856e95a0d52151691d7f11b02465d0bbe303e485f8",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 374.639475,
+          "peak_rss_kib": 8812,
+          "cpu_ms": 372.482,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "a1425c99aea88ab0e24352eae2b062e8c25889a609f9687c6dc41695c1f8909a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 410.172782,
+          "peak_rss_kib": 8732,
+          "cpu_ms": 407.933,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "063d76e7577c150ed4392e64f4d1cd96526cc82b4566467136936e6474349c2b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 415.9248,
+          "peak_rss_kib": 8864,
+          "cpu_ms": 413.549,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "0003e3f3801c97f3cc8a7b8ebc08408fe055a5b22d034e62f2dd2cb85f364dce",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build"
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 410.172782,
+        "min_ms": 374.639475,
+        "max_ms": 415.9248,
+        "p90_ms": 415.7489832,
+        "p95_ms": 415.8368916,
+        "p99_ms": 415.90721832,
+        "median_peak_rss_kib": 8732
+      }
+    }
+  ],
+  "samples": 5,
+  "warmups": 1
+}

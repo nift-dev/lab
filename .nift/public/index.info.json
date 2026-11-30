@@ -59,5 +59,7 @@
   ],
   "dependency-hashes": {
   },
+  "absent": ["content/templates/labs/benchmark-entry.html", "content/templates/labs/entry.html", "content/templates/labs/integration-entry.html", "content/templates/labs/methodology.html", "templates/labs/templates/labs/head.html", "templates/labs/templates/labs/icons.html"],
+  "site-unknown-values": 0,
   "sidecar-state": {"version":1,"platform":"posix-lexical-v1","present":false,"bytes-hex":"","declaration-indices":[]}
 }

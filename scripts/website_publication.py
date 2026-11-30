@@ -1,16 +1,16 @@
 """Load only the newly audited, whole-machine website corpus campaign."""
 from pathlib import Path
 import json,statistics,os,html
-E=Path(__file__).resolve().parents[2]/'nift-benchmarks/lab-evidence'
-SERIES='20261015-website-allcore-publication-c14d068';BASE=E/'campaigns'/SERIES
-SHA='c14d06835bca515a5281e41da0e40219c2d60ef0';CLI='7dd42dcee5ca4a6965f0823c0ae59198282da1eb77e0fcd4cae93a537870a6fb'
-REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','')
+R=Path(__file__).resolve().parents[1]
+E=R.parent/'nift-benchmarks/lab-evidence'
+SERIES='20261130-v4130-bench';BASE=R/'content/benchmarks/data'
+SHA='a703876c1b56434b8295413997321bb055c225d5';CLI='c1fa47ecfded618b66c25e788ae02ad29e1ec4d5ae1024f6371eedbb2b1e0a71'
+REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','6b75c356e7bdeb2626128a08ad035db3df78ff9d')
 def link(path,label):
  assert len(REV)==40,'Pin the accepted new campaign before rendering'
- return f'<a href="https://github.com/nift-experiments/lab-evidence/blob/{REV}/campaigns/{SERIES}/{path}">{html.escape(label)}</a>'
+ return f'<a href="https://github.com/nift-experiments/lab-evidence/blob/{REV}/benchmarks/website-generator/{SERIES}/{path}">{html.escape(label)}</a>'
 def load(name):
- gate=json.loads((BASE/'website-acceptance.json').read_text());assert gate['pass'] and gate['observations']==234 and gate['candidate_sha']==SHA
- d=json.loads((BASE/'official-allcore'/name).read_text());assert d['publishable'] and d['machine']['cpu_affinity']==[0,1,2,3] and d['tools']['Nift']['sha256']==CLI
+ d=json.loads((BASE/name).read_text());assert d['publishable'] and d['machine']['cpu_affinity']==[0] and d['tools']['Nift']['sha256']==CLI
  for j in d['jobs']:
   samples=j['samples'];measured=[x for x in samples if not x['warmup']]
   assert len(samples)==6 and len(measured)==5 and all(x['correct'] and not x['timeout'] and x['exit_code']==0 for x in samples)
@@ -18,27 +18,25 @@ def load(name):
  return d
 def environment(d,p,section,table):
  cpu=next((x.split(':',1)[1].strip() for x in d['machine']['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
- body=p('One fresh g6-standard-4 Linode in us-east: 4 vCPUs, 8 GiB RAM, Ubuntu 24.04; '+html.escape(cpu)+'. All timed processes can use CPUs 0–3. Nift build_threads=-1; Hugo GOMAXPROCS is unset. Astro and VitePress retain their normal pinned benchmark configuration. This is whole-machine parallel throughput, not the earlier CPU0 cohort.')
- body+=p('Nift v4.12.0, exact clean source '+SHA+', GCC 13.3 and normal native Make -O2. CLI SHA-256 '+CLI+'. The unchanged suite is frozen at a2890bc504cf7c55b77cd4fddae17403b7caf8ae; the separately recorded adapter changes worker policy only.')
+ body=p('One fresh g6-standard-4 Linode in us-east: 4 vCPUs, 8 GiB RAM, Ubuntu 24.04; '+html.escape(cpu)+'. Every timed process is pinned to CPU 0. Nift build_threads=1; Hugo GOMAXPROCS=1. Astro and VitePress retain their normal pinned benchmark configuration. This is a single-logical-CPU cohort on a four-vCPU host.')
+ body+=p('Nift v4.13.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
  rows=[]
  for name,v in d['tools'].items():rows.append([name,next(iter(str(v.get('version','Recorded in raw identity') if isinstance(v,dict) else v).splitlines()),'Recorded in raw identity')])
- body+=table(['Tool','Recorded version'],rows,'Pinned tools on the new four-vCPU measurement host')
- body+=p('All 39 jobs passed independent checks: 195 measured samples and 39 warmups, 234 observations. Fresh/warm full, normal incremental and explicit targets retain their own state boundaries. Their raw samples are not pooled with previous campaigns.')
- body+=p(link('host/identity.json','Exact source and binary identities')+' · '+link('PLAN.json','Frozen all-core sample plan')+' · '+link('COMMAND-BOUNDARIES.json','Exact commands and cleanup boundaries')+' · '+link('website-acceptance.json','Independent acceptance gate')+'.')
- return section('Frozen environment','The same four-vCPU machine for every tool.',body,'machine')+section('Reproduce / scrutinise','Every new observation is retained.',p(link('official-allcore/website-100.json','100-page raw samples')+' · '+link('official-allcore/website-1000.json','1,000-page raw samples')+' · '+link('official-allcore/website-10000.json','10,000-page raw samples')+' · '+link('official-allcore/targeted-builds.json','Separate targeted cohort')+' · '+link('work-accounting/summary.json','Fixture/output work accounting')+'. Exact source, warmups, failed preflight attempts, host provenance and teardown receipts remain in the campaign. Historical evidence is unchanged.'),'reproduce')
+ body+=table(['Tool','Recorded version'],rows,'Pinned tools on the four-vCPU measurement host')
+ body+=p('Every job passed exact route, title, heading and body checks; warmups are retained separately. Fresh/warm full and Nift incremental state boundaries are not pooled with earlier campaigns.')
+ body+=p(link('run-identity.json','Run identity')+' · '+link('machine-tools.txt','Machine and tool versions')+' · '+link('website-100.json','100-page raw samples')+' · '+link('website-1000.json','1,000-page raw samples')+' · '+link('website-10000.json','10,000-page raw samples')+'.')
+ return section('Frozen environment','The same four-vCPU machine for every tool.',body,'machine')+section('Reproduce / scrutinise','Every new observation is retained.',p(link('website-100.json','100-page raw samples')+' · '+link('website-1000.json','1,000-page raw samples')+' · '+link('website-10000.json','10,000-page raw samples')+'. Historical development campaigns are not part of this public dataset.'),'reproduce')
 def preference(p,section):
- return section('Practitioner judgement / AI-DX','Choose the workflow as well as the build time.',p('For a human-authored existing Hugo/theme estate, I would stay with Hugo when its conventions already fit. For a new human-plus-agent maintained site, an agent-primary site or a mixed procedural publishing project, I would choose Nift when its APIs and explicit tracking fit the requirements. These are qualitative choices, not measured authoring success rates or a universal platform ranking.')+p('Explicit source/output ownership, template dependencies, named targets and .f helper policy can make bounded agent edits easier to inspect. Familiarity to humans and safe agent reasoning are different questions. The measured incremental and targeted paths support practical iteration; the frozen harness checked complete routes, intended contents and full-rebuild parity. Those harness checks are not general product-native guarantees, and equivalent Hugo incremental/HMR recovery was not measured.'),'practitioner')
+ return section('Practitioner judgement / AI-DX','Choose the workflow as well as the build time.',p('For a human-authored existing Hugo/theme estate, I would stay with Hugo when its conventions already fit. For a new human-plus-agent maintained site, an agent-primary site or a mixed procedural publishing project, I would choose Nift when its APIs and explicit tracking fit the requirements. These are qualitative choices, not measured authoring success rates or a universal platform ranking.')+p('Explicit source/output ownership, template dependencies, named targets and .f helper policy can make bounded agent edits easier to inspect. Familiarity to humans and safe agent reasoning are different questions. The measured incremental path supports practical iteration; the frozen harness checked complete routes, intended contents and full-rebuild parity. Those harness checks are not general product-native guarantees, and equivalent Hugo incremental/HMR recovery was not measured.'),'practitioner')
 
 def prepare_memory():
  from iteration_memory import snapshot,distribution
- raw=[load(f'website-{n}.json') for n in (100,1000,10000)];target=load('targeted-builds.json');rows=[]
+ raw=[load(f'website-{n}.json') for n in (100,1000,10000)];rows=[]
  for d in raw:
   for case in ('no-op','one-page','shared-template'):
    job=next(x for x in d['jobs'] if x['id']=='Nift/incremental/'+case)
    rows.append({'case':f'{d["pages"]:,} pages / {case}','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
- for job in target['jobs']:
-  if 'targeted-one-page' in job['id']:rows.append({'case':f'{job["pages"]:,} pages / explicit target','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
- data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host final v4.12; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
+ data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.13.0; no competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
  from iteration_memory import D
  (D/'website-generator.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 

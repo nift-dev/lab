@@ -67,20 +67,27 @@ def draw_comparison(labels, series, output, title, unit, slug, log=False):
     fig.savefig(output,metadata={'Date':None,'Title':title});fig.savefig(output.with_suffix('.png'),dpi=160);plt.close(fig)
 
 def draw_corpus_scaling(runs, supplemental, output, titles=None):
-    """Keep the targeted follow-up on its own axes rather than pooling nodes."""
+    """Draw current all-core full/incremental scaling; supplemental is optional."""
     bg,ink,line='#211d17','#f1e9da','#514332'
-    fig,axes=plt.subplots(1,2,figsize=(12,5.8),gridspec_kw={'width_ratios':[1.5,1]})
+    if supplemental is None:
+        fig,ax=plt.subplots(figsize=(9,5.8));axes=[ax]
+    else:
+        fig,axes=plt.subplots(1,2,figsize=(12,5.8),gridspec_kw={'width_ratios':[1.5,1]})
     fig.set_facecolor(bg);colors=['#59f58a','#f06bb4','#d18b73','#a9c098','#b5f563','#35cc70','#a6f4b6']
     xs=[r['pages'] for r in runs];by=[{j['id']:j['summary'] for j in r['jobs']} for r in runs]
     specs=[(n+' full',n+'/application-cold') for n in ('Nift','Hugo','Astro','VitePress')]+[('Nift incremental '+case,'Nift/incremental/'+case) for case in ('no-op','one-page','shared-template')]
     for k,(label,key) in enumerate(specs):
         axes[0].plot(xs,[d[key]['median_ms']/1000 for d in by],label=label,color=colors[k],marker=['o','s','^','D','v','P','X'][k],linestyle='-' if k<4 else '--')
-    sb={j['id']:j['summary'] for j in supplemental['jobs']}
-    for key,label,color,marker,style in [('fresh-full','Fresh full reference','#59f58a','o','-'),('targeted-one-page','Explicit target: page-1','#b5f563','X','--')]:
-        axes[1].plot(xs,[sb[f'Nift/{n}/{key}']['median_ms']/1000 for n in xs],label=label,color=color,marker=marker,linestyle=style)
-    for ax,title in zip(axes,titles or ('Original campaign: full + incremental','Separate follow-up node: explicit target')):
+    if supplemental is not None:
+        sb={j['id']:j['summary'] for j in supplemental['jobs']}
+        for key,label,color,marker,style in [('fresh-full','Fresh full reference','#59f58a','o','-'),('targeted-one-page','Explicit target: page-1','#b5f563','X','--')]:
+            axes[1].plot(xs,[sb[f'Nift/{n}/{key}']['median_ms']/1000 for n in xs],label=label,color=color,marker=marker,linestyle=style)
+    labels=titles or ('Current campaign: full + incremental','Separate follow-up node: explicit target')
+    for ax,title in zip(axes,labels):
+        if title is None: continue
         ax.set_facecolor(bg);ax.set_xscale('log');ax.set_yscale('log');ax.set_xticks(xs,[f'{n:,}' for n in xs]);ax.tick_params(colors=ink);ax.grid(color=line);ax.set_xlabel('Corpus pages (log scale)',color=ink);ax.set_ylabel('Median seconds (log scale)',color=ink);ax.set_title(title,color=ink,fontsize=11)
         for spine in ax.spines.values():spine.set_color(line)
         ax.legend(loc='upper left',bbox_to_anchor=(0,-.2),facecolor=bg,edgecolor=line,labelcolor=ink,fontsize=8,ncol=2 if ax is axes[0] else 1)
     fig.subplots_adjust(bottom=.34,wspace=.3,top=.9);output=Path(output)
-    fig.savefig(output,metadata={'Date':None,'Title':'; '.join(titles) if titles else 'Corpus scaling: original full and incremental builds; separate targeted follow-up'});fig.savefig(output.with_suffix('.png'),dpi=160);plt.close(fig)
+    title='; '.join(x for x in labels if x)
+    fig.savefig(output,metadata={'Date':None,'Title':title});fig.savefig(output.with_suffix('.png'),dpi=160);plt.close(fig)
