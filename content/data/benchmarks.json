@@ -40,7 +40,7 @@
     "slug": "task-runners",
     "page": "benchmarks/task-runners/",
     "category": "Task orchestration / input state",
-    "description": "Nift, Turbo and Nx execute controlled project workflows and tiny tasks. Exact execution sets, file invalidation, concurrency, targeting, failure recovery and local-state boundaries.",
+    "description": "Nift v4.13.0, Turbo and Nx execute controlled project workflows and tiny tasks. Exact execution sets, file invalidation, concurrency, targeting, failure recovery and local-state boundaries.",
     "systems": "Nift, Turbo, Nx",
     "workload": "20\u20131,000 mixed tasks + tiny graphs"
   },
