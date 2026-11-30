@@ -1,0 +1,594 @@
+{
+  "schema": 5,
+  "publishable": true,
+  "machine": {
+    "kernel": "6.8.0-149-generic",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 1999.999\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 4\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 3999.99\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 1999.999\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 4\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 3999.99\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 1999.999\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 2\ncpu cores\t: 4\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 3999.99\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: AMD EPYC 7713 64-Core Processor\nstepping\t: 1\nmicrocode\t: 0xa0011de\ncpu MHz\t\t: 1999.999\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 3\ncpu cores\t: 4\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 3999.99\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\n",
+    "meminfo": "MemTotal:        8131776 kB\nMemFree:         6321192 kB\nMemAvailable:    7611956 kB\nBuffers:          126880 kB\nCached:          1323596 kB\nSwapCached:            0 kB\nActive:           362532 kB\nInactive:        1142720 kB\nActive(anon):      55740 kB\nInactive(anon):       12 kB\nActive(file):     306792 kB\nInactive(file):  1142708 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:        507900 kB\nSwapFree:         507900 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               676 kB\nWriteback:             0 kB\nAnonPages:         54792 kB\nMapped:            39808 kB\nShmem:               976 kB\nKReclaimable:     132380 kB\nSlab:             201904 kB\nSReclaimable:     132380 kB\nSUnreclaim:        69524 kB\nKernelStack:        2208 kB\nPageTables:         1704 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     4573788 kB\nCommitted_AS:     142368 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       16280 kB\nVmallocChunk:          0 kB\nPercpu:             2192 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      106356 kB\nDirectMap2M:     3039232 kB\nDirectMap1G:     7340032 kB\n",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "python": "3.12.3",
+    "revision": "79fd5c0508476f32ab2f5496a288d9f1f7ba07ce",
+    "dirty": false,
+    "cache_policy": "OS caches uncontrolled; no machine-cold claim",
+    "rss_policy": "Linux wait4 waited-child high-water RSS; not aggregate process-tree RSS"
+  },
+  "tools": {
+    "Nift": {
+      "version": "Nift v4.13.0",
+      "sha256": "c1fa47ecfded618b66c25e788ae02ad29e1ec4d5ae1024f6371eedbb2b1e0a71"
+    }
+  },
+  "samples": 5,
+  "warmups": 1,
+  "jobs": [
+    {
+      "id": "Nift/100/fresh-full",
+      "pages": 100,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "--all"
+      ],
+      "samples": [
+        {
+          "wall_ms": 22.436705,
+          "peak_rss_kib": 7680,
+          "cpu_ms": 57.021,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "c9f97d7866dd73cdfa67bffe283b5f568a195e655bb9c8e9251b47b2d424fd42",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 19.499196,
+          "peak_rss_kib": 7680,
+          "cpu_ms": 51.863,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "20c66e0d793992ad58737a4990d7e87817491b55d25f69e5563572c4608af50d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 19.945944,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 52.322,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "bc6ca0e64f2c8863b7ec0ea7b319cd04481c6884b97de4a6b5946c61364ffab0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 19.587707,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 50.275,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "395f462d5b4e9677fed1f738c7d3f28c7a94e5316a026b1ca5135c5829821dd5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 18.910935,
+          "peak_rss_kib": 7680,
+          "cpu_ms": 50.642,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "8c7c291d2a72e5b950ba3c2626cad17a1fa19b2f3acde636dc03ff6c2ac94c9b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 18.607441,
+          "peak_rss_kib": 7936,
+          "cpu_ms": 50.505,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "09615b1cbeb570742106b1923d3d11c03ecd4fa75bc90327ff64a801a74e4bfc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 19.499196,
+        "min_ms": 18.607441,
+        "max_ms": 19.945944,
+        "p90_ms": 19.8026492,
+        "p95_ms": 19.8742966,
+        "p99_ms": 19.93161452,
+        "median_peak_rss_kib": 7808
+      }
+    },
+    {
+      "id": "Nift/100/targeted-one-page",
+      "pages": 100,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "page-1"
+      ],
+      "samples": [
+        {
+          "wall_ms": 6.675471,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 5.746,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "9560d7581d1f1d08feb8dccb3b1e971c1667ab9e559ad91a95984eecf931ec5f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 7.211791,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 5.886,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e6990d31bfed437d88894029425bfe725d678475417adcd5e311812e96032181",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 6.400308,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 5.488,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "ea113bf43340d83fb645c1d0b4ce171fe068cf76aea44d296ca37a1ca773ec65",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 8.082685,
+          "peak_rss_kib": 7936,
+          "cpu_ms": 7.042,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b832ae414b2f5772cf98ec52e76d5fb464d2d043f9c413cb23f8ab2a21e60e3d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 6.61473,
+          "peak_rss_kib": 7808,
+          "cpu_ms": 5.457,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "e655aaf5f1ecab59ef392815c2820048f1231253e163f4a2682a9faf309835bf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 6.098352,
+          "peak_rss_kib": 7680,
+          "cpu_ms": 5.289,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "46f243cbec241eb8189f3ce145f10981973738ba1f41df9c6296cdc3f3278e8e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 6.61473,
+        "min_ms": 6.098352,
+        "max_ms": 8.082685,
+        "p90_ms": 7.7343274,
+        "p95_ms": 7.9085062,
+        "p99_ms": 8.04784924,
+        "median_peak_rss_kib": 7808
+      }
+    },
+    {
+      "id": "Nift/1000/fresh-full",
+      "pages": 1000,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "--all"
+      ],
+      "samples": [
+        {
+          "wall_ms": 150.90317,
+          "peak_rss_kib": 8808,
+          "cpu_ms": 500.73,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b6e86addfd1863ac15336ce251ff13e619ffa990436fcf9d24b555019d5a0813",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 150.843569,
+          "peak_rss_kib": 8704,
+          "cpu_ms": 502.223,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "a7917dcad265c16c6c860ccb4b08c2dbef74483b93e83aeb1cb04201a47d69de",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 147.699336,
+          "peak_rss_kib": 8504,
+          "cpu_ms": 481.342,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "2580271a5c41abc2c4ba8ef1e06b4f3a9299e5f4858074baea0ba1817ffb8c0a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 152.356425,
+          "peak_rss_kib": 8696,
+          "cpu_ms": 501.967,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "50047146611b7093488c79b0f0a90fc658e2b061c96deb6e2c78eeb7f70f56c0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 159.015256,
+          "peak_rss_kib": 8684,
+          "cpu_ms": 517.835,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "febeafd2a96bc1d0812465492afb9e7e4e1abe603962bdb8c5816415f8c101a9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 145.758204,
+          "peak_rss_kib": 8688,
+          "cpu_ms": 469.582,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "2f874533c6566ed054cf3963fc93014a983fe923fb378b2420642282712f58a9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 150.843569,
+        "min_ms": 145.758204,
+        "max_ms": 159.015256,
+        "p90_ms": 156.35172359999999,
+        "p95_ms": 157.6834898,
+        "p99_ms": 158.74890276,
+        "median_peak_rss_kib": 8688
+      }
+    },
+    {
+      "id": "Nift/1000/targeted-one-page",
+      "pages": 1000,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "page-1"
+      ],
+      "samples": [
+        {
+          "wall_ms": 20.292168,
+          "peak_rss_kib": 8044,
+          "cpu_ms": 18.159,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b9b8eedf0419cbc6a12061e7ed682d4ce741e51a00fd8ab66db61f877dfac27d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 21.302436,
+          "peak_rss_kib": 7920,
+          "cpu_ms": 19.436,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "eda7ab893a308080a1e0ebac872bff2536797cb558e0a6c3d38a0e8adb9facec",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 20.079477,
+          "peak_rss_kib": 8176,
+          "cpu_ms": 18.101,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "96e346f77a250ea3038f2e2dcf14112e0efdde2d57122c20c91344fac52613c0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 22.994144,
+          "peak_rss_kib": 7920,
+          "cpu_ms": 20.717,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "bdf87c592fd7fd2ab41a65c96f7cc0ee9e424f0d12311801acd9e5efffc929d4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 23.38947,
+          "peak_rss_kib": 8040,
+          "cpu_ms": 21.271,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "fa9517322fd4985d1358493e305e5bead084ecfed5ed5604817154654800d853",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 21.963237,
+          "peak_rss_kib": 8044,
+          "cpu_ms": 19.875,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "3ebb37e9e1f58249262078a40cd37acdf73837d5e80546cb4184a85ad65ff12a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 21.963237,
+        "min_ms": 20.079477,
+        "max_ms": 23.38947,
+        "p90_ms": 23.2313396,
+        "p95_ms": 23.3104048,
+        "p99_ms": 23.373656959999998,
+        "median_peak_rss_kib": 8040
+      }
+    },
+    {
+      "id": "Nift/10000/fresh-full",
+      "pages": 10000,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "--all"
+      ],
+      "samples": [
+        {
+          "wall_ms": 3750.75046,
+          "peak_rss_kib": 18184,
+          "cpu_ms": 10162.923,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "725e2a3f42050e49ab098b0753af65d24fb37acb015688f169394ac7716a85dd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 1443.595243,
+          "peak_rss_kib": 18440,
+          "cpu_ms": 4837.572,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "2283651c04f368c806454856ff88731dd63d88c53444d33a94a7be29ca468924",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 1396.897127,
+          "peak_rss_kib": 18312,
+          "cpu_ms": 4749.106,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "a9e30245aa6995714993481680684f4c6a7e0ca923bdd9a708eb9e0c5889d124",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 1607.179027,
+          "peak_rss_kib": 18440,
+          "cpu_ms": 4618.398,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "597d249021a7aa812d09ab6ea970105dd0689f306ee6a587a588bbd4d66475ec",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 1487.657676,
+          "peak_rss_kib": 18056,
+          "cpu_ms": 5035.982,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "efcfbc9e7129a5434241f512341247f1db10db900da23df5b06cb8ea36097596",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 1670.309574,
+          "peak_rss_kib": 18184,
+          "cpu_ms": 5514.652,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "64dc9f9f1bbcef117e6a552f21f77be627ba6f658d5371e683207ecba02e120b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 1487.657676,
+        "min_ms": 1396.897127,
+        "max_ms": 1670.309574,
+        "p90_ms": 1645.0573552,
+        "p95_ms": 1657.6834646,
+        "p99_ms": 1667.78435212,
+        "median_peak_rss_kib": 18312
+      }
+    },
+    {
+      "id": "Nift/10000/targeted-one-page",
+      "pages": 10000,
+      "command": [
+        "/opt/campaign/tools/bin/nift",
+        "build",
+        "page-1"
+      ],
+      "samples": [
+        {
+          "wall_ms": 168.222348,
+          "peak_rss_kib": 12804,
+          "cpu_ms": 166.767,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "4446fdd6d867c22b7188cc82e75a0895724ce4f5a19f60952c6d70f1fe261830",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 0,
+          "warmup": true,
+          "correct": true
+        },
+        {
+          "wall_ms": 166.096631,
+          "peak_rss_kib": 12808,
+          "cpu_ms": 157.211,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "0feacdd841b2023958953cb8971f6a2d0bb2ca7f6d4fd55cee418b4f338b43ef",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 1,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 199.873565,
+          "peak_rss_kib": 12808,
+          "cpu_ms": 191.769,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "b2374697b2157b3403e7b60ec05e6b59ddfd71bdb7c0a8d511a45bda7e7ea5cc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 2,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 166.927023,
+          "peak_rss_kib": 12940,
+          "cpu_ms": 157.919,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "2500a47d6d0c8c53c9734a2cf668ebe8c6b660b5af34c3fce8a28672e19d779c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 3,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 196.297653,
+          "peak_rss_kib": 12680,
+          "cpu_ms": 188.208,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "c4a438b0aa891e90e1df60015b7a32068066d01837b4f905c9bcbf8f5c901f60",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 4,
+          "warmup": false,
+          "correct": true
+        },
+        {
+          "wall_ms": 211.887682,
+          "peak_rss_kib": 12812,
+          "cpu_ms": 208.199,
+          "exit_code": 0,
+          "timeout": false,
+          "stdout_sha256": "4781917d95bb8e2383cba60ba2bafd91ebfd6abfd879d9ccd1c1ae24c2af7c0a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "round": 5,
+          "warmup": false,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "samples": 5,
+        "median_ms": 196.297653,
+        "min_ms": 166.096631,
+        "max_ms": 211.887682,
+        "p90_ms": 207.0820352,
+        "p95_ms": 209.4848586,
+        "p99_ms": 211.40711732,
+        "median_peak_rss_kib": 12808
+      }
+    }
+  ],
+  "notes": [
+    "Serial supplemental cohort on the same dedicated host; keep independent raw samples and full-build references, do not pool with main campaign.",
+    "Explicit target builds one changed leaf; other pages must remain byte-identical and complete output match full rebuild.",
+    "Fresh full reference collected on this node for context; CPU0-3, build threads=-1, uncontrolled OS caches."
+  ]
+}
