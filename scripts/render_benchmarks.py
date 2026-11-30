@@ -10,6 +10,7 @@ esc=lambda x:html.escape(str(x))
 def f(x):return f'{x:,.3f}' if x<100 else f'{x:,.1f}'
 def load(name):
  d=json.loads((DATA/name).read_text());assert d['publishable'] and d['jobs']
+ if d.get('compact'): return d
  for j in d['jobs']:
   assert all(r['correct'] for r in j['samples'])
   rows=[r for r in j['samples'] if not r['warmup']]
