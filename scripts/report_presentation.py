@@ -27,7 +27,7 @@ def website(text):
  from iteration_memory import inject
  text=inject(text.replace('<div class="pipeline">',out+'<div class="pipeline">',1),'website-generator')
  old='https://github.com/nift-experiments/lab-evidence/blob/c8eb7e58b53104ea7edcad2158812844e44924d4/campaigns/20261015-website-allcore-publication-c14d068/publication/website-iteration-memory.json'
- new='https://github.com/nift-experiments/lab-evidence/blob/ae3a92ad574b10bfc619a69f347b073d0ae67f32/benchmarks/website-generator/20261130-v4130-allcore/incremental-memory.json'
+ new='https://github.com/nift-experiments/lab-evidence/blob/fd90b5d08534700830417e713317995e20ed9115/benchmarks/website-generator/20261216-v4140-allcore/incremental-memory.json'
  return text.replace(old,new)
 if __name__=='__main__':
  p=R/'content/benchmarks/website-generator/index.html';p.write_text(website(p.read_text()))

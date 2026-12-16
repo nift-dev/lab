@@ -3,9 +3,9 @@ from pathlib import Path
 import json,statistics,os,html
 R=Path(__file__).resolve().parents[1]
 E=R.parent/'nift-benchmarks/lab-evidence'
-SERIES='20261130-v4130-allcore';BASE=R/'content/benchmarks/data'
-SHA='a703876c1b56434b8295413997321bb055c225d5';CLI='c1fa47ecfded618b66c25e788ae02ad29e1ec4d5ae1024f6371eedbb2b1e0a71'
-REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','ae3a92ad574b10bfc619a69f347b073d0ae67f32')
+SERIES='20261216-v4140-allcore';BASE=R/'content/benchmarks/data'
+SHA='b748a5d639cd7f22bea00c3efe914c0fe823934b';CLI='6688d597698c64863637f3510e48ca719e552d2826002897811594e4b2b4e2b4'
+REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','fd90b5d08534700830417e713317995e20ed9115')
 def link(path,label):
  assert len(REV)==40,'Pin the accepted new campaign before rendering'
  return f'<a href="https://github.com/nift-experiments/lab-evidence/blob/{REV}/benchmarks/website-generator/{SERIES}/{path}">{html.escape(label)}</a>'
@@ -19,12 +19,12 @@ def load(name):
 def environment(d,p,section,table):
  cpu=next((x.split(':',1)[1].strip() for x in d['machine']['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
  body=p('One fresh g6-standard-4 Linode in us-east: 4 vCPUs, 8 GiB RAM, Ubuntu 24.04; '+html.escape(cpu)+'. All four vCPUs are available to every timed process. Nift build_threads=-1; Hugo GOMAXPROCS is unset; Astro and VitePress use their normal configurations. This is whole-machine all-core throughput, not CPU-0-only timing.')
- body+=p('Nift v4.13.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
+ body+=p('Nift v4.14.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
  rows=[]
  for name,v in d['tools'].items():rows.append([name,next(iter(str(v.get('version','Recorded in raw identity') if isinstance(v,dict) else v).splitlines()),'Recorded in raw identity')])
  body+=table(['Tool','Recorded version'],rows,'Pinned tools on the four-vCPU measurement host')
  body+=p('Every job passed exact route, title, heading and body checks; warmups are retained separately. Fresh/warm full and Nift incremental state boundaries are not pooled with earlier campaigns.')
- body+=p(link('run-identity.json','Run identity')+' · '+link('machine-tools.txt','Machine and tool versions')+' · '+link('website-100.json','100-page raw samples')+' · '+link('website-1000.json','1,000-page raw samples')+' · '+link('website-10000.json','10,000-page raw samples')+'.')
+ body+=p(link('machine-tools.txt','Machine and tool versions')+' · '+link('website-100.adapter.json','All-core adapter receipt')+' · '+link('website-100.json','100-page raw samples')+' · '+link('website-1000.json','1,000-page raw samples')+' · '+link('website-10000.json','10,000-page raw samples')+'.')
  return section('Frozen environment','The same four-vCPU machine for every tool.',body,'machine')+section('Reproduce / scrutinise','Every new observation is retained.',p(link('website-100.json','100-page raw samples')+' · '+link('website-1000.json','1,000-page raw samples')+' · '+link('website-10000.json','10,000-page raw samples')+'. Historical development campaigns are not part of this public dataset.'),'reproduce')
 def preference(p,section):
  return section('Practitioner judgement / AI-DX','Choose the workflow as well as the build time.',p('For a human-authored existing Hugo/theme estate, I would stay with Hugo when its conventions already fit. For a new human-plus-agent maintained site, an agent-primary site or a mixed procedural publishing project, I would choose Nift when its APIs and explicit tracking fit the requirements. These are qualitative choices, not measured authoring success rates or a universal platform ranking.')+p('Explicit source/output ownership, template dependencies, named targets and .f helper policy can make bounded agent edits easier to inspect. Familiarity to humans and safe agent reasoning are different questions. The measured incremental path supports practical iteration; the frozen harness checked complete routes, intended contents and full-rebuild parity. Those harness checks are not general product-native guarantees, and equivalent Hugo incremental/HMR recovery was not measured.'),'practitioner')
@@ -38,7 +38,7 @@ def prepare_memory():
    rows.append({'case':f'{d["pages"]:,} pages / {case}','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
  for job in target['jobs']:
   if 'targeted-one-page' in job['id']:rows.append({'case':f'{job["pages"]:,} pages / explicit target','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
- data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.13.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
+ data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.14.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
  from iteration_memory import D
  (D/'website-generator.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 
