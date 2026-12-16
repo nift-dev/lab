@@ -11,17 +11,19 @@ L 58.32 82.584
 z
 " class="c0"/></g><g id="matplotlib.axis_1"><g id="xtick_1"><g id="line2d_1"><defs><path id="meb49c0b95c" d="M 0 0 
 L 0 3.5 
-" class="c1"/></defs><g><use xlink:href="#meb49c0b95c" x="83.945" y="207.792" class="c2"/></g></g><g id="text_1"><text class="c3" x="83.945" y="221.631" transform="rotate(-0 83.945 221.631)">atomic / 1 workers</text></g></g><g id="xtick_2"><g id="line2d_2"><g><use xlink:href="#meb49c0b95c" x="340.2" y="207.792" class="c2"/></g></g><g id="text_2"><text class="c3" x="340.2" y="221.631" transform="rotate(-0 340.2 221.631)">atomic / 2 workers</text></g></g><g id="xtick_3"><g id="line2d_3"><g><use xlink:href="#meb49c0b95c" x="596.455" y="207.792" class="c2"/></g></g><g id="text_3"><text class="c3" x="596.455" y="221.631" transform="rotate(-0 596.455 221.631)">atomic / 4 workers</text></g></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_4"><path d="M 58.32 200.315 
-L 622.08 200.315 
+" class="c1"/></defs><g><use xlink:href="#meb49c0b95c" x="83.945" y="207.792" class="c2"/></g></g><g id="text_1"><text class="c3" x="83.945" y="221.631" transform="rotate(-0 83.945 221.631)">atomic / 1 workers</text></g></g><g id="xtick_2"><g id="line2d_2"><g><use xlink:href="#meb49c0b95c" x="340.2" y="207.792" class="c2"/></g></g><g id="text_2"><text class="c3" x="340.2" y="221.631" transform="rotate(-0 340.2 221.631)">atomic / 2 workers</text></g></g><g id="xtick_3"><g id="line2d_3"><g><use xlink:href="#meb49c0b95c" x="596.455" y="207.792" class="c2"/></g></g><g id="text_3"><text class="c3" x="596.455" y="221.631" transform="rotate(-0 596.455 221.631)">atomic / 4 workers</text></g></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_4"><path d="M 58.32 207.792 
+L 622.08 207.792 
 " clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_5"><defs><path id="m131011f9a1" d="M 0 0 
 L -3.5 0 
-" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="200.315" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="204.114" transform="rotate(-0 51.32 204.114)">1</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 147.466 
-L 622.08 147.466 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="147.466" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="151.264" transform="rotate(-0 51.32 151.264)">10</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 94.616 
-L 622.08 94.616 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="94.616" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="98.415" transform="rotate(-0 51.32 98.415)">100</text></g></g><g id="text_7"><text class="c3" x="27.097" y="145.188" transform="rotate(-90 27.097 145.188)">Booted isolated request (ms)</text></g></g><g id="line2d_10"><path d="M 83.945 88.275 
-L 340.2 101.137 
-L 596.455 112.362 
+" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="211.591" transform="rotate(-0 51.32 211.591)">0</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 170.763 
+L 622.08 170.763 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="170.763" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="174.562" transform="rotate(-0 51.32 174.562)">20</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 133.734 
+L 622.08 133.734 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="133.734" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="137.533" transform="rotate(-0 51.32 137.533)">40</text></g></g><g id="ytick_4"><g id="line2d_10"><path d="M 58.32 96.705 
+L 622.08 96.705 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_11"><g><use xlink:href="#m131011f9a1" x="58.32" y="96.705" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="100.504" transform="rotate(-0 51.32 100.504)">60</text></g></g><g id="text_8"><text class="c3" x="33.117" y="145.188" transform="rotate(-90 33.117 145.188)">Booted isolated request (ms)</text></g></g><g id="line2d_12"><path d="M 83.945 190.105 
+L 340.2 191.759 
+L 596.455 188.221 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #abff5b; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m61e878b024" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -32,7 +34,7 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="88.275" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="101.137" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="112.362" class="c6"/></g></g><g id="line2d_11"><path clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #ffbd9a; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m7f0fc4f7d1" d="M 0 2 
+" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="190.105" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="191.759" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="188.221" class="c6"/></g></g><g id="line2d_13"><path clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #ffbd9a; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m7f0fc4f7d1" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
 C 2 -0.53 1.789 -1.039 1.414 -1.414 
@@ -42,9 +44,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"/></g><g id="line2d_12"><path d="M 83.945 110.74 
-L 340.2 109.99 
-L 596.455 104.658 
+" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"/></g><g id="line2d_14"><path d="M 83.945 119.705 
+L 340.2 111.913 
+L 596.455 88.466 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #d2b4ef; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m71117cc5d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -55,9 +57,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="110.74" class="c7"/><use xlink:href="#m71117cc5d6" x="340.2" y="109.99" class="c7"/><use xlink:href="#m71117cc5d6" x="596.455" y="104.658" class="c7"/></g></g><g id="line2d_13"><path d="M 83.945 118.636 
-L 340.2 117.383 
-L 596.455 112.37 
+" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="119.705" class="c7"/><use xlink:href="#m71117cc5d6" x="340.2" y="111.913" class="c7"/><use xlink:href="#m71117cc5d6" x="596.455" y="88.466" class="c7"/></g></g><g id="line2d_15"><path d="M 83.945 144.969 
+L 340.2 138.378 
+L 596.455 123.676 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #e9dc91; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m2263ea23d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -68,9 +70,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="118.636" class="c8"/><use xlink:href="#m2263ea23d6" x="340.2" y="117.383" class="c8"/><use xlink:href="#m2263ea23d6" x="596.455" y="112.37" class="c8"/></g></g><g id="line2d_14"><path d="M 83.945 202.101 
-L 340.2 198.838 
-L 596.455 198.203 
+" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="144.969" class="c8"/><use xlink:href="#m2263ea23d6" x="340.2" y="138.378" class="c8"/><use xlink:href="#m2263ea23d6" x="596.455" y="123.676" class="c8"/></g></g><g id="line2d_16"><path d="M 83.945 206.1 
+L 340.2 205.739 
+L 596.455 205.506 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #88cdb5; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m153a816141" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -81,7 +83,7 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="202.101" class="c9"/><use xlink:href="#m153a816141" x="340.2" y="198.838" class="c9"/><use xlink:href="#m153a816141" x="596.455" y="198.203" class="c9"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
+" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="206.1" class="c9"/><use xlink:href="#m153a816141" x="340.2" y="205.739" class="c9"/><use xlink:href="#m153a816141" x="596.455" y="205.506" class="c9"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
 L 58.32 82.584 
 " class="c10"/></g><g id="patch_4"><path d="M 622.08 207.792 
 L 622.08 82.584 
@@ -89,4 +91,4 @@ L 622.08 82.584
 L 622.08 207.792 
 " class="c10"/></g><g id="patch_6"><path d="M 58.32 82.584 
 L 622.08 82.584 
-" class="c10"/></g></g><g id="text_8"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">Share state carefully.</text></g><g id="text_9"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_10"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_11"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_14"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Logarithmic scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>
+" class="c10"/></g></g><g id="text_9"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">Share state carefully.</text></g><g id="text_10"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_11"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_14"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_15"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Linear scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>
