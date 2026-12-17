@@ -11,19 +11,17 @@ L 58.32 82.584
 z
 " class="c0"/></g><g id="matplotlib.axis_1"><g id="xtick_1"><g id="line2d_1"><defs><path id="meb49c0b95c" d="M 0 0 
 L 0 3.5 
-" class="c1"/></defs><g><use xlink:href="#meb49c0b95c" x="83.945" y="207.792" class="c2"/></g></g><g id="text_1"><text class="c3" x="83.945" y="221.631" transform="rotate(-0 83.945 221.631)">10 tasks</text></g></g><g id="xtick_2"><g id="line2d_2"><g><use xlink:href="#meb49c0b95c" x="254.782" y="207.792" class="c2"/></g></g><g id="text_2"><text class="c3" x="254.782" y="221.631" transform="rotate(-0 254.782 221.631)">100 tasks</text></g></g><g id="xtick_3"><g id="line2d_3"><g><use xlink:href="#meb49c0b95c" x="425.618" y="207.792" class="c2"/></g></g><g id="text_3"><text class="c3" x="425.618" y="221.631" transform="rotate(-0 425.618 221.631)">1000 tasks</text></g></g><g id="xtick_4"><g id="line2d_4"><g><use xlink:href="#meb49c0b95c" x="596.455" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c3" x="596.455" y="221.631" transform="rotate(-0 596.455 221.631)">10000 tasks</text></g></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_5"><path d="M 58.32 201.785 
-L 622.08 201.785 
+" class="c1"/></defs><g><use xlink:href="#meb49c0b95c" x="83.945" y="207.792" class="c2"/></g></g><g id="text_1"><text class="c3" x="83.945" y="221.631" transform="rotate(-0 83.945 221.631)">10 tasks</text></g></g><g id="xtick_2"><g id="line2d_2"><g><use xlink:href="#meb49c0b95c" x="254.782" y="207.792" class="c2"/></g></g><g id="text_2"><text class="c3" x="254.782" y="221.631" transform="rotate(-0 254.782 221.631)">100 tasks</text></g></g><g id="xtick_3"><g id="line2d_3"><g><use xlink:href="#meb49c0b95c" x="425.618" y="207.792" class="c2"/></g></g><g id="text_3"><text class="c3" x="425.618" y="221.631" transform="rotate(-0 425.618 221.631)">1000 tasks</text></g></g><g id="xtick_4"><g id="line2d_4"><g><use xlink:href="#meb49c0b95c" x="596.455" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c3" x="596.455" y="221.631" transform="rotate(-0 596.455 221.631)">10000 tasks</text></g></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_5"><path d="M 58.32 204.966 
+L 622.08 204.966 
 " clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_6"><defs><path id="m131011f9a1" d="M 0 0 
 L -3.5 0 
-" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="201.785" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="205.583" transform="rotate(-0 51.32 205.583)">1</text></g></g><g id="ytick_2"><g id="line2d_7"><path d="M 58.32 167.341 
-L 622.08 167.341 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_8"><g><use xlink:href="#m131011f9a1" x="58.32" y="167.341" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="171.139" transform="rotate(-0 51.32 171.139)">10</text></g></g><g id="ytick_3"><g id="line2d_9"><path d="M 58.32 132.897 
-L 622.08 132.897 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_10"><g><use xlink:href="#m131011f9a1" x="58.32" y="132.897" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="136.695" transform="rotate(-0 51.32 136.695)">100</text></g></g><g id="ytick_4"><g id="line2d_11"><path d="M 58.32 98.453 
-L 622.08 98.453 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_12"><g><use xlink:href="#m131011f9a1" x="58.32" y="98.453" class="c2"/></g></g><g id="text_8"><text class="c5" x="51.32" y="102.252" transform="rotate(-0 51.32 102.252)">1000</text></g></g><g id="text_9"><text class="c3" x="21.077" y="145.188" transform="rotate(-90 21.077 145.188)">Booted isolated request (ms)</text></g></g><g id="line2d_13"><path d="M 83.945 191.85 
-L 254.782 165.264 
-L 425.618 131.977 
+" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="204.966" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="208.765" transform="rotate(-0 51.32 208.765)">1</text></g></g><g id="ytick_2"><g id="line2d_7"><path d="M 58.32 160.844 
+L 622.08 160.844 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_8"><g><use xlink:href="#m131011f9a1" x="58.32" y="160.844" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="164.643" transform="rotate(-0 51.32 164.643)">10</text></g></g><g id="ytick_3"><g id="line2d_9"><path d="M 58.32 116.722 
+L 622.08 116.722 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_10"><g><use xlink:href="#m131011f9a1" x="58.32" y="116.722" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="120.521" transform="rotate(-0 51.32 120.521)">100</text></g></g><g id="text_8"><text class="c3" x="27.097" y="145.188" transform="rotate(-90 27.097 145.188)">Booted isolated request (ms)</text></g></g><g id="line2d_11"><path d="M 83.945 195.674 
+L 254.782 181.573 
+L 425.618 148.801 
 L 596.455 88.275 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #abff5b; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m61e878b024" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
@@ -35,10 +33,10 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="191.85" class="c6"/><use xlink:href="#m61e878b024" x="254.782" y="165.264" class="c6"/><use xlink:href="#m61e878b024" x="425.618" y="131.977" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="88.275" class="c6"/></g></g><g id="line2d_14"><path d="M 83.945 200.794 
-L 254.782 193.767 
-L 425.618 170.228 
-L 596.455 138.017 
+" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="195.674" class="c6"/><use xlink:href="#m61e878b024" x="254.782" y="181.573" class="c6"/><use xlink:href="#m61e878b024" x="425.618" y="148.801" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="88.275" class="c6"/></g></g><g id="line2d_12"><path d="M 83.945 199.225 
+L 254.782 193.354 
+L 425.618 163.937 
+L 596.455 123.79 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #ffbd9a; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m7f0fc4f7d1" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -49,10 +47,10 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="200.794" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="254.782" y="193.767" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="425.618" y="170.228" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="138.017" class="c7"/></g></g><g id="line2d_15"><path d="M 83.945 190.181 
-L 254.782 188.4 
-L 425.618 172.857 
-L 596.455 150.801 
+" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="199.225" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="254.782" y="193.354" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="425.618" y="163.937" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="123.79" class="c7"/></g></g><g id="line2d_13"><path d="M 83.945 189.278 
+L 254.782 187.364 
+L 425.618 167.317 
+L 596.455 141.462 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #d2b4ef; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m71117cc5d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -63,10 +61,10 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="190.181" class="c8"/><use xlink:href="#m71117cc5d6" x="254.782" y="188.4" class="c8"/><use xlink:href="#m71117cc5d6" x="425.618" y="172.857" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="150.801" class="c8"/></g></g><g id="line2d_16"><path d="M 83.945 167.25 
-L 254.782 166.218 
-L 425.618 164.269 
-L 596.455 156.54 
+" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="189.278" class="c8"/><use xlink:href="#m71117cc5d6" x="254.782" y="187.364" class="c8"/><use xlink:href="#m71117cc5d6" x="425.618" y="167.317" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="141.462" class="c8"/></g></g><g id="line2d_14"><path d="M 83.945 160.018 
+L 254.782 158.572 
+L 425.618 156.38 
+L 596.455 146.153 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #e9dc91; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m2263ea23d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -77,10 +75,10 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="167.25" class="c9"/><use xlink:href="#m2263ea23d6" x="254.782" y="166.218" class="c9"/><use xlink:href="#m2263ea23d6" x="425.618" y="164.269" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="156.54" class="c9"/></g></g><g id="line2d_17"><path d="M 83.945 202.101 
-L 254.782 198.887 
-L 425.618 185.351 
-L 596.455 158.239 
+" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="160.018" class="c9"/><use xlink:href="#m2263ea23d6" x="254.782" y="158.572" class="c9"/><use xlink:href="#m2263ea23d6" x="425.618" y="156.38" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="146.153" class="c9"/></g></g><g id="line2d_15"><path d="M 83.945 202.101 
+L 254.782 200.923 
+L 425.618 184.667 
+L 596.455 149.513 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #88cdb5; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m153a816141" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -91,7 +89,7 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="202.101" class="c10"/><use xlink:href="#m153a816141" x="254.782" y="198.887" class="c10"/><use xlink:href="#m153a816141" x="425.618" y="185.351" class="c10"/><use xlink:href="#m153a816141" x="596.455" y="158.239" class="c10"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
+" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="202.101" class="c10"/><use xlink:href="#m153a816141" x="254.782" y="200.923" class="c10"/><use xlink:href="#m153a816141" x="425.618" y="184.667" class="c10"/><use xlink:href="#m153a816141" x="596.455" y="149.513" class="c10"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
 L 58.32 82.584 
 " class="c11"/></g><g id="patch_4"><path d="M 622.08 207.792 
 L 622.08 82.584 
@@ -99,4 +97,4 @@ L 622.08 82.584
 L 622.08 207.792 
 " class="c11"/></g><g id="patch_6"><path d="M 58.32 82.584 
 L 622.08 82.584 
-" class="c11"/></g></g><g id="text_10"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">A little work in every branch.</text></g><g id="text_11"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_14"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_15"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_16"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Logarithmic scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>
+" class="c11"/></g></g><g id="text_9"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">A little work in every branch.</text></g><g id="text_10"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_11"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_14"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_15"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Logarithmic scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>

@@ -15,19 +15,19 @@ L 0 3.5
 L 622.08 207.792 
 " clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_5"><defs><path id="m131011f9a1" d="M 0 0 
 L -3.5 0 
-" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="211.591" transform="rotate(-0 51.32 211.591)">0</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 183.64 
-L 622.08 183.64 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="183.64" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="187.439" transform="rotate(-0 51.32 187.439)">25</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 159.488 
-L 622.08 159.488 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="159.488" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="163.287" transform="rotate(-0 51.32 163.287)">50</text></g></g><g id="ytick_4"><g id="line2d_10"><path d="M 58.32 135.336 
-L 622.08 135.336 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_11"><g><use xlink:href="#m131011f9a1" x="58.32" y="135.336" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="139.135" transform="rotate(-0 51.32 139.135)">75</text></g></g><g id="ytick_5"><g id="line2d_12"><path d="M 58.32 111.185 
-L 622.08 111.185 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_13"><g><use xlink:href="#m131011f9a1" x="58.32" y="111.185" class="c2"/></g></g><g id="text_8"><text class="c5" x="51.32" y="114.983" transform="rotate(-0 51.32 114.983)">100</text></g></g><g id="ytick_6"><g id="line2d_14"><path d="M 58.32 87.033 
-L 622.08 87.033 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_15"><g><use xlink:href="#m131011f9a1" x="58.32" y="87.033" class="c2"/></g></g><g id="text_9"><text class="c5" x="51.32" y="90.831" transform="rotate(-0 51.32 90.831)">125</text></g></g><g id="text_10"><text class="c3" x="27.097" y="145.188" transform="rotate(-90 27.097 145.188)">Sampled tree RSS (MiB)</text></g></g><g id="line2d_16"><path d="M 83.945 199.097 
-L 340.2 198.856 
-L 596.455 198.614 
+" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="211.591" transform="rotate(-0 51.32 211.591)">0</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 183.639 
+L 622.08 183.639 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="183.639" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="187.437" transform="rotate(-0 51.32 187.437)">25</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 159.485 
+L 622.08 159.485 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="159.485" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="163.284" transform="rotate(-0 51.32 163.284)">50</text></g></g><g id="ytick_4"><g id="line2d_10"><path d="M 58.32 135.332 
+L 622.08 135.332 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_11"><g><use xlink:href="#m131011f9a1" x="58.32" y="135.332" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="139.131" transform="rotate(-0 51.32 139.131)">75</text></g></g><g id="ytick_5"><g id="line2d_12"><path d="M 58.32 111.178 
+L 622.08 111.178 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_13"><g><use xlink:href="#m131011f9a1" x="58.32" y="111.178" class="c2"/></g></g><g id="text_8"><text class="c5" x="51.32" y="114.977" transform="rotate(-0 51.32 114.977)">100</text></g></g><g id="ytick_6"><g id="line2d_14"><path d="M 58.32 87.025 
+L 622.08 87.025 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_15"><g><use xlink:href="#m131011f9a1" x="58.32" y="87.025" class="c2"/></g></g><g id="text_9"><text class="c5" x="51.32" y="90.824" transform="rotate(-0 51.32 90.824)">125</text></g></g><g id="text_10"><text class="c3" x="27.097" y="145.188" transform="rotate(-90 27.097 145.188)">Sampled tree RSS (MiB)</text></g></g><g id="line2d_16"><path d="M 83.945 199.218 
+L 340.2 199.218 
+L 596.455 198.855 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #abff5b; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m61e878b024" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -38,8 +38,8 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="199.097" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="198.856" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="198.614" class="c6"/></g></g><g id="line2d_17"><path d="M 83.945 151.118 
-L 340.2 130.129 
+" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="199.218" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="199.218" class="c6"/><use xlink:href="#m61e878b024" x="596.455" y="198.855" class="c6"/></g></g><g id="line2d_17"><path d="M 83.945 151.099 
+L 340.2 130.128 
 L 596.455 88.403 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #ffbd9a; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m7f0fc4f7d1" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
@@ -51,9 +51,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="151.118" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="340.2" y="130.129" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="88.403" class="c7"/></g></g><g id="line2d_18"><path d="M 83.945 138.959 
-L 340.2 126.159 
-L 596.455 101.478 
+" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="151.099" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="340.2" y="130.128" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="88.403" class="c7"/></g></g><g id="line2d_18"><path d="M 83.945 138.91 
+L 340.2 126.395 
+L 596.455 101.276 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #d2b4ef; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m71117cc5d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -64,9 +64,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="138.959" class="c8"/><use xlink:href="#m71117cc5d6" x="340.2" y="126.159" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="101.478" class="c8"/></g></g><g id="line2d_19"><path d="M 83.945 170.511 
-L 340.2 167.504 
-L 596.455 158.537 
+" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="138.91" class="c8"/><use xlink:href="#m71117cc5d6" x="340.2" y="126.395" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="101.276" class="c8"/></g></g><g id="line2d_19"><path d="M 83.945 170.264 
+L 340.2 166.644 
+L 596.455 158.183 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #e9dc91; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m2263ea23d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -77,7 +77,7 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="170.511" class="c9"/><use xlink:href="#m2263ea23d6" x="340.2" y="167.504" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="158.537" class="c9"/></g></g><g id="line2d_20"><path d="M 83.945 204.773 
+" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="170.264" class="c9"/><use xlink:href="#m2263ea23d6" x="340.2" y="166.644" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="158.183" class="c9"/></g></g><g id="line2d_20"><path d="M 83.945 204.773 
 L 340.2 204.773 
 L 596.455 204.773 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #88cdb5; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m153a816141" d="M 0 2 

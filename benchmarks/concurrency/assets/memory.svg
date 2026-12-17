@@ -15,16 +15,18 @@ L 0 3.5
 L 622.08 207.792 
 " clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_5"><defs><path id="m131011f9a1" d="M 0 0 
 L -3.5 0 
-" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="211.591" transform="rotate(-0 51.32 211.591)">0</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 181.933 
-L 622.08 181.933 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="181.933" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="185.731" transform="rotate(-0 51.32 185.731)">20</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 156.073 
-L 622.08 156.073 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="156.073" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="159.872" transform="rotate(-0 51.32 159.872)">40</text></g></g><g id="ytick_4"><g id="line2d_10"><path d="M 58.32 130.214 
-L 622.08 130.214 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_11"><g><use xlink:href="#m131011f9a1" x="58.32" y="130.214" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="134.013" transform="rotate(-0 51.32 134.013)">60</text></g></g><g id="ytick_5"><g id="line2d_12"><path d="M 58.32 104.354 
-L 622.08 104.354 
-" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_13"><g><use xlink:href="#m131011f9a1" x="58.32" y="104.354" class="c2"/></g></g><g id="text_8"><text class="c5" x="51.32" y="108.153" transform="rotate(-0 51.32 108.153)">80</text></g></g><g id="text_9"><text class="c3" x="33.117" y="145.188" transform="rotate(-90 33.117 145.188)">Held tree RSS (MiB)</text></g></g><g id="line2d_14"><path d="M 83.945 178.054 
-L 340.2 88.354 
+" class="c1"/></defs><g><use xlink:href="#m131011f9a1" x="58.32" y="207.792" class="c2"/></g></g><g id="text_4"><text class="c5" x="51.32" y="211.591" transform="rotate(-0 51.32 211.591)">0</text></g></g><g id="ytick_2"><g id="line2d_6"><path d="M 58.32 186.054 
+L 622.08 186.054 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_7"><g><use xlink:href="#m131011f9a1" x="58.32" y="186.054" class="c2"/></g></g><g id="text_5"><text class="c5" x="51.32" y="189.853" transform="rotate(-0 51.32 189.853)">10</text></g></g><g id="ytick_3"><g id="line2d_8"><path d="M 58.32 164.317 
+L 622.08 164.317 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_9"><g><use xlink:href="#m131011f9a1" x="58.32" y="164.317" class="c2"/></g></g><g id="text_6"><text class="c5" x="51.32" y="168.116" transform="rotate(-0 51.32 168.116)">20</text></g></g><g id="ytick_4"><g id="line2d_10"><path d="M 58.32 142.579 
+L 622.08 142.579 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_11"><g><use xlink:href="#m131011f9a1" x="58.32" y="142.579" class="c2"/></g></g><g id="text_7"><text class="c5" x="51.32" y="146.378" transform="rotate(-0 51.32 146.378)">30</text></g></g><g id="ytick_5"><g id="line2d_12"><path d="M 58.32 120.842 
+L 622.08 120.842 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_13"><g><use xlink:href="#m131011f9a1" x="58.32" y="120.842" class="c2"/></g></g><g id="text_8"><text class="c5" x="51.32" y="124.641" transform="rotate(-0 51.32 124.641)">40</text></g></g><g id="ytick_6"><g id="line2d_14"><path d="M 58.32 99.105 
+L 622.08 99.105 
+" clip-path="url(#paa4b8ae94c)" class="c4"/></g><g id="line2d_15"><g><use xlink:href="#m131011f9a1" x="58.32" y="99.105" class="c2"/></g></g><g id="text_9"><text class="c5" x="51.32" y="102.903" transform="rotate(-0 51.32 102.903)">50</text></g></g><g id="text_10"><text class="c3" x="33.117" y="145.188" transform="rotate(-90 33.117 145.188)">Held tree RSS (MiB)</text></g></g><g id="line2d_16"><path d="M 83.945 175.729 
+L 340.2 156.981 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #abff5b; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m61e878b024" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -35,9 +37,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="178.054" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="88.354" class="c6"/></g></g><g id="line2d_15"><path d="M 83.945 180.705 
-L 340.2 179.246 
-L 596.455 166.806 
+" style="stroke: #abff5b"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m61e878b024" x="83.945" y="175.729" class="c6"/><use xlink:href="#m61e878b024" x="340.2" y="156.981" class="c6"/></g></g><g id="line2d_17"><path d="M 83.945 161.999 
+L 340.2 159.8 
+L 596.455 138.631 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #ffbd9a; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m7f0fc4f7d1" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -48,9 +50,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="180.705" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="340.2" y="179.246" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="166.806" class="c7"/></g></g><g id="line2d_16"><path d="M 83.945 145.083 
-L 340.2 143.083 
-L 596.455 136.78 
+" style="stroke: #ffbd9a"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m7f0fc4f7d1" x="83.945" y="161.999" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="340.2" y="159.8" class="c7"/><use xlink:href="#m7f0fc4f7d1" x="596.455" y="138.631" class="c7"/></g></g><g id="line2d_18"><path d="M 83.945 102.093 
+L 340.2 99.003 
+L 596.455 88.236 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #d2b4ef; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m71117cc5d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -61,9 +63,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="145.083" class="c8"/><use xlink:href="#m71117cc5d6" x="340.2" y="143.083" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="136.78" class="c8"/></g></g><g id="line2d_17"><path d="M 83.945 178.054 
-L 340.2 175.145 
-L 596.455 169.973 
+" style="stroke: #d2b4ef"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m71117cc5d6" x="83.945" y="102.093" class="c8"/><use xlink:href="#m71117cc5d6" x="340.2" y="99.003" class="c8"/><use xlink:href="#m71117cc5d6" x="596.455" y="88.236" class="c8"/></g></g><g id="line2d_19"><path d="M 83.945 157.796 
+L 340.2 152.361 
+L 596.455 144.21 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #e9dc91; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m2263ea23d6" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -74,9 +76,9 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="178.054" class="c9"/><use xlink:href="#m2263ea23d6" x="340.2" y="175.145" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="169.973" class="c9"/></g></g><g id="line2d_18"><path d="M 83.945 203.751 
-L 340.2 200.681 
-L 596.455 169.649 
+" style="stroke: #e9dc91"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m2263ea23d6" x="83.945" y="157.796" class="c9"/><use xlink:href="#m2263ea23d6" x="340.2" y="152.361" class="c9"/><use xlink:href="#m2263ea23d6" x="596.455" y="144.21" class="c9"/></g></g><g id="line2d_20"><path d="M 83.945 201.271 
+L 340.2 195.836 
+L 596.455 143.666 
 " clip-path="url(#paa4b8ae94c)" style="fill: none; stroke: #88cdb5; stroke-width: 1.6; stroke-linecap: square"/><defs><path id="m153a816141" d="M 0 2 
 C 0.53 2 1.039 1.789 1.414 1.414 
 C 1.789 1.039 2 0.53 2 0 
@@ -87,7 +89,7 @@ C -1.789 -1.039 -2 -0.53 -2 0
 C -2 0.53 -1.789 1.039 -1.414 1.414 
 C -1.039 1.789 -0.53 2 0 2 
 z
-" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="203.751" class="c10"/><use xlink:href="#m153a816141" x="340.2" y="200.681" class="c10"/><use xlink:href="#m153a816141" x="596.455" y="169.649" class="c10"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
+" style="stroke: #88cdb5"/></defs><g clip-path="url(#paa4b8ae94c)"><use xlink:href="#m153a816141" x="83.945" y="201.271" class="c10"/><use xlink:href="#m153a816141" x="340.2" y="195.836" class="c10"/><use xlink:href="#m153a816141" x="596.455" y="143.666" class="c10"/></g></g><g id="patch_3"><path d="M 58.32 207.792 
 L 58.32 82.584 
 " class="c11"/></g><g id="patch_4"><path d="M 622.08 207.792 
 L 622.08 82.584 
@@ -95,4 +97,4 @@ L 622.08 82.584
 L 622.08 207.792 
 " class="c11"/></g><g id="patch_6"><path d="M 58.32 82.584 
 L 622.08 82.584 
-" class="c11"/></g></g><g id="text_10"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">Keep work alive.</text></g><g id="text_11"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_14"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_15"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_16"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Linear scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>
+" class="c11"/></g></g><g id="text_11"><text style="font-size: 11px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #b6c4ae" x="324" y="28.397" transform="rotate(-0 324 28.397)">Keep work alive.</text></g><g id="text_12"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #abff5b" x="110.16" y="55.944" transform="rotate(-0 110.16 55.944)">Nift</text></g><g id="text_13"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #ffbd9a" x="213.84" y="55.944" transform="rotate(-0 213.84 55.944)">Python</text></g><g id="text_14"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #d2b4ef" x="317.52" y="55.944" transform="rotate(-0 317.52 55.944)">Node</text></g><g id="text_15"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #e9dc91" x="421.2" y="55.944" transform="rotate(-0 421.2 55.944)">Bun</text></g><g id="text_16"><text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #88cdb5" x="524.88" y="55.944" transform="rotate(-0 524.88 55.944)">Go</text></g><g id="text_17"><text style="font-size: 8px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #879583" x="622.08" y="246.42" transform="rotate(-0 622.08 246.42)">Linear scale</text></g></g><defs><clipPath id="paa4b8ae94c"><rect x="58.32" y="82.584" width="563.76" height="125.208"/></clipPath></defs></svg>

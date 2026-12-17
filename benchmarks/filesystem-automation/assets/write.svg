@@ -6,35 +6,35 @@
 <path d="M70 263.33333333333337H805" stroke="#3b463d"/><text x="58" y="267.33333333333337" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">1000</text>
 <path d="M70 176.66666666666669H805" stroke="#3b463d"/><text x="58" y="180.66666666666669" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">10000</text>
 <path d="M70 90.0H805" stroke="#3b463d"/><text x="58" y="94.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">100000</text>
-<path d="M110.0 350V256.45162526881495" stroke="#b1ff68" stroke-width="14"/><circle cx="110.0" cy="256.45162526881495" r="3" fill="#b1ff68"/>
-<path d="M246.0 350V244.3038628751337" stroke="#b1ff68" stroke-width="14"/><circle cx="246.0" cy="244.3038628751337" r="3" fill="#b1ff68"/>
-<path d="M382.0 350V307.42922914448565" stroke="#b1ff68" stroke-width="14"/><circle cx="382.0" cy="307.42922914448565" r="3" fill="#b1ff68"/>
-<path d="M518.0 350V309.5299213224623" stroke="#b1ff68" stroke-width="14"/><circle cx="518.0" cy="309.5299213224623" r="3" fill="#b1ff68"/>
-<path d="M654.0 350V170.6387250667119" stroke="#b1ff68" stroke-width="14"/><circle cx="654.0" cy="170.6387250667119" r="3" fill="#b1ff68"/>
+<path d="M110.0 350V259.9924648288849" stroke="#b1ff68" stroke-width="14"/><circle cx="110.0" cy="259.9924648288849" r="3" fill="#b1ff68"/>
+<path d="M246.0 350V247.09638382643868" stroke="#b1ff68" stroke-width="14"/><circle cx="246.0" cy="247.09638382643868" r="3" fill="#b1ff68"/>
+<path d="M382.0 350V308.45799272128244" stroke="#b1ff68" stroke-width="14"/><circle cx="382.0" cy="308.45799272128244" r="3" fill="#b1ff68"/>
+<path d="M518.0 350V312.8093025330377" stroke="#b1ff68" stroke-width="14"/><circle cx="518.0" cy="312.8093025330377" r="3" fill="#b1ff68"/>
+<path d="M654.0 350V176.43127453077358" stroke="#b1ff68" stroke-width="14"/><circle cx="654.0" cy="176.43127453077358" r="3" fill="#b1ff68"/>
 <circle cx="80" cy="410" r="4" fill="#b1ff68"/><text x="92" y="414" fill="#b1ff68" font-family="sans-serif" font-size="14">Nift</text>
-<path d="M132.0 350V264.9828344533359" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="264.9828344533359" r="3" fill="#ffbd9a"/>
-<path d="M268.0 350V248.65811897878092" stroke="#ffbd9a" stroke-width="14"/><circle cx="268.0" cy="248.65811897878092" r="3" fill="#ffbd9a"/>
-<path d="M404.0 350V334.27500337364756" stroke="#ffbd9a" stroke-width="14"/><circle cx="404.0" cy="334.27500337364756" r="3" fill="#ffbd9a"/>
-<path d="M540.0 350V338.3281729113543" stroke="#ffbd9a" stroke-width="14"/><circle cx="540.0" cy="338.3281729113543" r="3" fill="#ffbd9a"/>
-<path d="M676.0 350V166.35810627950474" stroke="#ffbd9a" stroke-width="14"/><circle cx="676.0" cy="166.35810627950474" r="3" fill="#ffbd9a"/>
+<path d="M132.0 350V270.75719760377234" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="270.75719760377234" r="3" fill="#ffbd9a"/>
+<path d="M268.0 350V255.30431173370323" stroke="#ffbd9a" stroke-width="14"/><circle cx="268.0" cy="255.30431173370323" r="3" fill="#ffbd9a"/>
+<path d="M404.0 350V333.5039875841226" stroke="#ffbd9a" stroke-width="14"/><circle cx="404.0" cy="333.5039875841226" r="3" fill="#ffbd9a"/>
+<path d="M540.0 350V338.88265149503627" stroke="#ffbd9a" stroke-width="14"/><circle cx="540.0" cy="338.88265149503627" r="3" fill="#ffbd9a"/>
+<path d="M676.0 350V173.6997837773314" stroke="#ffbd9a" stroke-width="14"/><circle cx="676.0" cy="173.6997837773314" r="3" fill="#ffbd9a"/>
 <circle cx="230" cy="410" r="4" fill="#ffbd9a"/><text x="242" y="414" fill="#ffbd9a" font-family="sans-serif" font-size="14">Python</text>
-<path d="M154.0 350V274.3208284440337" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="274.3208284440337" r="3" fill="#d2b4ef"/>
-<path d="M290.0 350V258.28055680818557" stroke="#d2b4ef" stroke-width="14"/><circle cx="290.0" cy="258.28055680818557" r="3" fill="#d2b4ef"/>
-<path d="M426.0 350V320.6988435407588" stroke="#d2b4ef" stroke-width="14"/><circle cx="426.0" cy="320.6988435407588" r="3" fill="#d2b4ef"/>
-<path d="M562.0 350V319.43944600895696" stroke="#d2b4ef" stroke-width="14"/><circle cx="562.0" cy="319.43944600895696" r="3" fill="#d2b4ef"/>
-<path d="M698.0 350V159.15733362125437" stroke="#d2b4ef" stroke-width="14"/><circle cx="698.0" cy="159.15733362125437" r="3" fill="#d2b4ef"/>
+<path d="M154.0 350V281.03061711839166" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="281.03061711839166" r="3" fill="#d2b4ef"/>
+<path d="M290.0 350V260.33241840510635" stroke="#d2b4ef" stroke-width="14"/><circle cx="290.0" cy="260.33241840510635" r="3" fill="#d2b4ef"/>
+<path d="M426.0 350V319.4053677045299" stroke="#d2b4ef" stroke-width="14"/><circle cx="426.0" cy="319.4053677045299" r="3" fill="#d2b4ef"/>
+<path d="M562.0 350V322.47385064376095" stroke="#d2b4ef" stroke-width="14"/><circle cx="562.0" cy="322.47385064376095" r="3" fill="#d2b4ef"/>
+<path d="M698.0 350V167.9205344808026" stroke="#d2b4ef" stroke-width="14"/><circle cx="698.0" cy="167.9205344808026" r="3" fill="#d2b4ef"/>
 <circle cx="380" cy="410" r="4" fill="#d2b4ef"/><text x="392" y="414" fill="#d2b4ef" font-family="sans-serif" font-size="14">Node</text>
-<path d="M176.0 350V275.2202041535923" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="275.2202041535923" r="3" fill="#e9dc91"/>
-<path d="M312.0 350V293.19930929271135" stroke="#e9dc91" stroke-width="14"/><circle cx="312.0" cy="293.19930929271135" r="3" fill="#e9dc91"/>
-<path d="M448.0 350V329.9777245540301" stroke="#e9dc91" stroke-width="14"/><circle cx="448.0" cy="329.9777245540301" r="3" fill="#e9dc91"/>
-<path d="M584.0 350V330.12082292642754" stroke="#e9dc91" stroke-width="14"/><circle cx="584.0" cy="330.12082292642754" r="3" fill="#e9dc91"/>
-<path d="M720.0 350V186.19271381665274" stroke="#e9dc91" stroke-width="14"/><circle cx="720.0" cy="186.19271381665274" r="3" fill="#e9dc91"/>
+<path d="M176.0 350V282.9654550629811" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="282.9654550629811" r="3" fill="#e9dc91"/>
+<path d="M312.0 350V294.6373237556621" stroke="#e9dc91" stroke-width="14"/><circle cx="312.0" cy="294.6373237556621" r="3" fill="#e9dc91"/>
+<path d="M448.0 350V329.6102921983591" stroke="#e9dc91" stroke-width="14"/><circle cx="448.0" cy="329.6102921983591" r="3" fill="#e9dc91"/>
+<path d="M584.0 350V332.46365837291046" stroke="#e9dc91" stroke-width="14"/><circle cx="584.0" cy="332.46365837291046" r="3" fill="#e9dc91"/>
+<path d="M720.0 350V190.34675686202522" stroke="#e9dc91" stroke-width="14"/><circle cx="720.0" cy="190.34675686202522" r="3" fill="#e9dc91"/>
 <circle cx="530" cy="410" r="4" fill="#e9dc91"/><text x="542" y="414" fill="#e9dc91" font-family="sans-serif" font-size="14">Bun</text>
-<path d="M198.0 350V279.50600682673354" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="279.50600682673354" r="3" fill="#88cdb5"/>
-<path d="M334.0 350V261.405181802581" stroke="#88cdb5" stroke-width="14"/><circle cx="334.0" cy="261.405181802581" r="3" fill="#88cdb5"/>
-<path d="M470.0 350V332.7907612382141" stroke="#88cdb5" stroke-width="14"/><circle cx="470.0" cy="332.7907612382141" r="3" fill="#88cdb5"/>
-<path d="M606.0 350V333.91171398740477" stroke="#88cdb5" stroke-width="14"/><circle cx="606.0" cy="333.91171398740477" r="3" fill="#88cdb5"/>
-<path d="M742.0 350V189.98619110519655" stroke="#88cdb5" stroke-width="14"/><circle cx="742.0" cy="189.98619110519655" r="3" fill="#88cdb5"/>
+<path d="M198.0 350V285.4995206257056" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="285.4995206257056" r="3" fill="#88cdb5"/>
+<path d="M334.0 350V265.75249595340927" stroke="#88cdb5" stroke-width="14"/><circle cx="334.0" cy="265.75249595340927" r="3" fill="#88cdb5"/>
+<path d="M470.0 350V331.66424495859974" stroke="#88cdb5" stroke-width="14"/><circle cx="470.0" cy="331.66424495859974" r="3" fill="#88cdb5"/>
+<path d="M606.0 350V336.28974901044546" stroke="#88cdb5" stroke-width="14"/><circle cx="606.0" cy="336.28974901044546" r="3" fill="#88cdb5"/>
+<path d="M742.0 350V197.50919680222407" stroke="#88cdb5" stroke-width="14"/><circle cx="742.0" cy="197.50919680222407" r="3" fill="#88cdb5"/>
 <circle cx="680" cy="410" r="4" fill="#88cdb5"/><text x="692" y="414" fill="#88cdb5" font-family="sans-serif" font-size="14">Go</text>
 <text x="150.0" y="377" text-anchor="middle" fill="#dce4dd" font-family="sans-serif" font-size="12">Create 10k</text>
 <text x="286.0" y="377" text-anchor="middle" fill="#dce4dd" font-family="sans-serif" font-size="12">Overwrite 10k</text>
