@@ -1,0 +1,156 @@
+@json(report, "content/sites/artic/data/report.json")
+<header class="mast">
+  <a class="brand" href="@path('sites/artic/')"><i aria-hidden="true"></i><span>Nift Labs</span> · Artic</a>
+  <nav aria-label="Report sections">
+    <a href="@path('sites/artic/')#collection">Collection</a>
+    <a href="@path('sites/artic/')#measure">Measurements</a>
+    <a href="@path('sites/artic/')#verify">Verification</a>
+    <a href="@path('sites/artic/')#maintain">Maintenance</a>
+    <a href="@path('sites/artic/')#verdict">Verdict</a>
+  </nav>
+  <a class="back" href="@path('sites/')">← All experiments</a>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Collection study · 13 December 2026 dataset snapshot</p>
+      <h1>A collection <em>generated twice</em>.</h1>
+      <p class="lede">166,512 Art Institute of Chicago routes, generated as a faithful Nift migration and an agent-native rebuild — verified against Laravel and measured on one small machine.</p>
+      <p>The public API dataset supplies the records; two Nift v4.15.0 projects turn them into static catalogues. The variable is the source shape an agent inherits.</p>
+      <p class="independent"><strong>Read this first.</strong> Unofficial experiment, not affiliated with or endorsed by the Art Institute of Chicago. Image slots are placeholders; no remote imagery is requested. Private Twill CMS content and live services are not invented.</p>
+      <p class="actions"><a class="button" href="@path('sites/artic/')#measure">See the measurements</a><a class="button alt" href="https://github.com/nift-experiments/artic">Faithful repository ↗</a><a class="button alt" href="https://github.com/nift-experiments/artic-agent">Agent repository ↗</a></p>
+    </div>
+    <figure class="plate">
+      <svg viewBox="0 0 620 390" role="img" aria-label="Two arched catalogue frames, one gilt and one olive, holding the same grid of records">
+        <defs><pattern id="fine" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#2c2620" stroke-width="1"/></pattern></defs>
+        <rect width="620" height="390" fill="#171411"/><rect x="14" y="14" width="592" height="362" fill="url(#fine)" opacity=".55"/>
+        <g fill="none" stroke="#c8a45c" stroke-width="2"><path d="M92 300V168c0-52 40-92 92-92s92 40 92 92v132"/><path d="M110 300V170c0-42 32-74 74-74s74 32 74 74v130" stroke-width="1"/><path d="M132 300V172c0-30 22-52 52-52s52 22 52 52v128" stroke="#3a332b"/></g>
+        <g fill="#c8a45c" opacity=".85"><rect x="145" y="163" width="78" height="10"/><rect x="145" y="184" width="58" height="10"/><rect x="145" y="205" width="78" height="10"/><rect x="145" y="226" width="66" height="10"/><rect x="145" y="247" width="44" height="10"/></g>
+        <g fill="none" stroke="#98a06f" stroke-width="2"><path d="M344 300V168c0-52 40-92 92-92s92 40 92 92v132"/><path d="M362 300V170c0-42 32-74 74-74s74 32 74 74v130" stroke-width="1"/></g>
+        <g fill="#98a06f" opacity=".85"><rect x="392" y="163" width="4" height="94"/><rect x="404" y="163" width="4" height="94"/><rect x="416" y="163" width="4" height="94"/><rect x="428" y="163" width="4" height="94"/><rect x="440" y="163" width="4" height="94"/><rect x="452" y="163" width="4" height="94"/><rect x="464" y="163" width="4" height="94"/><rect x="476" y="163" width="4" height="94"/></g>
+        <g fill="#f1e8d6" font-family="Georgia,serif"><text x="145" y="300" font-size="21">166,512</text><text x="392" y="300" font-size="21">166,512</text></g>
+        <g fill="#b3a793" font-family="monospace" font-size="11"><text x="145" y="322">FAITHFUL · A</text><text x="392" y="322">AGENT · B</text><text x="145" y="342">UPSTREAM SHELL</text><text x="392" y="342">LEAN SOURCE MODEL</text></g>
+        <path d="M294 214h34" stroke="#c16a45" stroke-width="2"/><circle cx="311" cy="214" r="5" fill="#c16a45"/>
+        <text x="20" y="374" fill="#8d8271" font-family="monospace" font-size="10">FIG. 1 — TWO READINGS OF ONE CATALOGUE</text>
+      </svg>
+      <figcaption class="plate-caption"><span>Fig. 1 · Two readings</span><span>One dataset · two source shapes</span></figcaption>
+    </figure>
+  </section>
+  <nav class="section-nav wrap" aria-label="Contents">
+    <a href="@path('sites/artic/')#collection">01 Collection</a><a href="@path('sites/artic/')#renderings">02 Renderings</a><a href="@path('sites/artic/')#measure">03 Measurements</a><a href="@path('sites/artic/')#verify">04 Verification</a><a href="@path('sites/artic/')#maintain">05 Maintenance</a><a href="@path('sites/artic/')#verdict">06 Verdict</a><a href="@path('sites/artic/')#reproduce">07 Reproduce</a>
+  </nav>
+
+  <section class="chapter wrap" id="collection">
+    <p class="eyebrow">01 · The collection</p>
+    <h2>One inventory, two source shapes</h2>
+    <p class="intro">The pinned <code>api-data</code> snapshot holds 140,127 artworks, 15,317 referenced artists, 6,267 exhibitions, 2,941 events and public content. Both migrations render <strong>$[report.routes]</strong> canonical routes, <strong>$[report.redirects]</strong> slugless redirects and <strong>$[report.rewrites]</strong> overlong-path rewrites. No duplicate routes were added; 19 CMS-only navigation targets are honest placeholders.</p>
+    <div class="three">
+      @for(m : report.metrics){<article class="card"><p class="eyebrow">$[m.l]</p><p class="metric-v">$[m.v]</p><p>$[m.n]</p></article>}
+    </div>
+    <p>Twill editorial blocks, forms, ticketing, tours and live search facets are not in the public dataset. Per-record rights notices remain (artwork metadata CC0, descriptions CC-BY 4.0, web/CMS copy under the dataset’s noncommercial-education notice).</p>
+  </section>
+
+  <section class="chapter wrap" id="renderings">
+    <p class="eyebrow">02 · Two renderings</p>
+    <h2>Same catalogue, different inheritance</h2>
+    <p class="intro">Both projects share the preprocessing boundary, Nift templates and browser-side search. Faithful keeps the upstream design system and compiled frontend assets; agent replaces them with hand-authored CSS, compact templates and row-array indexes.</p>
+    <div class="two">
+      <article class="card upstream"><p class="eyebrow">Experiment A · faithful</p><h3>Keep the museum’s surface</h3><p>Upstream Blade-inspired structure, compiled CSS/JS from the public source, ARIA tabs, the original navigation and visual language. A browser visitor should recognise artic.edu.</p><ul class="tick"><li>1.2 MB CSS + 525 KB JS, notices preserved.</li><li>Tombstone tables, tabs, cards, inherited links.</li><li>Heavier output and larger reading surface.</li></ul></article>
+      <article class="card agent"><p class="eyebrow">Experiment B · agent-oriented</p><h3>Make the source legible</h3><p>One obvious template per family, four tiny partials, explicit data allow-lists, native <code>&lt;details&gt;</code> disclosure and a 5.8 KB stylesheet. The same information architecture, rewritten for rapid human and machine editing.</p><ul class="tick"><li>No Node, Composer or framework runtime.</li><li>Compact contexts and row-array index; much smaller output.</li><li>Different visual execution, not a pixel clone.</li></ul></article>
+    </div>
+    <div class="table-scroll" tabindex="0">
+      <table><caption>Measured shape of the two publications</caption><thead><tr><th scope="col">Dimension</th><th scope="col">Faithful A</th><th scope="col">Agent B</th></tr></thead><tbody>
+        @for(row : report.compare){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td></tr>}
+      </tbody></table>
+    </div>
+  </section>
+
+  <section class="chapter wrap" id="measure">
+    <p class="eyebrow">03 · Measurements</p>
+    <h2>The whole catalogue in minutes</h2>
+    <p class="intro">All timings are wall-clock seconds from cold outputs on one Linode <strong>g6-standard-4</strong> (4 vCPU, 8 GiB, us-east, Ubuntu 26.04); Nift v4.15.0 was unchanged. Faithful pipeline n=5, agent n=3; prepare n=2; Nift render and search n=3. Values are medians; RSS is peak resident memory of the measured process.</p>
+    <div class="chart"><h3>Full pipeline and Nift render</h3><p class="cap">Lower is better · medians in seconds · pipeline n=5/3, Nift n=3</p><div class="bars">
+      @for(b : report.bars){<div class="bar-row"><span class="lbl">$[b.l]</span><div class="track"><span class="$[b.c]" style="width:$[b.p]%"></span></div><span class="val">$[b.v]</span></div>}
+    </div><p class="legend"><span><i class="c-gilt"></i>Faithful</span><span><i class="c-olive"></i>Agent</span></p></div>
+    <div class="table-scroll" tabindex="0"><table><caption>Isolated stages · medians (range) in seconds, peak RSS in MiB</caption><thead><tr><th scope="col">Metric</th><th scope="col">Faithful A</th><th scope="col">Agent B</th><th scope="col">Scope</th></tr></thead><tbody>
+      @for(row : report.builds){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td><td>$[row.n]</td></tr>}
+    </tbody></table></div>
+    <h3 class="sub">Scaling the page render</h3>
+    <p>Each subset keeps all non-artwork routes and adds the first N artwork pages; the full row is the complete 166,512-route publication.</p>
+    <div class="table-scroll" tabindex="0"><table><caption>Nift build --all over prepared subsets</caption><thead><tr><th scope="col">Tracked routes</th><th scope="col">Faithful time · RSS</th><th scope="col">Agent time · RSS</th></tr></thead><tbody>
+      @for(row : report.scale){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td></tr>}
+    </tbody></table></div>
+    <h3 class="sub">Changing one thing</h3>
+    <div class="table-scroll" tabindex="0"><table><caption>Incremental runs on a 36,385-route subset (10,000 artworks) · n=2</caption><thead><tr><th scope="col">Case</th><th scope="col">Faithful A</th><th scope="col">Agent B</th><th scope="col">Meaning</th></tr></thead><tbody>
+      @for(row : report.incremental){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td><td>$[row.n]</td></tr>}
+    </tbody></table></div>
+    <p class="note warn"><strong>Nift v4.15.0 incremental caveat.</strong> At 166,512 tracked pages, incremental <code>nift build</code> spends minutes scanning metadata. $[report.probe] This is Nift-core behaviour, not a benchmark bypass; complete publications use <code>nift build --all</code>, and the agent source still pays the same scan.</p>
+    <h3 class="sub">Serving the same corner of the museum</h3>
+    <p>Laravel ran from pinned source with a deterministic adapter, PHP-FPM and PostgreSQL; nginx served static output directly. <code>wrk -t2 -c20 -d10s</code> measured pages; uncached rows disable Laravel’s API cache. Nginx used <code>try_files</code>; the redirect map is verified separately.</p>
+    <div class="table-scroll" tabindex="0"><table><caption>Throughput and p99 latency by page family · † wrk socket timeouts occurred (counts in notes)</caption><thead><tr><th scope="col">Page</th><th scope="col">Faithful static</th><th scope="col">Agent static</th><th scope="col">Laravel cached</th><th scope="col">Laravel uncached</th></tr></thead><tbody>
+      @for(row : report.runtime){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td><td>$[row.l]</td><td>$[row.u]</td></tr>}
+    </tbody></table></div>
+    <div class="two"><div><h3 class="sub">Deployment footprint</h3><dl class="mono-grid">@for(row : report.footprint){<div><dt>$[row.k]</dt><dd>$[row.v]</dd></div>}</dl></div><div><h3 class="sub">What the load test says</h3><ul class="clean">@for(row : report.runtimeNotes){<li>$[row]</li>}</ul></div></div>
+  </section>
+
+  <section class="chapter wrap" id="verify">
+    <p class="eyebrow">04 · Verification</p>
+    <h2>Correctness before speed</h2>
+    <p class="intro">The verifier reads raw records and generated HTML, not just prepared contexts. It checks every route, metadata field, structure, indexed URL and redirect rule, and caught two pre-publication bugs: inline-markup titles escaped literally and double-escaped artist descriptions.</p>
+    <div class="three">
+      @for(c : report.checks){<article class="card"><p class="eyebrow">$[c.l]</p><p class="metric-v">$[c.v]</p><p>$[c.d]</p></article>}
+    </div>
+    <p>The 260-fixture Laravel comparison checks 1,002 markers: <strong>0 missing in either migration</strong>. Titles match 258/260, canonical paths 260/260 and descriptions 202/260; differences are an upstream suffix quirk, one <code>Untitled</code> fallback, 54 private-CMS exhibition descriptions and 4 artwork empty-fallback/newline cases. Browser checks show 0 errors, identical collection/search results, a working events filter and responsive navigation. Of 105,994 sampled links, 8 inherited event-description targets are unresolved.</p>
+    <h3 class="sub">Boundaries we did not paper over</h3>
+    <ul class="clean">@for(g : report.gaps){<li>$[g]</li>}</ul>
+  </section>
+
+  <section class="chapter wrap" id="maintain">
+    <p class="eyebrow">05 · Maintenance</p>
+    <h2>Five edits, two inheritances</h2>
+    <p class="intro">Both migrations received five disposable tasks: artwork begin/end dates, a shared footer note, a dataset date update, repair of an injected footer defect, and a 986-route classification family. Laravel received the equivalent presenter/route changes; timings exclude some setup.</p>
+    <div class="table-scroll" tabindex="0"><table><caption>Maintenance task results (seconds; full rebuild for static sites)</caption><thead><tr><th scope="col">Task</th><th scope="col">Faithful A</th><th scope="col">Agent B</th><th scope="col">Laravel baseline</th></tr></thead><tbody>
+      @for(row : report.maint){<tr><th scope="row">$[row.k]</th><td>$[row.f]</td><td>$[row.a]</td><td>$[row.l]</td></tr>}
+    </tbody></table></div>
+    <p class="note"><strong>What is not measured.</strong> Token use is unavailable; each task was attempted once by the same agent, so results are directional, not a productivity study. The classification family expanded only disposable worktrees to 167,498 routes; published repositories keep 166,512 routes.</p>
+  </section>
+
+  <section class="chapter wrap" id="verdict">
+    <p class="eyebrow">06 · DeepSeek’s final opinion</p>
+    <h2>Choose the source shape for the next edit</h2>
+    <p class="intro">Two development scenarios point to different starting points; the question is which codebase should receive the next change.</p>
+    <div class="verdict-grid">
+      <article class="verdict"><p class="pick">Scenario A · public-facing fidelity</p><h3>Faithful is the right base when the museum’s surface is the product.</h3><p>For a launch replacement, design review, accessibility continuity or inherited frontend behaviour, <code>artic</code> preserves the upstream visual system and the original compiled assets. Its cost is a much larger payload: roughly 3.12 GB versus 0.74 GB of total published output including search indexes and redirects, and 17.9 KB versus 4.0 KB of HTML per page, and a heavier template/asset surface for an agent to hold in context.</p></article>
+      <article class="verdict"><p class="pick">Scenario B · agent development</p><h3>Agent is the stronger default for an agent-maintained codebase.</h3><p>For ongoing agentic feature work, bug fixes and content-model evolution, <code>artic-agent</code> is materially easier to read and change: one template per family, explicit allow-lists, a compact search index, faster full renders and a smaller diff surface. It retains exact route/content/metadata parity, so it does not trade away coverage for that simplicity.</p></article>
+    </div>
+    <blockquote class="quote">“<strong>Start agent work from <code>artic-agent</code>; keep <code>artic</code> as the fidelity oracle.</strong> Reuse the faithful build when visual continuity with artic.edu is the acceptance test, and let the agent implementation carry the maintenance loop.”</blockquote>
+    <p><strong>DeepSeek’s final opinion.</strong> If I owned this codebase and expected a coding agent to make most future changes, I would adopt the agent-oriented architecture as the working source and treat the faithful migration as a regression and visual-parity reference. The agent build is not merely smaller; its boundaries are more legible, which is the property that compounds during maintenance. The faithful build should stay maintained where its design fidelity is itself a requirement. The main caution is shared: both depend on a deterministic Python preprocessing layer, neither can conjure private Twill content, and Nift v4.15’s incremental metadata scan at this scale is a real limitation. Those are architecture and tool constraints to manage, not reasons to prefer a less legible template tree.</p>
+  </section>
+
+  <section class="chapter wrap" id="reproduce">
+    <p class="eyebrow">07 · Reproduce and inspect</p>
+    <h2>Everything is pinned</h2>
+    <div class="two">
+      <div><p>Both repositories contain acquisition, preparation, templates, verification, baseline harness and evidence; Nift is the official v4.15.0 release, unmodified.</p>
+      <pre aria-label="Reproduction commands"><code>python3 scripts/fetch_data.py
+python3 scripts/build.py --cold
+python3 scripts/verify.py --compare ../artic-agent
+# server A (in artic):
+python3 scripts/serve.py --port 8080
+# server B (in artic-agent): python3 scripts/serve.py --port 8081
+# Playwright installed separately; run browser + screenshots:
+FAITHFUL_URL=http://127.0.0.1:8080 AGENT_URL=http://127.0.0.1:8081 \
+  node scripts/browser_check.mjs > evidence/browser-report.json
+FAITHFUL_URL=http://127.0.0.1:8080 AGENT_URL=http://127.0.0.1:8081 \
+  node scripts/capture_screenshots.mjs</code></pre>
+      <p class="small">Full commands are in each experiment’s <code>README.md</code>, <code>baseline/README.md</code> and <code>investigation/BENCHMARKS.md</code>.</p></div>
+      <div><h3 class="sub">Pinned inputs</h3><dl class="mono-grid">@for(p : report.pins){<div><dt>$[p.k]</dt><dd>$[p.v]</dd></div>}</dl><h3 class="sub">Evidence and source</h3><ul class="clean">@for(l : report.links){<li><strong>$[l.n]</strong> — <a href="$[l.u]">$[l.d]</a></li>}</ul></div>
+    </div>
+  </section>
+</main>
+<footer class="closing wrap">
+  <p class="eyebrow">Independent experiment · AGPL-3.0-or-later</p>
+  <h2>Keep the catalogue. <em>Change the inheritance.</em></h2>
+  <p>Unofficial Nift Labs study of two public-data migrations of the Art Institute of Chicago website. Not affiliated with or endorsed by the Art Institute of Chicago. Dataset notices remain with their records; no artwork imagery is redistributed.</p>
+  <nav aria-label="Related links"><a href="@path('sites/')">← All experiments</a><a href="https://github.com/nift-experiments/artic">Faithful repository ↗</a><a href="https://github.com/nift-experiments/artic-agent">Agent repository ↗</a><a href="https://nift.dev">Nift ↗</a></nav>
+</footer>

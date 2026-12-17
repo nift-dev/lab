@@ -114,6 +114,11 @@
       "name": "integrations/tanstack/",
       "title": "Nift + TanStack",
       "template": "templates/integrations/tanstack/template.html"
+    },
+    {
+      "name": "sites/artic/",
+      "title": "Art Institute of Chicago: a collection generated twice",
+      "template": "templates/sites/artic/template.html"
     }
   ]
 }

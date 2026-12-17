@@ -146,5 +146,19 @@
     "experiment_repo": "https://github.com/nift-experiments/agora",
     "agent_repo": "https://github.com/nift-experiments/agora-agent",
     "date": "2026-10-15"
+  },
+  {
+    "name": "Art Institute of Chicago",
+    "slug": "artic",
+    "page": "sites/artic/",
+    "description": "Two complete Nift migrations of 166,512 Art Institute of Chicago routes — a faithful surface and an agent-native rebuild — verified against the Laravel original and measured on the same machine.",
+    "category": "Migration / agent maintenance study",
+    "status": "Results published",
+    "upstream_framework": "Laravel / Twill",
+    "page_count": "166,512",
+    "upstream_repo": "https://github.com/art-institute-of-chicago/artic.edu",
+    "upstream_commit": "0d43699196b1bfc6cc2eec1899aae8a977013a38",
+    "experiment_repo": "https://github.com/nift-experiments/artic",
+    "date": "2026-12-18"
   }
 ]
