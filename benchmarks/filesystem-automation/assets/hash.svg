@@ -5,13 +5,13 @@
 <path d="M70 350.0H805" stroke="#3b463d"/><text x="58" y="354.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">100</text>
 <path d="M70 90.0H805" stroke="#3b463d"/><text x="58" y="94.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">1000</text>
 <circle cx="80" cy="410" r="4" fill="#b1ff68"/><text x="92" y="414" fill="#b1ff68" font-family="sans-serif" font-size="14">Nift</text>
-<path d="M132.0 350V245.81673499160144" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="245.81673499160144" r="3" fill="#ffbd9a"/>
+<path d="M132.0 350V247.59322631180288" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="247.59322631180288" r="3" fill="#ffbd9a"/>
 <circle cx="230" cy="410" r="4" fill="#ffbd9a"/><text x="242" y="414" fill="#ffbd9a" font-family="sans-serif" font-size="14">Python</text>
-<path d="M154.0 350V255.17567899357684" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="255.17567899357684" r="3" fill="#d2b4ef"/>
+<path d="M154.0 350V259.99781705829906" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="259.99781705829906" r="3" fill="#d2b4ef"/>
 <circle cx="380" cy="410" r="4" fill="#d2b4ef"/><text x="392" y="414" fill="#d2b4ef" font-family="sans-serif" font-size="14">Node</text>
-<path d="M176.0 350V293.6321637771585" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="293.6321637771585" r="3" fill="#e9dc91"/>
+<path d="M176.0 350V296.60623116979764" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="296.60623116979764" r="3" fill="#e9dc91"/>
 <circle cx="530" cy="410" r="4" fill="#e9dc91"/><text x="542" y="414" fill="#e9dc91" font-family="sans-serif" font-size="14">Bun</text>
-<path d="M198.0 350V270.1527754132216" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="270.1527754132216" r="3" fill="#88cdb5"/>
+<path d="M198.0 350V271.18790759120105" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="271.18790759120105" r="3" fill="#88cdb5"/>
 <circle cx="680" cy="410" r="4" fill="#88cdb5"/><text x="692" y="414" fill="#88cdb5" font-family="sans-serif" font-size="14">Go</text>
 <text x="150.0" y="377" text-anchor="middle" fill="#dce4dd" font-family="sans-serif" font-size="12">SHA-256</text>
 </svg>
