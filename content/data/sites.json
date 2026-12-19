@@ -160,5 +160,20 @@
     "upstream_commit": "0d43699196b1bfc6cc2eec1899aae8a977013a38",
     "experiment_repo": "https://github.com/nift-experiments/artic",
     "date": "2026-12-18"
+  },
+  {
+    "name": "Fitzwilliam Museum",
+    "slug": "fitzwilliam",
+    "page": "sites/fitzwilliam/",
+    "description": "A 684,443-route public collection migration: faithful and agent-maintained Nift builds, bounded Laravel serving baseline, scaling, incremental, recovery and commercial feasibility.",
+    "category": "Migration / serving / feasibility study",
+    "status": "Results published",
+    "upstream_framework": "Laravel 9 / PHP 8.1",
+    "page_count": "684,443",
+    "upstream_repo": "https://github.com/FitzwilliamMuseum/fitz-collection-online",
+    "upstream_commit": "533c7649dad92ae3720f03705aaca4485fecb690",
+    "experiment_repo": "https://github.com/nift-experiments/fitzwilliam",
+    "agent_repo": "https://github.com/nift-experiments/fitzwilliam-agent",
+    "date": "2026-12-19"
   }
 ]
