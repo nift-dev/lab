@@ -6,7 +6,7 @@
     "nift_status": "released",
     "nift_revision": "fb738461755837f728704631cee6bbd68b17fa61",
     "results_repo": "nift-experiments/lab-evidence",
-    "results_commit": "d8e0a1ceede4b655c618ee7c0e10f54f6857a8c6"
+    "results_commit": "84ce17fc856de54bd02460d5f2f5e88f632007b6"
   },
   "scripting": {
     "series": "20261219-v4160-bench",
@@ -15,7 +15,7 @@
     "nift_status": "released",
     "nift_revision": "fb738461755837f728704631cee6bbd68b17fa61",
     "results_repo": "nift-experiments/lab-evidence",
-    "results_commit": "d8e0a1ceede4b655c618ee7c0e10f54f6857a8c6"
+    "results_commit": "84ce17fc856de54bd02460d5f2f5e88f632007b6"
   },
   "website-generator": {
     "series": "20261219-v4160-allcore",
@@ -24,6 +24,6 @@
     "nift_status": "released",
     "nift_revision": "fb738461755837f728704631cee6bbd68b17fa61",
     "results_repo": "nift-experiments/lab-evidence",
-    "results_commit": "d8e0a1ceede4b655c618ee7c0e10f54f6857a8c6"
+    "results_commit": "84ce17fc856de54bd02460d5f2f5e88f632007b6"
   }
 }

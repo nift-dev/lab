@@ -89,7 +89,7 @@ def main() -> int:
   builds.append({"k": "v4.15.0 reference build --all",
    "f": f"{refval('artic','v4_15_full_seconds'):.1f} s",
    "a": f"{refval('artic-agent','v4_15_full_seconds'):.1f} s",
-   "n": "same prepared content; output/metadata equal to v4.16.0"})
+   "n": "same prepared content; metadata equal; output bytes differ"})
  max_b = max(med(fpv), med(apv), med(run_summary(f["nift_full_runs"])[0]), med(run_summary(a["nift_full_runs"])[0]))
  def bar(label, v, cls):
   return {"l": label, "v": secs(v), "p": f"{100 * v / max_b:.1f}", "c": cls}

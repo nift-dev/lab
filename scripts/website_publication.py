@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[1]
 E=R.parent/'nift-benchmarks/lab-evidence'
 SERIES='20261219-v4160-allcore';BASE=R/'content/benchmarks/data'
 SHA='fb738461755837f728704631cee6bbd68b17fa61';CLI='12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b'
-REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','d8e0a1ceede4b655c618ee7c0e10f54f6857a8c6')
+REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','84ce17fc856de54bd02460d5f2f5e88f632007b6')
 def link(path,label):
  assert len(REV)==40,'Pin the accepted new campaign before rendering'
  return f'<a href="https://github.com/nift-experiments/lab-evidence/blob/{REV}/benchmarks/website-generator/{SERIES}/{path}">{html.escape(label)}</a>'
