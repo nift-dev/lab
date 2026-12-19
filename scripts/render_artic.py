@@ -10,7 +10,7 @@ ROUTE_COUNT = 166512
 PINS = [
  ("Upstream", "artic.edu 0d436991 · v6.63"),
  ("Dataset", "api-data f013453f · VERSION 056b459a"),
- ("Nift", "v4.15.0 · 8feacba1"),
+ ("Nift", "v4.16.0 · 12f96ac5"),
  ("Host", "Linode g6-standard-4 · 4 vCPU / 8 GiB"),
  ("Snapshot", "13 December 2026 · public data"),
  ("Licence", "AGPL-3.0-or-later · per-record data notices"),
@@ -77,11 +77,19 @@ def main() -> int:
  builds = [
   {"k": "Full pipeline", "f": f"{med(fpv):.1f} s ({min(fpv):.1f}–{max(fpv):.1f}) · {rss(med(fpr) if fpr else None)}",
   "a": f"{med(apv):.1f} s ({min(apv):.1f}–{max(apv):.1f}) · {rss(med(apr) if apr else None)}",
-  "n": "cold complete build; faithful n=5, agent n=3; median (range) · peak RSS"},
-  stage_row("Prepare + route registry", f["prepare_runs"], a["prepare_runs"], "n=2 · median · peak RSS"),
-  stage_row("Nift build --all", f["nift_full_runs"], a["nift_full_runs"], "n=3 · median · peak RSS"),
-  stage_row("Search indexes", f["search_index_runs"], a["search_index_runs"], "n=3 · median · peak RSS · 166,251 records"),
- ]
+  "n": "post-release v4.16.0 complete cold pipeline, n=1 each · peak RSS"},
+  stage_row("Prepare + route registry", f["prepare_runs"], a["prepare_runs"], "post-release v4.16.0, n=1 each · peak RSS"),
+  stage_row("Nift build --all", f["nift_full_runs"], a["nift_full_runs"], "post-release v4.16.0, n=1 each · peak RSS"),
+  stage_row("Search indexes", f["search_index_runs"], a["search_index_runs"], "post-release v4.16.0, n=1 each · 166,251 records · peak RSS"),
+]
+ rr = bench.get("release_rebenchmark", {})
+ if rr.get("comparison"):
+  def refval(key, field):
+   return rr["comparison"][key].get(field)
+  builds.append({"k": "v4.15.0 reference build --all",
+   "f": f"{refval('artic','v4_15_full_seconds'):.1f} s",
+   "a": f"{refval('artic-agent','v4_15_full_seconds'):.1f} s",
+   "n": "same prepared content; output/metadata equal to v4.16.0"})
  max_b = max(med(fpv), med(apv), med(run_summary(f["nift_full_runs"])[0]), med(run_summary(a["nift_full_runs"])[0]))
  def bar(label, v, cls):
   return {"l": label, "v": secs(v), "p": f"{100 * v / max_b:.1f}", "c": cls}
@@ -197,7 +205,7 @@ def main() -> int:
   {"l": "Laravel fixtures", "v": "260", "n": "1,002 content markers checked; 0 missing in either migration."},
   {"l": "Image requests", "v": "0", "n": "No image binaries or remote hotlinks; every slot is a placeholder."},
   {"l": "Maintenance tasks", "v": "5", "n": "Equivalent edits attempted in both migrations and the baseline."},
-  {"l": "Nift version", "v": "4.15.0", "n": "Official release binary, unchanged and unpatched."},
+  {"l": "Nift version", "v": "4.16.0", "n": "Official release binary, unchanged and unpatched."},
  ]
  checks = [
   {"l": "Routes verified", "v": f"{ROUTE_COUNT:,}", "d": "Every generated page checked for presence, metadata, structure and raw/content markers."},
@@ -215,7 +223,7 @@ def main() -> int:
   "The Laravel baseline covers 260 fixtures, not a full-site export; production CDN and private CMS pages are outside the comparison.",
   "Maintenance is one attempt per task by the same agent; token use is unavailable.",
   "The benchmark host is a 4-vCPU Linode, not a workstation or production CDN; nginx load tests used try_files and redirects are verified separately.",
-  "Nift v4.15.0 incremental scan at 166k pages is slow; full builds use nift build --all and the full-size probe timed out.",
+  "Full-size v4.16.0 releases complete warm incremental no-op/status checks in a few seconds; the historical v4.15.0 full-size incremental scan timed out at 166k pages. Complete publication builds continue to use nift build --all.",
  ]
  def r1(v):
   return f"{v + 1e-9:.1f}"
@@ -255,6 +263,7 @@ def main() -> int:
   "redirects": f"{summary['redirects']:,}",
   "rewrites": f"{summary['path_length_rewrites']:,}",
   "probe": probe_note,
+  "release": rr,
   "metrics": metrics, "compare": compare, "builds": builds, "bars": bars,
   "scale": scale, "incremental": incremental, "runtime": runtime_rows,
   "footprint": fp_rows, "runtimeNotes": rt_notes, "checks": checks,
