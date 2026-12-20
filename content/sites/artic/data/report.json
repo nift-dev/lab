@@ -2,7 +2,7 @@
  "routes": "166,512",
  "redirects": "165,536",
  "rewrites": "465",
- "probe": "Full-size no-op probe: artic 4.1 s; artic-agent 3.5 s.",
+ "probe": "Official v4.18.0 full-size steady warm no-op: artic 0.94 s; artic-agent 0.95 s (Ubuntu 26.04, ~149 MiB RSS).",
  "release": {
   "candidate_binary_sha256": "12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b",
   "reference_v415_binary_sha256": "8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd",
@@ -103,7 +103,7 @@
      "user_seconds": 318.38,
      "system_seconds": 90.55,
      "peak_rss_kib": 356676,
-     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 118.819539 seconds\n",
+     "stdout_tail": "📦 166512 files built successfully\ntime taken: 118.819539 seconds\n",
      "stderr_tail": "",
      "output_manifest": {
       "files": 166512,
@@ -123,7 +123,7 @@
      "user_seconds": 6.14,
      "system_seconds": 17.37,
      "peak_rss_kib": 339020,
-     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 13.220542 seconds\n",
+     "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 13.220542 seconds\n",
      "stderr_tail": ""
     },
     "candidate_cold_noop": {
@@ -133,7 +133,7 @@
      "user_seconds": 11.39,
      "system_seconds": 60.81,
      "peak_rss_kib": 337864,
-     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 71.570708 seconds\n",
+     "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 71.570708 seconds\n",
      "stderr_tail": "",
      "drop_caches_error": null
     },
@@ -145,7 +145,7 @@
       "user_seconds": 4.66,
       "system_seconds": 4.74,
       "peak_rss_kib": 338092,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.696597 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 3.696597 seconds\n",
       "stderr_tail": ""
      },
      {
@@ -155,7 +155,7 @@
       "user_seconds": 8.34,
       "system_seconds": 7.51,
       "peak_rss_kib": 360704,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 5.978608 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 5.978608 seconds\n",
       "stderr_tail": ""
      },
      {
@@ -165,7 +165,7 @@
       "user_seconds": 4.9,
       "system_seconds": 5.72,
       "peak_rss_kib": 360740,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 4.113661 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 4.113661 seconds\n",
       "stderr_tail": ""
      }
     ],
@@ -177,7 +177,7 @@
       "user_seconds": 4.59,
       "system_seconds": 4.88,
       "peak_rss_kib": 337948,
-      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stdout_tail": "Nift status\n✓ all 166512 tracked files are up to date\n",
       "stderr_tail": ""
      },
      {
@@ -187,7 +187,7 @@
       "user_seconds": 4.54,
       "system_seconds": 3.78,
       "peak_rss_kib": 360660,
-      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stdout_tail": "Nift status\n✓ all 166512 tracked files are up to date\n",
       "stderr_tail": ""
      }
     ],
@@ -208,7 +208,7 @@
      "user_seconds": 5.25,
      "system_seconds": 6.46,
      "peak_rss_kib": 350492,
-     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 4.539555 seconds\n",
+     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    ↳ dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n📦 1 file rebuilt successfully\ntime taken: 4.539555 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 4.360141,
@@ -217,7 +217,7 @@
       "user_seconds": 5.1,
       "system_seconds": 5.9,
       "peak_rss_kib": 350408,
-      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 4.323404 seconds\n",
+      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    ↳ dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n📦 1 file rebuilt successfully\ntime taken: 4.323404 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -228,7 +228,7 @@
      "user_seconds": 4.77,
      "system_seconds": 5.52,
      "peak_rss_kib": 372900,
-     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 4.109064 seconds\n",
+     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    ↳ dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    ↳ dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    ↳ dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    ↳ dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    ↳ dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    ↳ dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    ↳ dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    ↳ dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    ↳ dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    ↳ dependency changed: content/artworks/40/andromeda.html\n📦 10 files rebuilt successfully\ntime taken: 4.109064 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 3.635429,
@@ -237,7 +237,7 @@
       "user_seconds": 4.72,
       "system_seconds": 3.89,
       "peak_rss_kib": 373168,
-      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 3.608254 seconds\n",
+      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    ↳ dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    ↳ dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    ↳ dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    ↳ dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    ↳ dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    ↳ dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    ↳ dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    ↳ dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    ↳ dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    ↳ dependency changed: content/artworks/40/andromeda.html\n📦 10 files rebuilt successfully\ntime taken: 3.608254 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -248,7 +248,7 @@
      "user_seconds": 4.21,
      "system_seconds": 3.25,
      "peak_rss_kib": 350636,
-     "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.230971 seconds\n",
+     "stdout_tail": "\n  ↳ dependency changed: content/artworks/71/old-oaks-at-bas-breau.html → 1 file\n  ↳ dependency changed: content/artworks/72/the-bull.html → 1 file\n  ↳ dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html → 1 file\n  ↳ dependency changed: content/artworks/75/portrait-of-rembrandt.html → 1 file\n  ↳ dependency changed: content/artworks/77/jan-de-wael.html → 1 file\n  ↳ dependency changed: content/artworks/79/saint-john-the-evangelist.html → 1 file\n  ↳ dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html → 1 file\n  ↳ dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html → 1 file\n  ↳ dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html → 1 file\n  ↳ dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html → 1 file\n  ↳ dependency changed: content/artworks/90/country-people-and-cows.html → 1 file\n  ↳ dependency changed: content/artworks/91/saint-william-of-maleval.html → 1 file\n  ↳ dependency changed: content/artworks/93/geese-in-a-farmyard.html → 1 file\n  ↳ dependency changed: content/artworks/95/daniel-mytens.html → 1 file\n  ↳ dependency changed: content/artworks/97/inigo-jones.html → 1 file\n  ↳ dependency changed: content/artworks/99/jan-lievens.html → 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n📦 100 files rebuilt successfully\ntime taken: 3.230971 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 3.583384,
@@ -257,7 +257,7 @@
       "user_seconds": 4.81,
       "system_seconds": 4.05,
       "peak_rss_kib": 372964,
-      "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.558167 seconds\n",
+      "stdout_tail": "\n  ↳ dependency changed: content/artworks/71/old-oaks-at-bas-breau.html → 1 file\n  ↳ dependency changed: content/artworks/72/the-bull.html → 1 file\n  ↳ dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html → 1 file\n  ↳ dependency changed: content/artworks/75/portrait-of-rembrandt.html → 1 file\n  ↳ dependency changed: content/artworks/77/jan-de-wael.html → 1 file\n  ↳ dependency changed: content/artworks/79/saint-john-the-evangelist.html → 1 file\n  ↳ dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html → 1 file\n  ↳ dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html → 1 file\n  ↳ dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html → 1 file\n  ↳ dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html → 1 file\n  ↳ dependency changed: content/artworks/90/country-people-and-cows.html → 1 file\n  ↳ dependency changed: content/artworks/91/saint-william-of-maleval.html → 1 file\n  ↳ dependency changed: content/artworks/93/geese-in-a-farmyard.html → 1 file\n  ↳ dependency changed: content/artworks/95/daniel-mytens.html → 1 file\n  ↳ dependency changed: content/artworks/97/inigo-jones.html → 1 file\n  ↳ dependency changed: content/artworks/99/jan-lievens.html → 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n📦 100 files rebuilt successfully\ntime taken: 3.558167 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -268,7 +268,7 @@
      "user_seconds": 280.57,
      "system_seconds": 56.93,
      "peak_rss_kib": 394820,
-     "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n\ud83d\udce6 140127 files rebuilt successfully\ntime taken: 98.516026 seconds\n",
+     "stdout_tail": "rebuild causes:\n  ↳ dependency changed: templates/artworks/show.html → 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n📦 140127 files rebuilt successfully\ntime taken: 98.516026 seconds\n",
      "stderr_tail": ""
     },
     "candidate_dirty_all": {
@@ -279,7 +279,7 @@
       "user_seconds": 338.48,
       "system_seconds": 126.83,
       "peak_rss_kib": 421620,
-      "stdout_tail": "me/creative-activities-2/journeymaker-426.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/journeymaker.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/first-time-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/members.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html \u2192 1 file\n  \u21b3 dependency changed: content/yady-rivero.html \u2192 1 file\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n\ud83d\udce6 166512 files rebuilt successfully\ntime taken: 172.885946 seconds\n",
+      "stdout_tail": "me/creative-activities-2/journeymaker-426.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/journeymaker.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/first-time-visitors.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/members.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html → 1 file\n  ↳ dependency changed: content/yady-rivero.html → 1 file\n  ↳ dependency changed: templates/artworks/show.html → 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n📦 166512 files rebuilt successfully\ntime taken: 172.885946 seconds\n",
       "stderr_tail": ""
      },
      "oracle": {
@@ -289,7 +289,7 @@
       "user_seconds": 328.45,
       "system_seconds": 88.31,
       "peak_rss_kib": 365584,
-      "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 132.707738 seconds\n",
+      "stdout_tail": "📦 166512 files built successfully\ntime taken: 132.707738 seconds\n",
       "stderr_tail": ""
      },
      "equivalence": {
@@ -324,7 +324,7 @@
      "user_seconds": 330.74,
      "system_seconds": 109.89,
      "peak_rss_kib": 372588,
-     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 142.943708 seconds\n",
+     "stdout_tail": "📦 166512 files built successfully\ntime taken: 142.943708 seconds\n",
      "stderr_tail": "",
      "output_manifest": {
       "files": 166512,
@@ -378,7 +378,7 @@
       "nift_build": {
        "seconds": 223.125,
        "stdout_tail": [
-        "\ud83d\udce6 166512 files built successfully",
+        "📦 166512 files built successfully",
         "time taken: 222.69522 seconds"
        ]
       },
@@ -486,7 +486,7 @@
      "user_seconds": 196.41,
      "system_seconds": 92.63,
      "peak_rss_kib": 336300,
-     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 99.777189 seconds\n",
+     "stdout_tail": "📦 166512 files built successfully\ntime taken: 99.777189 seconds\n",
      "stderr_tail": "",
      "output_manifest": {
       "files": 166512,
@@ -506,7 +506,7 @@
      "user_seconds": 7.13,
      "system_seconds": 27.17,
      "peak_rss_kib": 337968,
-     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 19.248052 seconds\n",
+     "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 19.248052 seconds\n",
      "stderr_tail": ""
     },
     "candidate_cold_noop": {
@@ -516,7 +516,7 @@
      "user_seconds": 11.22,
      "system_seconds": 64.6,
      "peak_rss_kib": 337800,
-     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 75.554107 seconds\n",
+     "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 75.554107 seconds\n",
      "stderr_tail": "",
      "drop_caches_error": null
     },
@@ -528,7 +528,7 @@
       "user_seconds": 4.22,
       "system_seconds": 6.71,
       "peak_rss_kib": 360368,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 4.405597 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 4.405597 seconds\n",
       "stderr_tail": ""
      },
      {
@@ -538,7 +538,7 @@
       "user_seconds": 3.95,
       "system_seconds": 3.4,
       "peak_rss_kib": 383028,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.190027 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 3.190027 seconds\n",
       "stderr_tail": ""
      },
      {
@@ -548,7 +548,7 @@
       "user_seconds": 4.44,
       "system_seconds": 3.74,
       "peak_rss_kib": 360344,
-      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.506138 seconds\n",
+      "stdout_tail": "✓ 166512 tracked files are up to date\ntime taken: 3.506138 seconds\n",
       "stderr_tail": ""
      }
     ],
@@ -560,7 +560,7 @@
       "user_seconds": 3.75,
       "system_seconds": 3.43,
       "peak_rss_kib": 360456,
-      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stdout_tail": "Nift status\n✓ all 166512 tracked files are up to date\n",
       "stderr_tail": ""
      },
      {
@@ -570,7 +570,7 @@
       "user_seconds": 4.41,
       "system_seconds": 4.3,
       "peak_rss_kib": 360576,
-      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stdout_tail": "Nift status\n✓ all 166512 tracked files are up to date\n",
       "stderr_tail": ""
      }
     ],
@@ -591,7 +591,7 @@
      "user_seconds": 4.19,
      "system_seconds": 5.75,
      "peak_rss_kib": 372696,
-     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.971569 seconds\n",
+     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    ↳ dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n📦 1 file rebuilt successfully\ntime taken: 3.971569 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 3.319589,
@@ -600,7 +600,7 @@
       "user_seconds": 3.84,
       "system_seconds": 3.62,
       "peak_rss_kib": 350172,
-      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.293115 seconds\n",
+      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    ↳ dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n📦 1 file rebuilt successfully\ntime taken: 3.293115 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -611,7 +611,7 @@
      "user_seconds": 4.42,
      "system_seconds": 4.73,
      "peak_rss_kib": 350240,
-     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 3.754972 seconds\n",
+     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    ↳ dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    ↳ dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    ↳ dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    ↳ dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    ↳ dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    ↳ dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    ↳ dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    ↳ dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    ↳ dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    ↳ dependency changed: content/artworks/40/andromeda.html\n📦 10 files rebuilt successfully\ntime taken: 3.754972 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 4.531385,
@@ -620,7 +620,7 @@
       "user_seconds": 4.82,
       "system_seconds": 6.49,
       "peak_rss_kib": 395404,
-      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 4.487273 seconds\n",
+      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    ↳ dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    ↳ dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    ↳ dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    ↳ dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    ↳ dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    ↳ dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    ↳ dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    ↳ dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    ↳ dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    ↳ dependency changed: content/artworks/40/andromeda.html\n📦 10 files rebuilt successfully\ntime taken: 4.487273 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -631,7 +631,7 @@
      "user_seconds": 4.4,
      "system_seconds": 4.05,
      "peak_rss_kib": 372868,
-     "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.751356 seconds\n",
+     "stdout_tail": "\n  ↳ dependency changed: content/artworks/71/old-oaks-at-bas-breau.html → 1 file\n  ↳ dependency changed: content/artworks/72/the-bull.html → 1 file\n  ↳ dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html → 1 file\n  ↳ dependency changed: content/artworks/75/portrait-of-rembrandt.html → 1 file\n  ↳ dependency changed: content/artworks/77/jan-de-wael.html → 1 file\n  ↳ dependency changed: content/artworks/79/saint-john-the-evangelist.html → 1 file\n  ↳ dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html → 1 file\n  ↳ dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html → 1 file\n  ↳ dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html → 1 file\n  ↳ dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html → 1 file\n  ↳ dependency changed: content/artworks/90/country-people-and-cows.html → 1 file\n  ↳ dependency changed: content/artworks/91/saint-william-of-maleval.html → 1 file\n  ↳ dependency changed: content/artworks/93/geese-in-a-farmyard.html → 1 file\n  ↳ dependency changed: content/artworks/95/daniel-mytens.html → 1 file\n  ↳ dependency changed: content/artworks/97/inigo-jones.html → 1 file\n  ↳ dependency changed: content/artworks/99/jan-lievens.html → 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n📦 100 files rebuilt successfully\ntime taken: 3.751356 seconds\n",
      "stderr_tail": "",
      "reset_after": {
       "seconds": 6.301465,
@@ -640,7 +640,7 @@
       "user_seconds": 9.07,
       "system_seconds": 8.24,
       "peak_rss_kib": 372996,
-      "stdout_tail": "e\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 6.27109 seconds\n",
+      "stdout_tail": "e\n  ↳ dependency changed: content/artworks/71/old-oaks-at-bas-breau.html → 1 file\n  ↳ dependency changed: content/artworks/72/the-bull.html → 1 file\n  ↳ dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html → 1 file\n  ↳ dependency changed: content/artworks/75/portrait-of-rembrandt.html → 1 file\n  ↳ dependency changed: content/artworks/77/jan-de-wael.html → 1 file\n  ↳ dependency changed: content/artworks/79/saint-john-the-evangelist.html → 1 file\n  ↳ dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html → 1 file\n  ↳ dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html → 1 file\n  ↳ dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html → 1 file\n  ↳ dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html → 1 file\n  ↳ dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html → 1 file\n  ↳ dependency changed: content/artworks/90/country-people-and-cows.html → 1 file\n  ↳ dependency changed: content/artworks/91/saint-william-of-maleval.html → 1 file\n  ↳ dependency changed: content/artworks/93/geese-in-a-farmyard.html → 1 file\n  ↳ dependency changed: content/artworks/95/daniel-mytens.html → 1 file\n  ↳ dependency changed: content/artworks/97/inigo-jones.html → 1 file\n  ↳ dependency changed: content/artworks/99/jan-lievens.html → 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n📦 100 files rebuilt successfully\ntime taken: 6.27109 seconds\n",
       "stderr_tail": ""
      }
     },
@@ -651,7 +651,7 @@
      "user_seconds": 178.72,
      "system_seconds": 50.97,
      "peak_rss_kib": 395644,
-     "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n\ud83d\udce6 140127 files rebuilt successfully\ntime taken: 71.218929 seconds\n",
+     "stdout_tail": "rebuild causes:\n  ↳ dependency changed: templates/artworks/show.html → 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n📦 140127 files rebuilt successfully\ntime taken: 71.218929 seconds\n",
      "stderr_tail": ""
     },
     "candidate_dirty_all": {
@@ -662,7 +662,7 @@
       "user_seconds": 211.02,
       "system_seconds": 79.87,
       "peak_rss_kib": 425876,
-      "stdout_tail": "me/creative-activities-2/journeymaker-426.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/journeymaker.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/first-time-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/members.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html \u2192 1 file\n  \u21b3 dependency changed: content/yady-rivero.html \u2192 1 file\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n\ud83d\udce6 166512 files rebuilt successfully\ntime taken: 114.169042 seconds\n",
+      "stdout_tail": "me/creative-activities-2/journeymaker-426.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/families-2/journeymaker.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/first-time-visitors.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/members.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html → 1 file\n  ↳ dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html → 1 file\n  ↳ dependency changed: content/yady-rivero.html → 1 file\n  ↳ dependency changed: templates/artworks/show.html → 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n📦 166512 files rebuilt successfully\ntime taken: 114.169042 seconds\n",
       "stderr_tail": ""
      },
      "oracle": {
@@ -672,7 +672,7 @@
       "user_seconds": 203.94,
       "system_seconds": 66.82,
       "peak_rss_kib": 366296,
-      "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 93.293859 seconds\n",
+      "stdout_tail": "📦 166512 files built successfully\ntime taken: 93.293859 seconds\n",
       "stderr_tail": ""
      },
      "equivalence": {
@@ -707,7 +707,7 @@
      "user_seconds": 209.21,
      "system_seconds": 92.22,
      "peak_rss_kib": 371972,
-     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 105.879417 seconds\n",
+     "stdout_tail": "📦 166512 files built successfully\ntime taken: 105.879417 seconds\n",
      "stderr_tail": "",
      "output_manifest": {
       "files": 166512,
@@ -761,7 +761,7 @@
       "nift_build": {
        "seconds": 182.667,
        "stdout_tail": [
-        "\ud83d\udce6 166512 files built successfully",
+        "📦 166512 files built successfully",
         "time taken: 182.208133 seconds"
        ]
       },
@@ -800,6 +800,16 @@
   }
  },
  "metrics": [
+  {
+   "l": "Full render · v4.18.0",
+   "v": "87.7 / 87.0 s",
+   "n": "Faithful / agent fresh-host ABBA full builds; write-heavy host range 124–170 s."
+  },
+  {
+   "l": "Warm no-op · v4.18.0",
+   "v": "0.94 / 0.95 s",
+   "n": "Steady no-op on Ubuntu 26.04 (~149 MiB RSS); Ubuntu 24.04 cohorts 1.56–2.00 s."
+  },
   {
    "l": "Canonical routes",
    "v": "166,512",
@@ -843,7 +853,7 @@
    "a": "4,026 B"
   },
   {
-   "k": "HTML bytes (avg \u00d7 routes)",
+   "k": "HTML bytes (avg × routes)",
    "f": "2.97 GB",
    "a": "670.4 MB"
   },
@@ -854,13 +864,13 @@
   },
   {
    "k": "Assets",
-   "f": "8 files \u00b7 compiled upstream CSS/JS + notices",
-   "a": "3 files \u00b7 5.8 KB CSS + 17 KB JS"
+   "f": "8 files · compiled upstream CSS/JS + notices",
+   "a": "3 files · 5.8 KB CSS + 17 KB JS"
   },
   {
    "k": "Templates",
-   "f": "35 HTML template files \u00b7 upstream component model",
-   "a": "32 HTML template files \u00b7 one per family"
+   "f": "35 HTML template files · upstream component model",
+   "a": "32 HTML template files · one per family"
   },
   {
    "k": "Build dependencies",
@@ -875,31 +885,49 @@
  ],
  "builds": [
   {
-   "k": "Full pipeline",
-   "f": "519.7 s (519.7\u2013519.7) \u00b7 1283 MiB",
-   "a": "486.0 s (486.0\u2013486.0) \u00b7 1386 MiB",
-   "n": "post-release v4.16.0 complete cold pipeline, n=1 each \u00b7 peak RSS"
+   "k": "Full render · v4.18.0",
+   "f": "87.7 s (fresh controlled ABBA; write-heavy range 124–170 s)",
+   "a": "87.0 s (same-host ABBA; qualified by writeback state)",
+   "n": "Official v4.18.0 build --all; fresh g6-standard-4 Ubuntu 26.04 host"
   },
   {
-   "k": "Prepare + route registry",
-   "f": "257.6 s \u00b7 1408 MiB",
-   "a": "154.2 s \u00b7 1380 MiB",
-   "n": "post-release v4.16.0, n=1 each \u00b7 peak RSS"
+   "k": "Warm no-op · v4.18.0 (Ubuntu 26.04)",
+   "f": "0.94 s · ~149 MiB",
+   "a": "0.95 s · ~149 MiB",
+   "n": "Official v4.18.0 steady state; controlled cohorts in §03b"
   },
   {
-   "k": "Nift build --all",
-   "f": "119.1 s \u00b7 348 MiB",
-   "a": "100.2 s \u00b7 328 MiB",
-   "n": "post-release v4.16.0, n=1 each \u00b7 peak RSS"
+   "k": "Warm no-op · v4.18.0 (Ubuntu 24.04)",
+   "f": "1.73–2.00 s (standard) · 1.56–1.70 s (dedicated)",
+   "a": "1.73–2.00 s (standard) · 1.56–1.70 s (dedicated)",
+   "n": "Fresh controlled hosts; metadata latency and writeback state dominate"
   },
   {
-   "k": "Search indexes",
-   "f": "7.3 s \u00b7 1067 MiB",
-   "a": "5.1 s \u00b7 475 MiB",
-   "n": "post-release v4.16.0, n=1 each \u00b7 166,251 records \u00b7 peak RSS"
+   "k": "Historical v4.16.0 cohort · complete pipeline",
+   "f": "519.7 s (519.7–519.7) · 1283 MiB",
+   "a": "486.0 s (486.0–486.0) · 1386 MiB",
+   "n": "post-release v4.16.0 complete cold pipeline, n=1 each · peak RSS"
   },
   {
-   "k": "v4.15.0 reference build --all",
+   "k": "Historical v4.16.0 cohort · prepare + registry",
+   "f": "257.6 s · 1408 MiB",
+   "a": "154.2 s · 1380 MiB",
+   "n": "post-release v4.16.0, n=1 each · preparation/search were not re-run for v4.18.0"
+  },
+  {
+   "k": "Historical v4.16.0 cohort · Nift build --all",
+   "f": "119.1 s · 348 MiB",
+   "a": "100.2 s · 328 MiB",
+   "n": "post-release v4.16.0, n=1 each · retained as historical isolated-stage evidence"
+  },
+  {
+   "k": "Historical v4.16.0 cohort · search indexes",
+   "f": "7.3 s · 1067 MiB",
+   "a": "5.1 s · 475 MiB",
+   "n": "post-release v4.16.0, n=1 each · 166,251 records · peak RSS"
+  },
+  {
+   "k": "Historical v4.15.0 reference build --all",
    "f": "143.3 s",
    "a": "106.2 s",
    "n": "same prepared content; metadata equal; output bytes differ"
@@ -907,132 +935,156 @@
  ],
  "bars": [
   {
-   "l": "Full pipeline \u00b7 faithful",
-   "v": "519.7 s",
+   "l": "Faithful · v4.16.0 ABBA (slower order)",
+   "v": "109.8 s",
    "p": "100.0",
    "c": "c-gilt"
   },
   {
-   "l": "Full pipeline \u00b7 agent",
-   "v": "486.0 s",
-   "p": "93.5",
-   "c": "c-olive"
-  },
-  {
-   "l": "Nift render \u00b7 faithful",
-   "v": "119.1 s",
-   "p": "22.9",
+   "l": "Faithful · v4.16.0 ABBA (faster order)",
+   "v": "90.8 s",
+   "p": "82.7",
    "c": "c-gilt"
   },
   {
-   "l": "Nift render \u00b7 agent",
-   "v": "100.2 s",
-   "p": "19.3",
+   "l": "Faithful · v4.18.0",
+   "v": "87.7 s",
+   "p": "79.9",
+   "c": "c-gilt"
+  },
+  {
+   "l": "Agent · v4.16.0 ABBA (faster order)",
+   "v": "84.2 s",
+   "p": "76.7",
+   "c": "c-olive"
+  },
+  {
+   "l": "Agent · v4.18.0",
+   "v": "87.0 s",
+   "p": "79.2",
    "c": "c-olive"
   }
  ],
  "scale": [
   {
    "k": "27,385 routes",
-   "f": "14.9 s \u00b7 70 MiB",
-   "a": "12.7 s \u00b7 69 MiB"
+   "f": "14.9 s · 70 MiB",
+   "a": "12.7 s · 69 MiB"
   },
   {
    "k": "36,385 routes",
-   "f": "19.6 s \u00b7 85 MiB",
-   "a": "13.9 s \u00b7 84 MiB"
+   "f": "19.6 s · 85 MiB",
+   "a": "13.9 s · 84 MiB"
   },
   {
    "k": "76,385 routes",
-   "f": "46.1 s \u00b7 160 MiB",
-   "a": "33.9 s \u00b7 161 MiB"
+   "f": "46.1 s · 160 MiB",
+   "a": "33.9 s · 161 MiB"
   },
   {
    "k": "126,385 routes",
-   "f": "76.9 s \u00b7 258 MiB",
-   "a": "59.7 s \u00b7 255 MiB"
+   "f": "76.9 s · 258 MiB",
+   "a": "59.7 s · 255 MiB"
   },
   {
    "k": "166,512 routes",
-   "f": "110.8 s \u00b7 352 MiB",
-   "a": "86.9 s \u00b7 350 MiB"
+   "f": "110.8 s · 352 MiB",
+   "a": "86.9 s · 350 MiB"
   }
  ],
  "incremental": [
   {
-   "k": "No-op build",
-   "f": "4.1 s \u00b7 352 MiB",
-   "a": "3.5 s \u00b7 374 MiB",
+   "k": "Warm no-op · v4.18.0 (Ubuntu 26.04)",
+   "f": "0.94 s · ~149 MiB",
+   "a": "0.95 s · ~149 MiB",
+   "n": "Official v4.18.0 steady state; controlled cohorts in §03b"
+  },
+  {
+   "k": "Warm no-op · v4.18.0 (Ubuntu 24.04)",
+   "f": "1.56–2.00 s",
+   "a": "1.56–2.00 s",
+   "n": "Fresh g6-dedicated-4 / g6-standard-4 cohorts"
+  },
+  {
+   "k": "Atomic single / ten-page edit · v4.18.0",
+   "f": "—",
+   "a": "—",
+   "n": "Controlled atomic-replace probe: ~1.89 / ~1.94 s, ~225 MiB RSS; <3 s met, <1.5 s stretch and <150 MiB RSS not met"
+  },
+  {
+   "k": "Historical v4.16.0 · No-op build",
+   "f": "4.1 s · 352 MiB",
+   "a": "3.5 s · 374 MiB",
    "n": "no output change"
   },
   {
-   "k": "One artwork edited",
-   "f": "4.6 s \u00b7 342 MiB",
-   "a": "4.0 s \u00b7 364 MiB",
+   "k": "Historical v4.16.0 · One artwork edited",
+   "f": "4.6 s · 342 MiB",
+   "a": "4.0 s · 364 MiB",
    "n": "affected output re-rendered"
   },
   {
-   "k": "Ten artworks edited",
-   "f": "4.1 s \u00b7 364 MiB",
-   "a": "3.8 s \u00b7 342 MiB",
+   "k": "Historical v4.16.0 · Ten artworks edited",
+   "f": "4.1 s · 364 MiB",
+   "a": "3.8 s · 342 MiB",
    "n": "affected output re-rendered"
   },
   {
-   "k": "Shared head template edited",
-   "f": "98.7 s \u00b7 386 MiB",
-   "a": "71.5 s \u00b7 386 MiB",
+   "k": "Historical v4.16.0 · Shared head template edited",
+   "f": "98.7 s · 386 MiB",
+   "a": "71.5 s · 386 MiB",
    "n": "affected output re-rendered"
   }
  ],
  "runtime": [
   {
    "k": "Artwork detail",
-   "f": "50,454 req/s \u00b7 3 ms p99",
-   "a": "53,834 req/s \u00b7 3 ms p99",
-   "l": "15.5 req/s \u00b7 1700 ms p99",
-   "u": "2.7 req/s \u00b7 1510 ms p99\u2020"
+   "f": "50,454 req/s · 3 ms p99",
+   "a": "53,834 req/s · 3 ms p99",
+   "l": "15.5 req/s · 1700 ms p99",
+   "u": "2.7 req/s · 1510 ms p99†"
   },
   {
    "k": "Artist detail",
-   "f": "51,752 req/s \u00b7 3 ms p99",
-   "a": "59,152 req/s \u00b7 3 ms p99",
-   "l": "29.1 req/s \u00b7 1550 ms p99",
-   "u": "1.9 req/s \u00b7 p99 n/a\u2020"
+   "f": "51,752 req/s · 3 ms p99",
+   "a": "59,152 req/s · 3 ms p99",
+   "l": "29.1 req/s · 1550 ms p99",
+   "u": "1.9 req/s · p99 n/a†"
   },
   {
    "k": "Gallery detail",
-   "f": "54,711 req/s \u00b7 3 ms p99",
-   "a": "61,092 req/s \u00b7 3 ms p99",
-   "l": "37.9 req/s \u00b7 986 ms p99",
-   "u": "5.3 req/s \u00b7 p99 n/a\u2020"
+   "f": "54,711 req/s · 3 ms p99",
+   "a": "61,092 req/s · 3 ms p99",
+   "l": "37.9 req/s · 986 ms p99",
+   "u": "5.3 req/s · p99 n/a†"
   },
   {
    "k": "Exhibition detail",
-   "f": "40,361 req/s \u00b7 17 ms p99",
-   "a": "58,646 req/s \u00b7 3 ms p99",
-   "l": "31.1 req/s \u00b7 938 ms p99",
-   "u": "24.8 req/s \u00b7 1880 ms p99\u2020"
+   "f": "40,361 req/s · 17 ms p99",
+   "a": "58,646 req/s · 3 ms p99",
+   "l": "31.1 req/s · 938 ms p99",
+   "u": "24.8 req/s · 1880 ms p99†"
   },
   {
    "k": "Home",
-   "f": "47,014 req/s \u00b7 3 ms p99",
-   "a": "49,339 req/s \u00b7 3 ms p99",
-   "l": "\u2014",
-   "u": "\u2014"
+   "f": "47,014 req/s · 3 ms p99",
+   "a": "49,339 req/s · 3 ms p99",
+   "l": "—",
+   "u": "—"
   },
   {
    "k": "Collection",
-   "f": "48,249 req/s \u00b7 3 ms p99",
-   "a": "52,944 req/s \u00b7 3 ms p99",
-   "l": "\u2014",
-   "u": "\u2014"
+   "f": "48,249 req/s · 3 ms p99",
+   "a": "52,944 req/s · 3 ms p99",
+   "l": "—",
+   "u": "—"
   },
   {
    "k": "Artwork @ c100",
-   "f": "52,975 req/s \u00b7 8 ms p99",
-   "a": "46,113 req/s \u00b7 25 ms p99",
-   "l": "17.8 req/s \u00b7 2000 ms p99\u2020",
-   "u": "\u2014"
+   "f": "52,975 req/s · 8 ms p99",
+   "a": "46,113 req/s · 25 ms p99",
+   "l": "17.8 req/s · 2000 ms p99†",
+   "u": "—"
   }
  ],
  "footprint": [
@@ -1072,10 +1124,10 @@
  "runtimeNotes": [
   "Cold artwork requests (three tries, all HTTP 200) peaked at 0.48 ms for faithful static, 0.28 ms for agent static and 1499 ms for Laravel.",
   "Peak sampled process RSS during the load campaign (0.25 s samples): nginx 32 MiB, php-fpm 391 MiB, api_adapter 529 MiB, postgres 248 MiB. These are separate persistent process pools, not a summed process-tree total.",
-  "wrk socket timeouts occurred in: laravel artwork-c100 (148 timeouts/178 wrk requests); laravel_uncached artwork (24 timeouts/27 wrk requests); laravel_uncached artist (19 timeouts/19 wrk requests); laravel_uncached gallery (53 timeouts/53 wrk requests); laravel_uncached exhibition (12 timeouts/248 wrk requests). \u2020 marks lower-bound throughput; p99 is timeout-capped or unavailable.",
+  "wrk socket timeouts occurred in: laravel artwork-c100 (148 timeouts/178 wrk requests); laravel_uncached artwork (24 timeouts/27 wrk requests); laravel_uncached artist (19 timeouts/19 wrk requests); laravel_uncached gallery (53 timeouts/53 wrk requests); laravel_uncached exhibition (12 timeouts/248 wrk requests). † marks lower-bound throughput; p99 is timeout-capped or unavailable.",
   "Static needs nginx only; Laravel needs PHP-FPM 8.5, PostgreSQL 18, the local adapter and an API cache. The adapter stands in for the production API and CDN.",
   "Throughput is host- and workload-specific: cached static hosting versus a local PHP/PostgreSQL stack on one 4-vCPU machine, not production artic.edu latency.",
-  "The Linode host (g6-standard-4, instance 114126461) ran 3.93 h at list $0.072/h (\u2248US$0.28); deletion was confirmed by HTTP 404 and an empty instance list."
+  "The Linode host (g6-standard-4, instance 114126461) ran 3.93 h at list $0.072/h (≈US$0.28); deletion was confirmed by HTTP 404 and an empty instance list."
  ],
  "checks": [
   {
@@ -1122,20 +1174,20 @@
  "maint": [
   {
    "k": "M1 Begin/End dates",
-   "f": "prepare 32.7s \u00b7 build 20.1s \u00b7 verify 9.0s",
-   "a": "prepare 32.0s \u00b7 build 13.4s \u00b7 verify 9.0s",
+   "f": "prepare 32.7s · build 20.1s · verify 9.0s",
+   "a": "prepare 32.0s · build 13.4s · verify 9.0s",
    "l": "0.57s live curl"
   },
   {
    "k": "M2 Shared footer note",
-   "f": "build 19.9s \u00b7 verify 9.0s",
-   "a": "build 13.6s \u00b7 verify 9.0s",
+   "f": "build 19.9s · verify 9.0s",
+   "a": "build 13.6s · verify 9.0s",
    "l": "0.58s live curl"
   },
   {
    "k": "M3 Dataset date update",
-   "f": "prepare 27.6s \u00b7 index 3.4s \u00b7 build 20.9s \u00b7 verify 3.8s",
-   "a": "prepare 28.0s \u00b7 index 2.0s \u00b7 build 13.4s \u00b7 verify 3.8s",
+   "f": "prepare 27.6s · index 3.4s · build 20.9s · verify 3.8s",
+   "a": "prepare 28.0s · index 2.0s · build 13.4s · verify 3.8s",
    "l": "0.57s live curl"
   },
   {
@@ -1146,8 +1198,8 @@
   },
   {
    "k": "M5 New classification family",
-   "f": "prepare 28.0s \u00b7 build 20.8s \u00b7 verify 13.0s",
-   "a": "prepare 28.8s \u00b7 build 15.4s \u00b7 verify 13.0s",
+   "f": "prepare 28.0s · build 20.8s · verify 13.0s",
+   "a": "prepare 28.8s · build 15.4s · verify 13.0s",
    "l": "0.32s live curl"
   }
  ],
@@ -1162,31 +1214,31 @@
  "pins": [
   {
    "k": "Upstream",
-   "v": "artic.edu 0d436991 \u00b7 v6.63"
+   "v": "artic.edu 0d436991 · v6.63"
   },
   {
    "k": "Dataset",
-   "v": "api-data f013453f \u00b7 VERSION 056b459a"
+   "v": "api-data f013453f · VERSION 056b459a"
   },
   {
    "k": "Nift",
-   "v": "v4.18.0 \u00b7 6e4b9421"
+   "v": "v4.18.0 · 6e4b9421"
   },
   {
    "k": "Host",
-   "v": "Linode g6-standard-4 \u00b7 4 vCPU / 8 GiB"
+   "v": "Linode g6-standard-4 · 4 vCPU / 8 GiB"
   },
   {
    "k": "Snapshot",
-   "v": "13 December 2026 \u00b7 public data"
+   "v": "13 December 2026 · public data"
   },
   {
    "k": "Licence",
-   "v": "AGPL-3.0-or-later \u00b7 per-record data notices"
+   "v": "AGPL-3.0-or-later · per-record data notices"
   },
   {
    "k": "Host cost",
-   "v": "Linode 114126461 \u00b7 3.93 h \u00b7 \u2248US$0.28 \u00b7 deleted"
+   "v": "Linode 114126461 · 3.93 h · ≈US$0.28 · deleted"
   }
  ],
  "links": [
@@ -1219,6 +1271,20 @@
    "n": "Artic reconciliation report",
    "u": "https://github.com/nift-dev/nift/blob/main/docs/performance/artic-reconciliation-v4.18.0.md",
    "d": "controlled host cohorts, topology results, v4.18 changes and limitations"
+  }
+ ],
+ "noop_bars": [
+  {
+   "l": "Warm no-op · faithful · v4.18.0",
+   "v": "0.94 s",
+   "p": "98.9",
+   "c": "c-gilt"
+  },
+  {
+   "l": "Warm no-op · agent · v4.18.0",
+   "v": "0.95 s",
+   "p": "100.0",
+   "c": "c-olive"
   }
  ]
 }
