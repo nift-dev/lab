@@ -5,7 +5,7 @@ from pathlib import Path
 from shell_visuals import workload_sections
 from plot_startup import draw_shell_plot, draw_comparison, draw_corpus_scaling
 ROOT=Path(__file__).resolve().parents[1];DATA=__import__('evidence_sources').data_root('content/benchmarks/data');PREVIEW_WORKLOADS=None
-NEW_SERIES='20261219-v4160-bench'
+NEW_SERIES='20261221-v4180-bench'
 esc=lambda x:html.escape(str(x))
 def f(x):return f'{x:,.3f}' if x<100 else f'{x:,.1f}'
 def load(name):
@@ -42,9 +42,9 @@ def series_meta(slug):
 def series_notice(slug):
  meta=series_meta(slug)
  if not meta:return ''
- if meta['series'] in (NEW_SERIES,'20261219-v4160-allcore','20261219-v4160'):
+ if meta['series'] in (NEW_SERIES,'20261221-v4180-allcore','20261221-v4180'):
   base=f'https://github.com/{meta["results_repo"]}/tree/{meta["results_commit"]}/benchmarks/{slug}/{meta["series"]}'
-  return p(f'Current released Nift <strong>v4.16.0</strong> vs the measured competitor set. Series <strong>{esc(meta["series"])}</strong>, measured {esc(meta["date_local"])} on fresh g6-standard-4 Linode hosts. Runtime 2.0 is the default for script files; website builds use the ordinary Nift build path, not the VM. <a href="{base}">Canonical raw evidence, identity, machine/tool versions and retained samples</a>.')
+  return p(f'Current released Nift <strong>v4.18.0</strong> vs the measured competitor set. Series <strong>{esc(meta["series"])}</strong>, measured {esc(meta["date_local"])} on fresh g6-standard-4 Linode hosts. Runtime 2.0 is the default for script files; website builds use the ordinary Nift build path, not the VM. <a href="{base}">Canonical raw evidence, identity, machine/tool versions and retained samples</a>.')
  if slug in ('shell','scripting') and meta['series']=='20261015-v4120-final-c14d068':return __import__('legacy_refresh').notice(slug)
  if slug=='website-generator' and meta['series']=='20261015-website-allcore-publication-c14d068':return p('Current Nift v4.12.0 final candidate; all tools may use the same four-vCPU host. Exact source, worker policies, retained samples and earlier cohorts are identified below. Historical measurements remain separate.')
  base=f'public/benchmarks/{slug}/evidence/{meta["series"]}'
@@ -133,9 +133,9 @@ def current_context(slug,d,p,table,section):
  cpu=next((x.split(':',1)[1].strip() for x in m['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
  rows=[[n,(v['version'].splitlines()[0] if isinstance(v,dict) else str(v))] for n,v in d['tools'].items()]
  base=f'https://github.com/{meta["results_repo"]}/tree/{meta["results_commit"]}/benchmarks/{slug}/{meta["series"]}'
- body=p('Released Nift v4.16.0, release commit fb738461755837f728704631cee6bbd68b17fa61, Linux archive SHA-256 877ba42254004b45395fa5d6bf8220a3e2d50fc0f7c41212845960541df6aeba; measured binary 12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b. '+esc(cpu)+'; 4 vCPU / 8 GiB Ubuntu 24.04.5; timed processes pinned to CPU '+('0' if meta['series'] in (NEW_SERIES,'20261219-v4160') else '0–3')+'. OS caches uncontrolled; not a machine-cold boot.')
+ body=p('Released Nift v4.18.0, release commit e4c5dcf4e2d27fd5e0824666a0335b1478e62237, Linux archive SHA-256 31be19c7abc02c75f756405999b91a3b93e3df85fac0832fe08d779f91e860ad; measured binary 6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af. '+esc(cpu)+'; 4 vCPU / 8 GiB Ubuntu 24.04.5; timed processes pinned to CPU '+('0' if meta['series'] in (NEW_SERIES,'20261221-v4180') else '0–3')+'. OS caches uncontrolled; not a machine-cold boot.')
  body+=table(['System','Measured version'],rows,'Detected on this suite’s measurement host')
- body+=p(f'<a href="{base}">Canonical raw evidence, retained samples, host identity and tool versions</a>. This series is current v4.16.0 vs competition; historical development cohorts are not displayed here.')
+ body+=p(f'<a href="{base}">Canonical raw evidence, retained samples, host identity and tool versions</a>. This series is current v4.18.0 vs competition; historical development cohorts are not displayed here.')
  return section('Frozen environment','Exact source, tools and boundaries.',body,'machine')+section('Reproduce / scrutinise','All observations are retained.',p('Summaries are independently recomputed from raw observations. Warmups remain separate; no failed or superseded attempt is substituted for the accepted run.'),'reproduce')
 
 def scripting():

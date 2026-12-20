@@ -3,9 +3,9 @@ from pathlib import Path
 import json,statistics,os,html
 R=Path(__file__).resolve().parents[1]
 E=R.parent/'nift-benchmarks/lab-evidence'
-SERIES='20261219-v4160-allcore';BASE=R/'content/benchmarks/data'
-SHA='fb738461755837f728704631cee6bbd68b17fa61';CLI='12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b'
-REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','84ce17fc856de54bd02460d5f2f5e88f632007b6')
+SERIES='20261221-v4180-allcore';BASE=R/'content/benchmarks/data'
+SHA='e4c5dcf4e2d27fd5e0824666a0335b1478e62237';CLI='6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af'
+REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','6c965cd2f59d55ebf85571321fb41fbd31e3ea00')
 def link(path,label):
  assert len(REV)==40,'Pin the accepted new campaign before rendering'
  return f'<a href="https://github.com/nift-experiments/lab-evidence/blob/{REV}/benchmarks/website-generator/{SERIES}/{path}">{html.escape(label)}</a>'
@@ -19,7 +19,7 @@ def load(name):
 def environment(d,p,section,table):
  cpu=next((x.split(':',1)[1].strip() for x in d['machine']['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
  body=p('One fresh g6-standard-4 Linode in us-east: 4 vCPUs, 8 GiB RAM, Ubuntu 24.04; '+html.escape(cpu)+'. All four vCPUs are available to every timed process. Nift build_threads=-1; Hugo GOMAXPROCS is unset; Astro and VitePress use their normal configurations. This is whole-machine all-core throughput, not CPU-0-only timing.')
- body+=p('Nift v4.16.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
+ body+=p('Nift v4.18.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
  rows=[]
  for name,v in d['tools'].items():rows.append([name,next(iter(str(v.get('version','Recorded in raw identity') if isinstance(v,dict) else v).splitlines()),'Recorded in raw identity')])
  body+=table(['Tool','Recorded version'],rows,'Pinned tools on the four-vCPU measurement host')
@@ -38,7 +38,7 @@ def prepare_memory():
    rows.append({'case':f'{d["pages"]:,} pages / {case}','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
  for job in target['jobs']:
   if 'targeted-one-page' in job['id']:rows.append({'case':f'{job["pages"]:,} pages / explicit target','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
- data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.16.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
+ data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.18.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
  from iteration_memory import D
  (D/'website-generator.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 
