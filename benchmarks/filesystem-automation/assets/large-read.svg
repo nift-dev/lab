@@ -3,21 +3,22 @@
 <rect width="840" height="440" fill="#202622" rx="12"/>
 <text x="70" y="30" fill="#c3cdc4" font-family="sans-serif" font-size="13">ms · LOGARITHMIC SCALE</text>
 <path d="M70 350.0H805" stroke="#3b463d"/><text x="58" y="354.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">10</text>
-<path d="M70 90.0H805" stroke="#3b463d"/><text x="58" y="94.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">100</text>
-<path d="M110.0 350V141.06045403979346" stroke="#b1ff68" stroke-width="14"/><circle cx="110.0" cy="141.06045403979346" r="3" fill="#b1ff68"/>
-<path d="M450.0 350V231.14971362756523" stroke="#b1ff68" stroke-width="14"/><circle cx="450.0" cy="231.14971362756523" r="3" fill="#b1ff68"/>
+<path d="M70 220.0H805" stroke="#3b463d"/><text x="58" y="224.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">100</text>
+<path d="M70 90.0H805" stroke="#3b463d"/><text x="58" y="94.0" text-anchor="end" fill="#b6c0b7" font-family="sans-serif" font-size="12">1000</text>
+<path d="M110.0 350V234.9511098361666" stroke="#b1ff68" stroke-width="14"/><circle cx="110.0" cy="234.9511098361666" r="3" fill="#b1ff68"/>
+<path d="M450.0 350V280.9156280593355" stroke="#b1ff68" stroke-width="14"/><circle cx="450.0" cy="280.9156280593355" r="3" fill="#b1ff68"/>
 <circle cx="80" cy="410" r="4" fill="#b1ff68"/><text x="92" y="414" fill="#b1ff68" font-family="sans-serif" font-size="14">Nift</text>
-<path d="M132.0 350V183.24761095313391" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="183.24761095313391" r="3" fill="#ffbd9a"/>
-<path d="M472.0 350V280.3880296073882" stroke="#ffbd9a" stroke-width="14"/><circle cx="472.0" cy="280.3880296073882" r="3" fill="#ffbd9a"/>
+<path d="M132.0 350V256.67784383172443" stroke="#ffbd9a" stroke-width="14"/><circle cx="132.0" cy="256.67784383172443" r="3" fill="#ffbd9a"/>
+<path d="M472.0 350V303.2474121789269" stroke="#ffbd9a" stroke-width="14"/><circle cx="472.0" cy="303.2474121789269" r="3" fill="#ffbd9a"/>
 <circle cx="230" cy="410" r="4" fill="#ffbd9a"/><text x="242" y="414" fill="#ffbd9a" font-family="sans-serif" font-size="14">Python</text>
-<path d="M154.0 350V113.93434187267832" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="113.93434187267832" r="3" fill="#d2b4ef"/>
-<path d="M494.0 350V101.26289911040709" stroke="#d2b4ef" stroke-width="14"/><circle cx="494.0" cy="101.26289911040709" r="3" fill="#d2b4ef"/>
+<path d="M154.0 350V221.05204793071175" stroke="#d2b4ef" stroke-width="14"/><circle cx="154.0" cy="221.05204793071175" r="3" fill="#d2b4ef"/>
+<path d="M494.0 350V215.4410732379601" stroke="#d2b4ef" stroke-width="14"/><circle cx="494.0" cy="215.4410732379601" r="3" fill="#d2b4ef"/>
 <circle cx="380" cy="410" r="4" fill="#d2b4ef"/><text x="392" y="414" fill="#d2b4ef" font-family="sans-serif" font-size="14">Node</text>
-<path d="M176.0 350V154.47429668413187" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="154.47429668413187" r="3" fill="#e9dc91"/>
-<path d="M516.0 350V185.2404909879257" stroke="#e9dc91" stroke-width="14"/><circle cx="516.0" cy="185.2404909879257" r="3" fill="#e9dc91"/>
+<path d="M176.0 350V240.40721568640134" stroke="#e9dc91" stroke-width="14"/><circle cx="176.0" cy="240.40721568640134" r="3" fill="#e9dc91"/>
+<path d="M516.0 350V257.4410409650586" stroke="#e9dc91" stroke-width="14"/><circle cx="516.0" cy="257.4410409650586" r="3" fill="#e9dc91"/>
 <circle cx="530" cy="410" r="4" fill="#e9dc91"/><text x="542" y="414" fill="#e9dc91" font-family="sans-serif" font-size="14">Bun</text>
-<path d="M198.0 350V208.753715069427" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="208.753715069427" r="3" fill="#88cdb5"/>
-<path d="M538.0 350V249.55429877019506" stroke="#88cdb5" stroke-width="14"/><circle cx="538.0" cy="249.55429877019506" r="3" fill="#88cdb5"/>
+<path d="M198.0 350V263.64323649440934" stroke="#88cdb5" stroke-width="14"/><circle cx="198.0" cy="263.64323649440934" r="3" fill="#88cdb5"/>
+<path d="M538.0 350V283.5633138483312" stroke="#88cdb5" stroke-width="14"/><circle cx="538.0" cy="283.5633138483312" r="3" fill="#88cdb5"/>
 <circle cx="680" cy="410" r="4" fill="#88cdb5"/><text x="692" y="414" fill="#88cdb5" font-family="sans-serif" font-size="14">Go</text>
 <text x="150.0" y="377" text-anchor="middle" fill="#dce4dd" font-family="sans-serif" font-size="12">10 × 10 MiB</text>
 <text x="490.0" y="377" text-anchor="middle" fill="#dce4dd" font-family="sans-serif" font-size="12">100 × 1 MiB</text>
