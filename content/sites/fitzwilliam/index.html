@@ -14,10 +14,10 @@
     <div>
       <p class="eyebrow">Collection study · performance engineering campaign · 19 December 2026</p>
       <h1>684,443 pages,<br><em>much less waiting</em>.</h1>
-      <p class="lede">A public Fitzwilliam Museum collection dataset, published twice with Nift, then performance-engineered: native Go preparation, compact optional-content sources, packed incremental metadata and a Nift core fix for hierarchy invalidation.</p>
-      <p>Warm no-op incremental dropped from ~67 s to ~7.4 s on the same four-vCPU host; full preparation from ~548 s to ~105 s. Full rendering still misses the aggressive &lt;150 s target and the Nift v4.17 candidate has not been released pending full certification.</p>
+      <p class="lede">A public Fitzwilliam Museum collection dataset, published twice with Nift, then performance-engineered: native Go preparation, optional-content sources, a checksummed compact incremental page-state cache, compact tracked metadata and a Nift core fix for hierarchy invalidation.</p>
+      <p>Warm no-op incremental dropped from ~67 s to ~3.0 s on the same four-vCPU host; full preparation from ~548 s to ~97–106 s; derived metadata fell to 139 MiB and warm no-op peak RSS to ~270 MiB. Full rendering is still ~245–271 s, above the aggressive &lt;150 s target. Nift v4.17.0 is now released and certified.</p>
       <p class="independent"><strong>Read this first.</strong> Unofficial experiment, not affiliated with or endorsed by the Fitzwilliam Museum. Metadata only: no artwork or photograph images are redistributed or requested. Private CMS, Solr/Elastic and other whitelisted services are not invented. The upstream README counts disagree with the pinned dataset; actual counts are used throughout.</p>
-      <p class="actions"><a class="button" href="@path('sites/fitzwilliam/')#measure">See before/after</a><a class="button alt" href="https://github.com/nift-experiments/fitzwilliam/tree/7fed14d9f8ba853591cbfd2dec521c7085ac5a68">Faithful repository ↗</a><a class="button alt" href="https://github.com/nift-experiments/fitzwilliam-agent/tree/bea590036d82ad8e82b328bb69c94753a0735247">Agent repository ↗</a></p>
+      <p class="actions"><a class="button" href="@path('sites/fitzwilliam/')#measure">See before/after</a><a class="button alt" href="https://github.com/nift-experiments/fitzwilliam/tree/91b23ca9587014d245431a03df3f786d01715b8c">Faithful repository ↗</a><a class="button alt" href="https://github.com/nift-experiments/fitzwilliam-agent/tree/9eb8e5b88bf5a5430d6e3d5b33172b79197c3747">Agent repository ↗</a></p>
     </div>
     <figure class="plate">
       <svg viewBox="0 0 620 400" role="img" aria-label="Before and after timing bars for a 684,443-page collection, with a museum case motif">
@@ -31,7 +31,7 @@
         <g font-family="monospace" font-size="11" fill="#f3e5d0"><text x="82" y="190">prepare</text><text x="82" y="222">full Nift</text><text x="82" y="254">warm no-op</text><text x="346" y="190">prepare</text><text x="346" y="222">full Nift</text><text x="346" y="254">warm no-op</text></g>
         <g><rect x="202" y="177" width="82" height="12" fill="#c45f43"/><rect x="202" y="209" width="40" height="12" fill="#c45f43"/><rect x="202" y="241" width="14" height="12" fill="#c45f43"/>
            <rect x="466" y="177" width="16" height="12" fill="#a6b47d"/><rect x="466" y="209" width="34" height="12" fill="#a6b47d"/><rect x="466" y="241" width="3" height="12" fill="#a6b47d"/></g>
-        <g fill="#bfa995" font-family="monospace" font-size="10"><text x="82" y="286">548 s / 585 s</text><text x="346" y="286">105 s / 104 s</text><text x="82" y="300">263 s / 328 s</text><text x="346" y="300">221 s / 244 s</text><text x="82" y="314">67 s / 66 s</text><text x="346" y="314">7.4 s / 7.4 s</text></g>
+        <g fill="#bfa995" font-family="monospace" font-size="10"><text x="82" y="286">548 s / 585 s</text><text x="346" y="286">97 s / 106 s</text><text x="82" y="300">263 s / 328 s</text><text x="346" y="300">245 s / 271 s</text><text x="82" y="314">67 s / 66 s</text><text x="346" y="314">3.0 s / 3.0 s</text></g>
         <text x="22" y="388" fill="#bfa995" font-family="monospace" font-size="10">FIG. 1 — SAME CORPUS, ENGINEERED INHERITANCE</text>
       </svg>
       <figcaption class="plate-caption"><span>Fig. 1 · Before / after</span><span>Metadata only · 0 images</span></figcaption>
@@ -46,11 +46,11 @@
     <h2>The full build is minutes; incremental work is now seconds.</h2>
     <p class="intro">This campaign treated the published Fitzwilliam migrations as correctness-certified v4.16 baseline implementations and optimised the pipeline end to end. The biggest wins came from removing per-page metadata/read overhead and fixing Nift's unnecessary hierarchy dependency, not from making the HTML templates smaller.</p>
     <div class="grid3">
-      <article class="card"><p class="eyebrow">Warm no-op · 684,443 routes</p><p class="metric">67 s → 7.4 s</p><p>Steady warm runs on the same host; first post-idle runs were 9–12 s. Initial &lt;10 s target met; &lt;5 s stretch not met.</p></article>
-      <article class="card"><p class="eyebrow">Full preparation</p><p class="metric">548 → 105 s</p><p>Native Go preparation with parallel workers and optional-content mode; initial &lt;120 s target met.</p></article>
-      <article class="card"><p class="eyebrow">Complete incremental edit</p><p class="metric">9.5 / 14.4 s</p><p>Faithful / agent from a changed raw file to verified updated website. Add/delete routes: 11.2–12.8 s.</p></article>
+      <article class="card"><p class="eyebrow">Warm no-op · 684,443 routes</p><p class="metric">67 s → 3.0 s</p><p>Official v4.17.0 warm no-op median on 684,443 routes; ~272 MiB peak RSS. Initial &lt;4 s target met; &lt;2 s stretch not met.</p></article>
+      <article class="card"><p class="eyebrow">Full preparation</p><p class="metric">548 → 97–106 s</p><p>Native Go preparation with parallel workers and optional-content mode; initial &lt;120 s target met.</p></article>
+      <article class="card"><p class="eyebrow">Complete incremental edit</p><p class="metric">7.9 s</p><p>Faithful official complete edit including targeted verification; add/delete ~9–11 s. Derived metadata 139 MiB; edit peak RSS ~329 MiB.</p></article>
     </div>
-    <p>Correctness remains intact: all 684,443 routes and 13,696 deterministic raw markers verify with zero errors in both migrations; browser checks pass on desktop and mobile with zero remote requests. The Nift core changes are on candidate branch <code>perf/fitzwilliam-v417</code> (commit <code>4efd560f</code>) and have focused regression coverage, but full cross-platform/sanitizer certification has not been run, so no v4.17 release was cut.</p>
+    <p>Correctness remains intact: all 684,443 routes and 13,696 deterministic raw markers verify with zero errors in both migrations; browser checks pass on desktop and mobile with zero remote requests. The Nift core changes shipped in <strong>v4.17.0</strong> (release commit <code>876002025adbd8357ebd438334e7baefe6485a13</code>): Linux release certification 27/27, GCC/Clang warning walls, ASan/UBSan cache hardening and cross-platform release rehearsal passed.</p>
   </section>
 
   <section class="chapter wrap" id="scope">
@@ -86,15 +86,15 @@
     <p class="intro">Both projects share the deterministic normalisation boundary, Nift templates, browser search and independent verification. The optimisation campaign changed the implementation inheritance substantially.</p>
     <div class="two">
       <article class="card"><span class="tag">Preparation</span><h3>Native Go engine</h3><p>The serial Python v4.16 preprocessing was replaced by a parallel Go extractor (<code>scripts/prepare_go</code>) wrapped by <code>scripts/prepare.py</code>. Parallel Python reached ~156 s on the faithful full corpus; Go reached ~99 s internal / ~105 s wall including wrapper startup, and is the retained engine. It also implements change-set incremental preparation (<code>--changed</code>) for single records, batches, additions and deletions.</p><ul class="clean"><li>No 684k empty content placeholder files: optional-content templates read only context metadata.</li><li>Compact, matching faithful/agent contexts and deterministic route/search/tracked registries.</li><li>Incremental prep updates contexts, search sources, tracked/routes entries and index counts.</li></ul></article>
-      <article class="card"><span class="tag b">Nift candidate</span><h3>Fix and cache the state scan</h3><p>Nift v4.17 candidate adds an mmap'd page-info pack, directory snapshots/listings, parallel simple tracked-registry parsing plus a hash-validated registry cache, POSIX directory-fd lookup/write acceleration and optional-content mode. A double-close bug found in the first fd-cache prototype was fixed, and clean/incremental equivalence is tested.</p><ul class="clean"><li>Intrinsic <code>page.name</code> no longer records a hierarchy dependency; add/remove no longer invalidates every page.</li><li>Default small projects keep the v4.16 per-file paths; large-project caches activate at ≥20k routes and fall back on corruption/mismatch.</li><li>Candidate is not released: full cross-platform/sanitizer certification remains outstanding.</li></ul></article>
+      <article class="card"><span class="tag b">Nift candidate</span><h3>Fix and cache the state scan</h3><p>Nift v4.17.0 adds a checksummed compact page-state cache (fixed 64-byte records, shared strings, dependency-id lists and append log), compact copy-on-write tracked metadata, directory snapshots/listings, parallel simple tracked-registry parsing plus a checksummed registry cache, POSIX directory-fd lookup/write acceleration and optional-content mode. Cache truncation/corruption falls back to authoritative files, and clean/incremental equivalence is tested.</p><ul class="clean"><li>Intrinsic <code>page.name</code> no longer records a hierarchy dependency; add/remove no longer invalidates every page.</li><li>Default small projects keep the v4.16 per-file paths; large-project caches activate at ≥20k routes and fall back on corruption/mismatch.</li><li>Released as v4.17.0 (Linux/macOS/Windows artefacts, SHA-256 verified); Linux certification 27/27 and cross-platform rehearsal/release workflows passed.</li></ul></article>
     </div>
     <div class="table-scroll" tabindex="0"><table><caption>Source and output shape after optimisation</caption><thead><tr><th scope="col">Dimension</th><th scope="col">Faithful A</th><th scope="col">Agent B</th></tr></thead><tbody>
       <tr><th scope="row">Detail templates</th><td>7 family templates + partials</td><td>1 generic template + partials</td></tr>
       <tr><th scope="row">Context style</th><td>Rich, explicit fields</td><td>Compact keys + facts array</td></tr>
       <tr><th scope="row">Search data</th><td>Object-shaped records, 62.3 MB</td><td>Array records, 39.3 MB</td></tr>
       <tr><th scope="row">Published output</th><td>3.8 GB</td><td>2.7 GB</td></tr>
-      <tr><th scope="row">Preparation / Nift full</th><td>104.7 / 221.1 s</td><td>104.2 / 243.5 s</td></tr>
-      <tr><th scope="row">Steady warm no-op</th><td>7.4 s</td><td>7.4 s</td></tr>
+      <tr><th scope="row">Preparation / Nift full</th><td>96.9 / 245.3 s</td><td>106.1 / 271.1 s</td></tr>
+      <tr><th scope="row">Steady warm no-op</th><td>2.98 s</td><td>2.98 s</td></tr>
     </tbody></table></div>
   </section>
 
@@ -103,14 +103,14 @@
     <h2>Preparation cut by 80%; rendering improved but not solved</h2>
     <p class="intro">Fresh same-host baseline used the unmodified published Nift v4.16.0 executable before optimisations; prior published campaign values are shown as historical context. All timings are wall-clock seconds on one Linode <strong>g6-dedicated-4</strong> (4 dedicated vCPU / 8 GiB, us-east, Ubuntu 24.04.5). Optimised Nift builds use 16 workers on four vCPUs (<code>build-threads: -4</code>).</p>
     <div class="table-scroll" tabindex="0"><table><caption>Full corpus 684,443 routes — faithful / agent</caption><thead><tr><th scope="col">Operation</th><th scope="col">Fresh v4.16 baseline</th><th scope="col">Optimised</th><th scope="col">Published prior baseline</th></tr></thead><tbody>
-      <tr><th scope="row">Data preparation</th><td>548.1 / 584.9 s</td><td><strong>104.7 / 104.2 s</strong></td><td>451.5 / 505.3 s</td></tr>
-      <tr><th scope="row">Nift <code>build --all</code></th><td>262.8 / 327.6 s</td><td><strong>221.1 / 243.5 s</strong></td><td>240.8 / 272.5 s</td></tr>
-      <tr><th scope="row">Static search index</th><td>2.57 / 1.70 s</td><td>2.32 / 1.69 s</td><td>2.0 / 1.5 s</td></tr>
-      <tr><th scope="row">Complete pipeline (prepare + Nift + search)</th><td>819.8 / 921.6 s</td><td><strong>328.1 / 349.4 s</strong></td><td>~700 / ~786 s</td></tr>
-      <tr><th scope="row">Nift peak RSS</th><td>~995 / ~889 MiB</td><td>~684 / ~684 MiB</td><td>~995 / ~994 MiB</td></tr>
+      <tr><th scope="row">Data preparation</th><td>548.1 / 584.9 s</td><td><strong>96.9 / 106.1 s</strong></td><td>451.5 / 505.3 s</td></tr>
+      <tr><th scope="row">Nift <code>build --all</code></th><td>262.8 / 327.6 s</td><td><strong>245.3 / 271.1 s</strong></td><td>240.8 / 272.5 s</td></tr>
+      <tr><th scope="row">Static search index</th><td>2.57 / 1.70 s</td><td>2.87 / 1.92 s</td><td>2.0 / 1.5 s</td></tr>
+      <tr><th scope="row">Complete pipeline (prepare + Nift + search)</th><td>819.8 / 921.6 s</td><td><strong>345.0 / 379.1 s</strong></td><td>~700 / ~786 s</td></tr>
+      <tr><th scope="row">Nift peak RSS</th><td>~995 / ~889 MiB</td><td>~939 / ~938 MiB full; ~272 / ~270 MiB no-op</td><td>~995 / ~994 MiB</td></tr>
       <tr><th scope="row">Preparation peak RSS</th><td>~909 / ~898 MiB</td><td>~508 / ~455 MiB</td><td>~906 / ~895 MiB</td></tr>
     </tbody></table></div>
-    <p class="note warn"><strong>Targets: partial success.</strong> Preparation initial target (&lt;120 s) is met; stretch (&lt;60 s) is not. Nift full build initial (&lt;150 s) and complete-pipeline initial (&lt;300 s) are not met: the remaining cost is per-page template parsing/rendering on four cores. The improved full build is 16% (faithful) and 26% (agent) faster than the fresh baseline; preparation is ~80% faster. Do not read the open full-build gap as a serving problem — static serving remains ~50k req/s (section 11).</p>
+    <p class="note warn"><strong>Targets: memory and incremental success; full build still open.</strong> Derived-metadata stretch (&lt;150 MiB) and incremental memory stretch (&lt;350 MiB) are met; warm no-op initial (&lt;4 s) is met. Full build (&lt;150 s), complete pipeline (&lt;250 s), no-op stretch (&lt;2 s), edit (&lt;6 s) and add/delete (&lt;6 s) are not met. Remaining full cost is per-page template parsing/rendering on four cores; static serving remains ~50k req/s (section 11).</p>
   </section>
 
   <section class="chapter wrap" id="scaling">
@@ -122,18 +122,18 @@
       <tr><th scope="row">Fitzwilliam (faithful)</th><td>684,443</td><td>67.42 s / 69.88 s</td></tr>
       <tr><th scope="row">Fitzwilliam (agent)</th><td>684,443</td><td>66.17 s / 72.43 s</td></tr>
     </tbody></table></div>
-    <p>Optimised Fitzwilliam steady no-op is ~7.4 s for both migrations, with first post-idle runs of 9–12 s while filesystem caches warm. The target gate of &lt;10 s is met on steady runs; &lt;5 s is not. The candidate's cost is now dominated by compact state/mmap and directory checks rather than per-page metadata reads.</p>
+    <p>Optimised Fitzwilliam official v4.17.0 steady no-op is ~3.0 s for both migrations (~272/270 MiB peak RSS), with an occasional first post-full outlier from filesystem writeback. The initial &lt;4 s target is met; &lt;2 s stretch is not. On Artic 166,512 routes the same host measured ~28 s v4.17.0 no-op versus ~51–55 s v4.16.0; full build differences there are within metadata-latency host variance.</p>
   </section>
 
   <section class="chapter wrap" id="incremental">
     <p class="eyebrow">07 · Incremental builds and hierarchy invalidation</p>
     <h2>Metadata state, not template size</h2>
-    <p class="intro">Profiling separated tracking-registry parsing, metadata reads, dependency checks and hierarchy handling. At 684k pages, v4.16 read hundreds of thousands of small metadata files and statted flat directories per incremental run. The candidate packs metadata into a sequential mmap'd archive, caches validated tracked entries and directory snapshots, and uses hot-directory fd caches. Component contracts and clean-vs-incremental parity are tested.</p>
+    <p class="intro">Profiling separated tracking-registry parsing, metadata reads, dependency checks and hierarchy handling. At 684k pages, v4.16 read hundreds of thousands of small metadata files and statted flat directories per incremental run. v4.17.0 uses a checksummed compact page-state cache, compact copy-on-write tracked metadata, validated directory snapshots and hot-directory fd caches. Component contracts, corruption fallback and clean-vs-incremental parity are tested.</p>
     <div class="table-scroll" tabindex="0"><table><caption>Complete incremental publication from a changed raw file (verified)</caption><thead><tr><th scope="col">Case</th><th scope="col">Faithful A total</th><th scope="col">Agent B total</th><th scope="col">Stage detail</th></tr></thead><tbody>
-      <tr><th scope="row">Single-title edit + restore</th><td><strong>9.46 s</strong></td><td><strong>14.39 s</strong></td><td>Prepare 0.26 / 1.11 s · Nift 7.62 / 12.02 s · search 1.26 / 0.91 s · verify 0.25 / 0.30 s</td></tr>
-      <tr><th scope="row">Add individual route</th><td><strong>12.79 s</strong></td><td><strong>11.23 s</strong></td><td>Prepare 1.83 / 1.58 s · Nift 9.18 / 8.33 s · search 1.40 / 1.00 s · verify 0.30 / 0.26 s</td></tr>
-      <tr><th scope="row">Delete individual route</th><td><strong>11.70 s</strong></td><td><strong>11.63 s</strong></td><td>Prepare 1.70 / 1.68 s · Nift 8.26 / 8.73 s · search 1.32 / 0.88 s · verify 0.34 / 0.28 s</td></tr>
-      <tr><th scope="row">Warm no-op (steady)</th><td><strong>7.40 s</strong></td><td><strong>7.44 s</strong></td><td>Operational fixed floor at this corpus size; initial &lt;10 s met, &lt;5 s stretch not met</td></tr>
+      <tr><th scope="row">Single-title edit + restore</th><td><strong>7.93 s</strong></td><td>—</td><td>Faithful official: prepare 0.54 s · Nift 4.92 s · search 1.80 s · verify 0.60 s; RSS ~329 MiB</td></tr>
+      <tr><th scope="row">Add individual route</th><td><strong>10.62 s</strong></td><td>—</td><td>Faithful official: prepare 1.98 s · Nift 6.62 s · search 1.95 s (skip verify)</td></tr>
+      <tr><th scope="row">Delete individual route</th><td><strong>9.07 s</strong></td><td>—</td><td>Faithful official: prepare 1.78 s · Nift 5.57 s · search 1.64 s (skip verify)</td></tr>
+      <tr><th scope="row">Warm no-op (steady)</th><td><strong>2.98 s</strong></td><td><strong>2.98 s</strong></td><td>Official medians; initial &lt;4 s met, &lt;2 s stretch not met; ~272/270 MiB RSS</td></tr>
     </tbody></table></div>
     <p class="note"><strong>Hierarchy invalidation fixed.</strong> In v4.16, every template using <code>page.name</code> was recorded as a hierarchy consumer because Nift resolved all page members through the hierarchy index. Adding or removing one tracked page changed the global hierarchy fingerprint and invalidated all 684,443 pages. The candidate resolves intrinsic members (<code>name</code>, <code>title</code>, <code>path</code>, <code>url</code>, <code>type</code>, <code>metadata</code>, <code>content</code>) before building the hierarchy index and records a hierarchy dependency only for <code>parent</code>, <code>children</code>, <code>ancestors</code>, <code>descendants</code> and <code>siblings</code>; explicit <code>page(name)</code> still records it. Regression: <code>tests/v417_hierarchy_intrinsic_incremental_smoke.sh</code>. Incremental output matches a clean full build.</p>
     <p>Add/delete complete-pipeline times meet the initial &lt;15 s target. The target's original 300+ s figure came from hierarchy-wide rebuilding; routed add/delete now updates only the affected route, counts and index pages. Stretch &lt;5 s is not met because Nift still scans the full state for change detection (~7–9 s at this size).</p>
@@ -142,16 +142,16 @@
   <section class="chapter wrap" id="recovery">
     <p class="eyebrow">08 · Recovery, maintenance and development workflow</p>
     <h2>Deterministic caches with conservative fallbacks</h2>
-    <p class="intro">The new caches are derived state: they never replace authoritative source checks. A corrupt/missing page-info pack falls back to per-file reads; a mismatched directory snapshot triggers a one-time directory listing and refresh; an externally changed info file or tracked registry invalidates its cached entry. The focused contracts exercise each path, including clean/incremental output equality.</p>
+    <p class="intro">The new caches are derived state: they never replace authoritative source checks. A corrupt/missing compact page cache (header/payload checksum or structural failure) falls back to per-file reads; a mismatched directory snapshot triggers a one-time directory listing and refresh; an externally changed info file or tracked registry invalidates its cached entry. The focused contracts exercise each path, including clean/incremental output equality.</p>
     <div class="table-scroll" tabindex="0"><table><caption>Focused Nift candidate contracts (run locally)</caption><thead><tr><th scope="col">Contract</th><th scope="col">Result</th></tr></thead><tbody>
       <tr><th scope="row">Hierarchy incremental wall / pay-for-use</th><td>Pass</td></tr>
       <tr><th scope="row">Intrinsic page-member add/delete scoping</th><td>Pass; hierarchy consumers still rebuild; clean parity</td></tr>
-      <tr><th scope="row">Large caches: pack, corrupt pack, snapshot, output deletion, tracked cache, optional content</th><td>Pass; corrupt pack fallback and clean parity verified</td></tr>
+      <tr><th scope="row">Compact/tracked cache hardening</th><td>Pass; truncation, 200 random corruptions, append-log corruption, add/delete and clean parity; ASan/UBSan pass</td></tr>
       <tr><th scope="row">Large-site scaling gate (2k/8k fixtures)</th><td>Pass: no-op ratio 1.69×, dirty equality true, single update equality true</td></tr>
       <tr><th scope="row">Config validation / comments smoke</th><td>Pass</td></tr>
-      <tr><th scope="row">Full cross-platform/sanitizer v4.17 certification</th><td><strong>Not run</strong> — release not cut</td></tr>
+      <tr><th scope="row">v4.17.0 Linux certification / cross-platform release rehearsal</th><td>Linux 27/27; GCC/Clang warnings; rehearsal <code>50568606871</code> and release <code>50572414339</code> passed</td></tr>
     </tbody></table></div>
-    <p>Development workflow still uses Nift incremental builds plus a local static server; there is no HMR-style dev server in this release. At 684k routes the steady incremental loop is now ~7.4 s no-op plus render of changed pages, versus ~67 s in the baseline. For template development, a fixture subset remains faster.</p>
+    <p>Development workflow still uses Nift incremental builds plus a local static server; there is no HMR-style dev server in this release. At 684k routes the steady incremental loop is now ~3.0 s no-op plus render of changed pages, versus ~67 s in the baseline. For template development, a fixture subset remains faster.</p>
   </section>
 
   <section class="chapter wrap" id="verify">
@@ -198,26 +198,26 @@
     <p class="eyebrow">12 · Memory and deployment footprint</p>
     <h2>Smaller build caches; same static serving economics</h2>
     <div class="table-scroll" tabindex="0"><table><caption>Peak process RSS and derived cache footprint</caption><thead><tr><th scope="col">Metric</th><th scope="col">Faithful A</th><th scope="col">Agent B</th></tr></thead><tbody>
-      <tr><th scope="row">Go prepare peak RSS</th><td>~508 MiB</td><td>~455 MiB</td></tr>
-      <tr><th scope="row">Nift full build peak RSS</th><td>~684 MiB</td><td>~684 MiB</td></tr>
-      <tr><th scope="row">Warm incremental RSS</th><td>~1.18 GiB (mmap pack + worker caches)</td><td>~1.18 GiB</td></tr>
+      <tr><th scope="row">Go prepare peak RSS</th><td>~509 MiB</td><td>~457 MiB</td></tr>
+      <tr><th scope="row">Nift full build peak RSS</th><td>~939 MiB</td><td>~938 MiB</td></tr>
+      <tr><th scope="row">Warm incremental RSS</th><td>~272 MiB (compact page cache + tracked metadata)</td><td>~270 MiB</td></tr>
       <tr><th scope="row">Published output</th><td>3.8 GB</td><td>2.7 GB</td></tr>
       <tr><th scope="row">Prepared contexts</th><td>2.8 GB</td><td>2.8 GB</td></tr>
-      <tr><th scope="row">Page-info pack / tracked cache</th><td>714 MiB / 48 MiB</td><td>712 MiB / 47 MiB</td></tr>
+      <tr><th scope="row">Derived metadata (page cache + tracked cache)</th><td>139 MiB (105 + 34)</td><td>139 MiB (105 + 34)</td></tr>
       <tr><th scope="row">Search data</th><td>62.3 MB</td><td>39.3 MB</td></tr>
     </tbody></table></div>
-    <p>The build host has 4 vCPU / 8 GiB and did not approach memory pressure. Static serving on Nginx uses a few MiB per worker; the serving trade remains more rendered bytes for far less runtime compute and attack surface. Derived caches increase `.nift/public` disk use but are regenerated/ignored safely.</p>
+    <p>The build host has 4 vCPU / 8 GiB and did not approach memory pressure. Warm incremental memory fell from ~1.18 GiB to ~272/270 MiB and derived metadata from ~762 MiB to 139 MiB; static serving on Nginx uses a few MiB per worker. Derived caches are checksummed, regenerated and ignored safely on corruption.</p>
   </section>
 
   <section class="chapter wrap" id="commercial">
     <p class="eyebrow">13 · Commercial feasibility</p>
     <h2>Now credible for incremental public-catalogue operations</h2>
-    <p class="intro">For a museum-scale public collection, Nift remains best understood as a read-heavy publication tier while the CMS and curatorial systems stay the source of truth. The optimisation campaign changes the operational calculus: full refreshes are minutes and incremental updates are seconds, though the Nift candidate itself is not yet release-certified.</p>
+    <p class="intro">For a museum-scale public collection, Nift remains best understood as a read-heavy publication tier while the CMS and curatorial systems stay the source of truth. The v4.17.0 release changes the operational calculus: full refreshes are minutes, incremental updates are a few seconds, and warm memory is ~270 MiB.</p>
     <div class="two">
-      <article class="card"><span class="tag">Recommended hybrid</span><h3>Keep CMS, publish static</h3><p>Retain Laravel/Directus/collections administration and private workflows. Export public records, run Go preparation + Nift, verify, then batch-promote to object storage/CDN; schedule full refreshes and use change-set incremental publication for everyday corrections. The new incremental path updates contexts, search source/index, tracked registry and index counts, and removes deleted route artifacts.</p><ul class="clean"><li>Operational cost: static storage/CDN + one batch worker; no PHP-FPM fleet for catalogue reads.</li><li>Performance: ~50k req/s static in the bounded test; incremental complete pipeline 9.5–14.4 s for an edit (~11–13 s add/delete).</li><li>Safety: full verification gate before promotion; immutable release directories and rollback; caches fall back conservatively.</li></ul></article>
-      <article class="card"><span class="tag b">Constraints to price</span><h3>What makes it non-trivial</h3><p>Full render is still 3.7–4.1 minutes at 684k routes (not &lt;150 s); warm no-op is ~7.4 s (not &lt;5 s). The 27–41 MB object search index remains heavy for mobile. Image/rights governance and the upstream licence-metadata conflict need legal review. The Nift candidate needs full release certification before production commitment.</p><ul class="clean"><li>Shard or edge-host search for production.</li><li>For sub-5 s updates, shard routes or later reduce full-state scan cost; do not promise instant per-record rebuilds.</li><li>Keep CMS/transactional services separate; budget migration, accessibility and rights ownership.</li></ul></article>
+      <article class="card"><span class="tag">Recommended hybrid</span><h3>Keep CMS, publish static</h3><p>Retain Laravel/Directus/collections administration and private workflows. Export public records, run Go preparation + Nift, verify, then batch-promote to object storage/CDN; schedule full refreshes and use change-set incremental publication for everyday corrections. The new incremental path updates contexts, search source/index, tracked registry and index counts, and removes deleted route artifacts.</p><ul class="clean"><li>Operational cost: static storage/CDN + one batch worker; no PHP-FPM fleet for catalogue reads.</li><li>Performance: ~50k req/s static in the bounded test; incremental complete pipeline 7.9 s for a faithful edit (~9–11 s add/delete).</li><li>Safety: full verification gate before promotion; immutable release directories and rollback; caches fall back conservatively.</li></ul></article>
+      <article class="card"><span class="tag b">Constraints to price</span><h3>What makes it non-trivial</h3><p>Full render is still 4.1–4.5 minutes at 684k routes (not &lt;150 s); warm no-op is ~3.0 s (not &lt;2 s stretch); add/delete remain ~9–11 s. The 27–41 MB object search index remains heavy for mobile. Image/rights governance and the upstream licence-metadata conflict need legal review.</p><ul class="clean"><li>Shard or edge-host search for production.</li><li>For sub-5 s updates, shard routes or later reduce full-state scan cost; do not promise instant per-record rebuilds.</li><li>Keep CMS/transactional services separate; budget migration, accessibility and rights ownership.</li></ul></article>
     </div>
-    <p class="note"><strong>Verdict.</strong> Commercial feasibility is stronger than in the first attempt: an 11–13 minute full pipeline and ~7 s incremental floor make static catalogue publication operationally credible. It is still not a turnkey CMS replacement or a drop-in for a museum’s private/transactional systems. Pilot on one department/collection, validate update cadence, search and rights workflows, and ship against a certified Nift release before a full switch.</p>
+    <p class="note"><strong>Verdict.</strong> Commercial feasibility is stronger: a ~6 minute full pipeline and ~3 s incremental floor make static catalogue publication operationally credible. It is still not a turnkey CMS replacement or a drop-in for a museum’s private/transactional systems. Pilot on one department/collection, validate update cadence, search and rights workflows, and ship against the certified v4.17.0 release.</p>
   </section>
 
   <section class="chapter wrap" id="opinion">
@@ -226,25 +226,25 @@
     <p class="intro">The optimisation data changes the earlier recommendation. Scenario B (faithful) now has the better measured build/incremental profile, while the agent source keeps the legibility advantage. Choose by the property you intend to optimise.</p>
     <div class="verdict-grid">
       <article class="verdict"><p class="pick">Scenario A · stay Laravel + CDN</p><h3>Keep dynamic rendering and cache aggressively.</h3><p>Lowest immediate integration change and preserves private services, but ordinary Laravel served 369 req/s mixed and warm full-page cache 941 req/s versus ~50k req/s static. Cache invalidation still pays PHP bootstrap; this remains a fallback, not the best public tier.</p></article>
-      <article class="verdict"><p class="pick">Scenario B · faithful static publication</p><h3>Make the faithful migration the near-term production source.</h3><p>After optimisation it has the fastest full build (221.1 s vs 243.5 s), fastest single-record incremental build (Nift 7.6 s vs 12.0 s; complete 9.5 s vs 14.4 s), rich explicit metadata and a 7-template source that is straightforward to audit. Cost: 3.8 GB output and a larger template surface; use it as the fidelity/performance reference.</p></article>
-      <article class="verdict"><p class="pick">Scenario C · agent-maintained compact source</p><h3>Choose agent for ongoing legibility once its render gap closes.</h3><p>The compact agent source has smaller output/search data and simpler source structure, but this campaign shows it did not build faster: its generic template loops and small-record overhead leave full rendering ~10–15% slower and its single-edit incremental path slower in these runs. It remains an attractive long-term agent-editing source if render/template overhead is reduced and maintenance legibility is the primary criterion.</p></article>
+      <article class="verdict"><p class="pick">Scenario B · faithful static publication</p><h3>Make the faithful migration the near-term production source.</h3><p>After optimisation it has the faster full build (245.3 s vs 271.1 s), richer explicit metadata and a 7-template source that is straightforward to audit. Cost: 3.8 GB output and a larger template surface; use it as the fidelity/performance reference.</p></article>
+      <article class="verdict"><p class="pick">Scenario C · agent-maintained compact source</p><h3>Choose agent for ongoing legibility once its render gap closes.</h3><p>The compact agent source has smaller output/search data and simpler source structure, but its generic template loops and small-record overhead leave full rendering ~10–15% slower than faithful in these runs. It remains an attractive long-term agent-editing source if render/template overhead is reduced and maintenance legibility is the primary criterion.</p></article>
     </div>
-    <blockquote class="quote">“<strong>For the next production milestone, pair the museum CMS with the faithful static publication and the Go change-set pipeline; keep the agent migration as the maintainability challenger and close its measured render gap before making it primary.</strong> Keep the Nift candidate branch moving through certification; do not call a 7-second scan instant or a 4-minute full render solved.”</blockquote>
-    <p><strong>DeepSeek’s final opinion.</strong> The performance engineering changed the conclusion from the first report: preparation is no longer the bottleneck, incremental updates are usable, and the hierarchy invalidation bug is fixed, but the agent representation did not win the build-speed contest. I would adopt the hybrid CMS + faithful Nift publication for near-term delivery, retain the agent source as the long-term maintainability option, and require full Nift v4.17 certification before production reliance on the candidate caches. Honest remaining gaps are the full-render target, the &lt;5 s incremental stretch, the heavy client search index, and the unreleased Nift candidate.</p>
+    <blockquote class="quote">“<strong>For the next production milestone, pair the museum CMS with the faithful static publication and the Go change-set pipeline; keep the agent migration as the maintainability challenger and close its measured render gap before making it primary.</strong> v4.17.0 has passed certification; do not call a 3-second scan instant or a 4-minute full render solved.”</blockquote>
+    <p><strong>DeepSeek’s final opinion.</strong> The performance engineering changed the conclusion from the first report: preparation is no longer the bottleneck, incremental updates are ~3 s, memory is ~270 MiB, and the hierarchy invalidation bug is fixed. I would adopt the hybrid CMS + faithful Nift publication for near-term delivery, retain the agent source as the long-term maintainability option, and rely on the certified v4.17.0 release. Honest remaining gaps are the full-render target, the &lt;2 s no-op / &lt;6 s edit/add/delete stretch, the heavy client search index, and the pending full eight-suite competitive refresh.</p>
   </section>
 
   <section class="chapter wrap" id="limits">
     <p class="eyebrow">15 · Limitations and honesty ledger</p>
     <h2>What we did not claim</h2>
     <ul class="clean">
-      <li><strong>Nift v4.17 is not released:</strong> core changes are on candidate branch <code>perf/fitzwilliam-v417</code> (<code>4efd560f</code>) with focused contract tests and migration verification; full cross-platform/sanitizer/release certification was not run.</li>
-      <li><strong>Full render/pipeline targets missed:</strong> Nift full build 221/244 s vs &lt;150 s target; complete pipeline 328/349 s vs &lt;300 s target (excluding ~6 s dataset validation). Template parse/render remains CPU-bound on four cores.</li>
-      <li><strong>Incremental stretch missed:</strong> steady warm no-op ~7.4 s (initial &lt;10 s met; &lt;5 s not); first post-idle runs 9–12 s. At 6.3M routes linear extrapolation of current full-state scan is still substantial.</li>
+      <li><strong>v4.17.0 is released:</strong> Linux certification 27/27, GCC/Clang warnings, ASan/UBSan hardening and cross-platform release rehearsal/release workflows passed; the competitive eight-suite refresh is still pending and not claimed here.</li>
+      <li><strong>Full render/pipeline targets missed:</strong> Nift full build 245/271 s vs &lt;150 s target; complete pipeline 345/379 s vs &lt;250 s target (excluding ~6 s dataset validation). Template parse/render remains CPU-bound on four cores.</li>
+      <li><strong>Incremental stretch missed:</strong> steady warm no-op ~3.0 s (initial &lt;4 s met; &lt;2 s not); edit complete 7.9 s (Nift 4.9 s) and add/delete ~9–11 s (initial &lt;6 s not met). At 6.3M routes full-state scan still grows substantially.</li>
       <li><strong>Agent did not build faster:</strong> despite compact contexts/array search/smaller output, agent was ~10–15% slower in full render and slower in single-edit incremental in these runs. This is reported, not hidden.</li>
       <li><strong>Private services/images:</strong> no Solr/Elastic/CMS/Shopify/Axiell runtime; no image binaries or remote images. Laravel baseline is a bounded local adapter and serving numbers were not rerun this campaign.</li>
       <li><strong>Search:</strong> client-side static index; 27–41 MB objects index is heavy for mobile; production should shard or use edge search.</li>
       <li><strong>Dataset/licence:</strong> actual pinned counts differ from upstream README; no makers-json; upstream collection-online licence metadata conflicts; notices preserved.</li>
-      <li><strong>Environment variance:</strong> same-host warm no-op ran 57–59 s (Artic) and 66–72 s (Fitzwilliam) at v4.16; old 3.5 s Chicago figure was not reproducible. Benchmarks are directional; raw logs retained.</li>
+      <li><strong>Environment variance:</strong> same-host warm no-op ran 57–59 s (Artic) and 66–72 s (Fitzwilliam) at v4.16; old 3.5 s Chicago figure was not reproducible. Artic v4.17 full-build timing varied ~179–199 s between runs on a metadata-latency-sensitive host; no-op was ~28 s vs ~51–55 s at v4.16. Raw logs retained.</li>
     </ul>
   </section>
 
@@ -252,10 +252,9 @@
     <p class="eyebrow">16 · Reproduce, evidence and publication</p>
     <h2>Everything is pinned and inspectable</h2>
     <div class="two">
-      <div><p>Both repositories include Go preparation, Nift templates/assets, incremental publication, full/incremental verification, bounded Laravel baseline, benchmark harnesses, historical baseline evidence and optimisation logs. The migration configs require the unreleased Nift v4.17 candidate; Nift v4.16 results are preserved as the historical baseline.</p>
-      <pre aria-label="Reproduction commands"><code># Nift candidate (unreleased): branch perf/fitzwilliam-v417, commit 4efd560f
-# git clone git@github.com:nift-dev/nift.git && git checkout perf/fitzwilliam-v417 && make -j
-export NIFT_BIN=/path/to/nift-candidate
+      <div><p>Both repositories include Go preparation, Nift templates/assets, incremental publication, full/incremental verification, bounded Laravel baseline, benchmark harnesses, historical baseline evidence and optimisation logs. The migration configs use the official Nift v4.17.0 release; v4.16 results are preserved as the historical baseline.</p>
+      <pre aria-label="Reproduction commands"><code># Official Nift v4.17.0 release (Linux binary SHA-256 063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319)
+export NIFT_BIN=/path/to/nift-4.17.0
 python3 scripts/fetch_data.py --validate-only
 python3 scripts/prepare.py --force --workers 4
 python3 scripts/build.py --cold
@@ -270,17 +269,17 @@ python3 scripts/incremental_build.py --changed /path/to/objects-json/object-10.j
         <div><dt>Collection app</dt><dd>FitzwilliamMuseum/fitz-collection-online @ <code>533c7649dad92ae3720f03705aaca4485fecb690</code></dd></div>
         <div><dt>Main website</dt><dd>FitzwilliamMuseum/fitz-main-website @ <code>1837cc55605d7325b394829af605984746e45861</code></dd></div>
         <div><dt>Nift baseline</dt><dd>v4.16.0 · SHA-256 <code>12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b</code></dd></div>
-        <div><dt>Nift candidate</dt><dd>branch <code>perf/fitzwilliam-v417</code> @ <code>4efd560f</code> (unreleased; focused contracts pass; full certification pending)</dd></div>
-        <div><dt>Host</dt><dd>Linode g6-dedicated-4 (4 dedicated vCPU / 8 GiB), us-east, Ubuntu 24.04.5 · campaign host deleted (HTTP 404, instance list empty); 4.31 h × $0.108/h = <strong>$0.47</strong> infrastructure cost</dd></div>
+        <div><dt>Nift release</dt><dd>v4.17.0 · Linux binary SHA-256 <code>063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319</code> · archive <code>0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d</code></dd></div>
+        <div><dt>Host</dt><dd>Linode g6-dedicated-4 (4 dedicated vCPU / 8 GiB), us-east, Ubuntu 24.04 · earlier baseline host 114227797 deleted ($0.47); v4.17 benchmark host 114250335 scheduled for teardown after publication</dd></div>
       </dl>
       <h3>Evidence and source</h3>
       <ul class="clean">
-        <li><strong>Faithful repository</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/tree/7fed14d9f8ba853591cbfd2dec521c7085ac5a68">nift-experiments/fitzwilliam @ 7fed14d</a></li>
-        <li><strong>Agent repository</strong> — <a href="https://github.com/nift-experiments/fitzwilliam-agent/tree/bea590036d82ad8e82b328bb69c94753a0735247">nift-experiments/fitzwilliam-agent @ bea5900</a></li>
-        <li><strong>Optimisation summary</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/blob/7fed14d9f8ba853591cbfd2dec521c7085ac5a68/investigation/optimisation-results.json">optimisation-results.json</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/7fed14d9f8ba853591cbfd2dec521c7085ac5a68/investigation/evidence/optimisation">new raw evidence</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/7fed14d9f8ba853591cbfd2dec521c7085ac5a68/investigation/evidence/baseline-v416">historical v4.16 evidence</a></li>
-        <li><strong>Agent summary/evidence</strong> — <a href="https://github.com/nift-experiments/fitzwilliam-agent/blob/bea590036d82ad8e82b328bb69c94753a0735247/investigation/optimisation-results.json">optimisation-results.json</a> · <a href="https://github.com/nift-experiments/fitzwilliam-agent/tree/bea590036d82ad8e82b328bb69c94753a0735247/investigation/evidence/optimisation">new evidence</a></li>
-        <li><strong>Nift candidate branch</strong> — <a href="https://github.com/nift-dev/nift/tree/perf/fitzwilliam-v417">nift-dev/nift @ perf/fitzwilliam-v417</a> · candidate notes in <code>docs/performance/fitzwilliam-v417-candidate.md</code></li>
-        <li><strong>Attribution and licences</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/blob/7fed14d9f8ba853591cbfd2dec521c7085ac5a68/ATTRIBUTION.md">ATTRIBUTION.md</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/7fed14d9f8ba853591cbfd2dec521c7085ac5a68/licenses">licenses/</a></li>
+        <li><strong>Faithful repository</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/tree/91b23ca9587014d245431a03df3f786d01715b8c">nift-experiments/fitzwilliam @ 91b23ca</a></li>
+        <li><strong>Agent repository</strong> — <a href="https://github.com/nift-experiments/fitzwilliam-agent/tree/9eb8e5b88bf5a5430d6e3d5b33172b79197c3747">nift-experiments/fitzwilliam-agent @ 9eb8e5b</a></li>
+        <li><strong>Optimisation summary</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/blob/91b23ca9587014d245431a03df3f786d01715b8c/investigation/optimisation-results.json">optimisation-results.json</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/91b23ca9587014d245431a03df3f786d01715b8c/investigation/evidence/optimisation-v417">v4.17 raw evidence</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/91b23ca9587014d245431a03df3f786d01715b8c/investigation/evidence/baseline-v416">historical v4.16 evidence</a></li>
+        <li><strong>Agent summary/evidence</strong> — <a href="https://github.com/nift-experiments/fitzwilliam-agent/blob/9eb8e5b88bf5a5430d6e3d5b33172b79197c3747/investigation/optimisation-results.json">optimisation-results.json</a> · <a href="https://github.com/nift-experiments/fitzwilliam-agent/tree/9eb8e5b88bf5a5430d6e3d5b33172b79197c3747/investigation/evidence/optimisation-v417">v4.17 evidence</a></li>
+        <li><strong>Nift v4.17.0 release</strong> — <a href="https://github.com/nift-dev/nift/releases/tag/v4.17.0">nift-dev/nift v4.17.0</a> · notes in <code>docs/evidence/release-4.17.0/release-notes-4.17.0.md</code></li>
+        <li><strong>Attribution and licences</strong> — <a href="https://github.com/nift-experiments/fitzwilliam/blob/91b23ca9587014d245431a03df3f786d01715b8c/ATTRIBUTION.md">ATTRIBUTION.md</a> · <a href="https://github.com/nift-experiments/fitzwilliam/tree/91b23ca9587014d245431a03df3f786d01715b8c/licenses">licenses/</a></li>
       </ul></div>
     </div>
   </section>
