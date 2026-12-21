@@ -2,9 +2,9 @@
 from pathlib import Path
 import json,statistics,os,html
 R=Path(__file__).resolve().parents[1]
-E=R.parent/'nift-benchmarks/lab-evidence'
-SERIES='20261221-v4180-allcore';BASE=R/'content/benchmarks/data'
-SHA='e4c5dcf4e2d27fd5e0824666a0335b1478e62237';CLI='6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af'
+E=R.parent/'nift-experiments/lab-evidence'
+SERIES='20261222-v4190-allcore';BASE=R/'content/benchmarks/data'
+SHA='c9a7a44dcc2501190d04f4b9511d7d1493cec00b';CLI='124e30beba5bae672b6ba8f59a1905515c21b93441ab009ac514f134a24298c7'
 REV=os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION','6c965cd2f59d55ebf85571321fb41fbd31e3ea00')
 def link(path,label):
  assert len(REV)==40,'Pin the accepted new campaign before rendering'
@@ -19,7 +19,7 @@ def load(name):
 def environment(d,p,section,table):
  cpu=next((x.split(':',1)[1].strip() for x in d['machine']['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
  body=p('One fresh g6-standard-4 Linode in us-east: 4 vCPUs, 8 GiB RAM, Ubuntu 24.04; '+html.escape(cpu)+'. All four vCPUs are available to every timed process. Nift build_threads=-1; Hugo GOMAXPROCS is unset; Astro and VitePress use their normal configurations. This is whole-machine all-core throughput, not CPU-0-only timing.')
- body+=p('Nift v4.18.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
+ body+=p('Nift v4.19.0 release binary, SHA-256 '+CLI+', source revision '+SHA+'. Website builds use the ordinary Nift build path, not Runtime 2.0 scripting. The suite is frozen at '+d['machine']['revision']+'.')
  rows=[]
  for name,v in d['tools'].items():rows.append([name,next(iter(str(v.get('version','Recorded in raw identity') if isinstance(v,dict) else v).splitlines()),'Recorded in raw identity')])
  body+=table(['Tool','Recorded version'],rows,'Pinned tools on the four-vCPU measurement host')
@@ -38,7 +38,7 @@ def prepare_memory():
    rows.append({'case':f'{d["pages"]:,} pages / {case}','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
  for job in target['jobs']:
   if 'targeted-one-page' in job['id']:rows.append({'case':f'{job["pages"]:,} pages / explicit target','Nift':distribution([x['peak_rss_kib']/1024 for x in job['samples'] if not x['warmup']])})
- data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.18.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
+ data={'report':'website-generator','rows':rows,'metric':'Kernel waited-child high-water RSS; not aggregate simultaneous process-tree RSS','sample_policy':'Five measured samples per cell: median [min–max]. All-core same-host v4.19.0; explicit targets retain a separate serial cohort. No competitor incremental/HMR comparison.','provenance':{'campaign':SERIES,'nift_source':SHA,'machine':raw[-1]['machine']}}
  from iteration_memory import D
  (D/'website-generator.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 
