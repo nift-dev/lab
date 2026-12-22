@@ -12,8 +12,13 @@ def table(headers,rows,caption):
     return '<div class="table-scroll" role="region" tabindex="0" aria-label="'+esc(caption)+'"><table><caption>'+esc(caption)+'</caption><thead><tr>'+''.join('<th scope="col">'+esc(h)+'</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(('<th scope="row">' if i==0 else '<td>')+c+('</th>' if i==0 else '</td>') for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
 def section(id,label,title,body):
     return f'<section class="section" id="{id}"><p class="eyebrow">{label}</p><h2>{title}</h2>{body}</section>'
-def svg_bars(title,desc,categories,series,unit='ms',log=False,width=920,height=380):
-    """Accessible inline grouped horizontal/vertical bar SVG with value labels and legend."""
+def svg_bars(title,desc,categories,series,unit='ms',log=False,width=920,height=None):
+    """Accessible inline grouped horizontal bar SVG with value labels and a wrapping legend.
+
+    Layout reserves independent vertical bands for the title, every legend row,
+    the plot area and a bottom margin. Legend items wrap onto additional rows
+    before the plot begins, so multi-row legends never overlap bars or titles.
+    """
     cats=[str(c) for c in categories]; keys=list(series.keys())
     vals=[series[k] for k in keys]
     flat=[v for arr in vals for v in arr if v is not None]
@@ -22,21 +27,49 @@ def svg_bars(title,desc,categories,series,unit='ms',log=False,width=920,height=3
     if log:
         lo=max(minv*0.7,1e-9); hi=maxv*1.4
         def scale(v): return (math.log10(max(v,lo))-math.log10(lo))/(math.log10(hi)-math.log10(lo))
+        scale_label='LOG SCALE'
     else:
         lo=0.0; hi=maxv*1.15 if maxv else 1
         def scale(v): return v/hi
-    n=len(cats); group_h=48; legend_h=32; left=140; right=60; plot_w=width-left-right
-    h=legend_h+n*group_h+70; out=[f'<figure class="benchmark-figure"><div class="chart-scroll" role="region" tabindex="0" aria-label="{esc(title)}"><svg viewBox="0 0 {width} {h}" role="img" aria-labelledby="tm-{zlib.crc32(title.encode())}-t tm-{zlib.crc32(title.encode())}-d" style="width:100%;height:auto;background:#19201b;color:#e8ece3" xmlns="http://www.w3.org/2000/svg"><title id="tm-{zlib.crc32(title.encode())}-t">{esc(title)}</title><desc id="tm-{zlib.crc32(title.encode())}-d">{esc(desc)} '+('Logarithmic scale; bar lengths are not proportional to values. ' if log else 'Zero-based linear scale. ')+'Exact values follow in the table.</desc>']
-    out.append(f'<text x="16" y="22" fill="#e8ece3" font-family="monospace" font-size="13">{esc(title)} · {esc(unit)} · '+('LOG SCALE' if log else 'LINEAR ZERO-BASED')+'</text>')
-    # legend
-    lx=16
-    for i,k in enumerate(keys):
-        out.append(f'<rect x="{lx}" y="36" width="12" height="12" fill="url(#pat-{zlib.crc32(title.encode())}-{i})" stroke="#e8ece3"/><text x="{lx+17}" y="47" fill="#e8ece3" font-family="sans-serif" font-size="12">{esc(k)}</text>')
-        lx+=max(100,len(str(k))*8+30)
+        scale_label='LINEAR ZERO-BASED'
+    n=len(cats)
+    group_h=max(48,20+len(keys)*12)
+    # Horizontal margins: category names and end labels must fit without clipping.
+    left=max(124,min(280,int(max((len(c) for c in cats),default=1)*7.2)+22))
+    right=92
+    plot_w=max(120,width-left-right)
+    title_h=38
+    legend_start_y=title_h
+    legend_row_h=20
+    legend_swatch=12
+    legend_gap=8
+    legend_pad=16
+    def legend_width(label):
+        return legend_swatch+5+max(48,len(str(label))*7.2+8)+legend_gap
+    legend_rows=[]; row=[]; row_w=0
+    for k in keys:
+        item_w=legend_width(k)
+        if row and legend_pad+row_w+item_w > width-legend_pad:
+            legend_rows.append(row); row=[]; row_w=0
+        row.append((k,item_w)); row_w+=item_w
+    if row: legend_rows.append(row)
+    legend_h=max(1,len(legend_rows))*legend_row_h
+    plot_top=legend_start_y+legend_h+14
+    plot_bottom=plot_top+n*group_h
+    h=plot_bottom+22
+    crc=zlib.crc32(title.encode())
+    out=[f'<figure class="benchmark-figure"><div class="chart-scroll" role="region" tabindex="0" aria-label="{esc(title)}"><svg viewBox="0 0 {width} {h}" role="img" aria-labelledby="tm-{crc}-t tm-{crc}-d" style="width:100%;min-width:720px;height:auto;background:#19201b;color:#e8ece3" xmlns="http://www.w3.org/2000/svg"><title id="tm-{crc}-t">{esc(title)}</title><desc id="tm-{crc}-d">{esc(desc)} '+('Logarithmic scale; bar lengths are not proportional to values. ' if log else 'Zero-based linear scale. ')+'Exact values follow in the table.</desc>']
+    out.append(f'<text x="16" y="23" fill="#e8ece3" font-family="monospace" font-size="13">{esc(title)} · {esc(unit)} · {scale_label}</text>')
     fills=['#5f8f6a','#8c7a5a','#6f7d9c','#8f6a7e','#7d8f5f']; pats=['M0 0L7 7M-1 1L1 -1','M0 7L7 0M0 0L2 2','M3 0V7M0 3H7','M0 0H7M0 3H7','M0 0L7 7M3 0L7 4']
-    out.append('<defs>'+''.join(f'<pattern id="pat-{zlib.crc32(title.encode())}-{i}" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="{fills[i%len(fills)]}"/><path d="{pats[i%len(pats)]}" stroke="#f1f4ec" stroke-width="1"/></pattern>' for i in range(len(keys)))+'</defs>')
-    # axes lines and ticks (reference values)
-    top=legend_h+10; bottom=top+n*group_h; out.append(f'<line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#9aa79b"/><line x1="{left}" y1="{bottom}" x2="{left+plot_w}" y2="{bottom}" stroke="#9aa79b"/>')
+    out.append('<defs>'+''.join(f'<pattern id="pat-{crc}-{i}" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="{fills[i%len(fills)]}"/><path d="{pats[i%len(pats)]}" stroke="#f1f4ec" stroke-width="1"/></pattern>' for i in range(len(keys)))+'</defs>')
+    for ri,items in enumerate(legend_rows):
+        ly=legend_start_y+ri*legend_row_h
+        lx=legend_pad
+        for k,_ in items:
+            out.append(f'<rect x="{lx}" y="{ly}" width="{legend_swatch}" height="{legend_swatch}" fill="url(#pat-{crc}-{keys.index(k)})" stroke="#e8ece3"/><text x="{lx+legend_swatch+5}" y="{ly+11}" fill="#e8ece3" font-family="sans-serif" font-size="12">{esc(k)}</text>')
+            lx+=legend_width(k)
+    top=plot_top; bottom=plot_bottom
+    out.append(f'<line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#9aa79b"/><line x1="{left}" y1="{bottom}" x2="{left+plot_w}" y2="{bottom}" stroke="#9aa79b"/>')
     bar_h=max(6,(group_h-14)//max(1,len(keys)))
     y=top
     for ci,cat in enumerate(cats):
@@ -46,7 +79,7 @@ def svg_bars(title,desc,categories,series,unit='ms',log=False,width=920,height=3
             if v is None: continue
             w=scale(v)*plot_w
             yy=y+5+ki*bar_h
-            out.append(f'<rect x="{left}" y="{yy}" width="{max(1,w)}" height="{max(3,bar_h-2)}" fill="url(#pat-{zlib.crc32(title.encode())}-{ki})" stroke="#e8ece3" stroke-width="0.5"/><text x="{left+max(1,w)+4}" y="{yy+bar_h-2}" fill="#e8ece3" font-family="monospace" font-size="10">{v:,.1f}</text>')
+            out.append(f'<rect x="{left}" y="{yy}" width="{max(1,w)}" height="{max(3,bar_h-2)}" fill="url(#pat-{crc}-{ki})" stroke="#e8ece3" stroke-width="0.5"/><text x="{left+max(1,w)+4}" y="{yy+bar_h-2}" fill="#e8ece3" font-family="monospace" font-size="10">{v:,.1f}</text>')
         y+=group_h
     out.append('</svg></div><figcaption>'+esc(desc)+(' Logarithmic scale; bar lengths are not proportional to values.' if log else ' Linear zero-based scale.')+' Exact values are in the adjacent/table data.</figcaption></figure>')
     return ''.join(out)

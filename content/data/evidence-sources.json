@@ -1,6 +1,6 @@
 {
   "evidence_repo": "nift-experiments/lab-evidence",
-  "evidence_commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
+  "evidence_commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
   "files": {
     "public/benchmarks/evidence/README.md": {
       "repo": "nift-experiments/lab-evidence",
@@ -2336,10 +2336,10 @@
     },
     "content/benchmarks/data/scripting.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/scripting/20261221-v4180-bench/scripting.json",
-      "sha256": "1977ee96dee98359cfc1421438b74bb5c117d58962695958c27edf86498d1193",
-      "origin_sha256": "1977ee96dee98359cfc1421438b74bb5c117d58962695958c27edf86498d1193"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/scripting/20261222-v4190-bench/scripting.json",
+      "sha256": "710b9c72f6987da5bd63051e9ac9323512e8586faee57645fef447c3a254d044",
+      "origin_sha256": "710b9c72f6987da5bd63051e9ac9323512e8586faee57645fef447c3a254d044"
     },
     "content/benchmarks/data/shell-application-cold.json": {
       "repo": "nift-experiments/lab-evidence",
@@ -2364,31 +2364,31 @@
     },
     "content/benchmarks/data/targeted-builds.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/website-generator/20261221-v4180-allcore/targeted-builds.json",
-      "sha256": "54d9578ae50a962cd068ee10ff420232c74bce7bc8b210df60f09f12a53c59f5",
-      "origin_sha256": "54d9578ae50a962cd068ee10ff420232c74bce7bc8b210df60f09f12a53c59f5"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/website-generator/20261222-v4190-allcore/targeted-builds.json",
+      "sha256": "b51fdc4d397301a5236e7dde5c82d41619707ac9d72f9e585b14fefb489df7dc",
+      "origin_sha256": "b51fdc4d397301a5236e7dde5c82d41619707ac9d72f9e585b14fefb489df7dc"
     },
     "content/benchmarks/data/website-100.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/website-generator/20261221-v4180-allcore/website-100.json",
-      "sha256": "8b1e80f9c9188010d8ba9887e8655b173c05791feea7afb6d394fc2904e9c9ef",
-      "origin_sha256": "8b1e80f9c9188010d8ba9887e8655b173c05791feea7afb6d394fc2904e9c9ef"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/website-generator/20261222-v4190-allcore/website-100.json",
+      "sha256": "3bd0e1f8313f8948ff79febae899c0d72696d48ed18ac950fae10d89c784af53",
+      "origin_sha256": "3bd0e1f8313f8948ff79febae899c0d72696d48ed18ac950fae10d89c784af53"
     },
     "content/benchmarks/data/website-1000.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/website-generator/20261221-v4180-allcore/website-1000.json",
-      "sha256": "5a7f91bbbf9fe6151beea8405b9a802e763255343e4d64d86a2289de2ca793bd",
-      "origin_sha256": "5a7f91bbbf9fe6151beea8405b9a802e763255343e4d64d86a2289de2ca793bd"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/website-generator/20261222-v4190-allcore/website-1000.json",
+      "sha256": "5bdb8b0443510c68f54b9045c9a6473058e89b28e24cf74525d94af9b7a25059",
+      "origin_sha256": "5bdb8b0443510c68f54b9045c9a6473058e89b28e24cf74525d94af9b7a25059"
     },
     "content/benchmarks/data/website-10000.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/website-generator/20261221-v4180-allcore/website-10000.json",
-      "sha256": "ccb710a427ed822373c8b743029f620d67ac247854c418ccace0993d8aa4bcf7",
-      "origin_sha256": "ccb710a427ed822373c8b743029f620d67ac247854c418ccace0993d8aa4bcf7"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/website-generator/20261222-v4190-allcore/website-10000.json",
+      "sha256": "3e9402531dbee3889376236d61e61a04b87a7ad89bbe48fea2b3412bb774a580",
+      "origin_sha256": "3e9402531dbee3889376236d61e61a04b87a7ad89bbe48fea2b3412bb774a580"
     },
     "content/data/incremental-memory/ai-sdk.json": {
       "repo": "nift-experiments/lab-evidence",
@@ -2441,10 +2441,10 @@
     },
     "content/data/incremental-memory/website-generator.json": {
       "repo": "nift-experiments/lab-evidence",
-      "commit": "6c965cd2f59d55ebf85571321fb41fbd31e3ea00",
-      "path": "benchmarks/website-generator/20261221-v4180-allcore/incremental-memory.json",
-      "sha256": "585fa057f1943f959f18d24b780dd510ce6c5627cd35d3bf42fbc49fade064b4",
-      "origin_sha256": "585fa057f1943f959f18d24b780dd510ce6c5627cd35d3bf42fbc49fade064b4"
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/website-generator/20261222-v4190-allcore/incremental-memory.json",
+      "sha256": "eaed1f44fbbce037cee12f08066ef0623e04a53a25134b5cb9da2530cca44073",
+      "origin_sha256": "eaed1f44fbbce037cee12f08066ef0623e04a53a25134b5cb9da2530cca44073"
     },
     "content/sites/ai-sdk/data/authored-A10-CLOSEOUT-PROOF.json": {
       "repo": "nift-experiments/ai-sdk",
@@ -5584,6 +5584,41 @@
       "path": "benchmarks/shell/20261221-v4180/rc-after.json",
       "sha256": "f23293cc85840ea4889f82ea56b4b6552457d2d28e17c0318db8a8c16c588dc1",
       "origin_sha256": "f23293cc85840ea4889f82ea56b4b6552457d2d28e17c0318db8a8c16c588dc1"
+    },
+    "content/benchmarks/data/history/20261222-v4190/shell/shell-repeated.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/shell/20261222-v4190/shell-repeated.json",
+      "sha256": "b32fea4c848c42b4e55ced5dc85109157c46d2cfa944837cb22c18268a83872f",
+      "origin_sha256": "b32fea4c848c42b4e55ced5dc85109157c46d2cfa944837cb22c18268a83872f"
+    },
+    "content/benchmarks/data/history/20261222-v4190/shell/shell-application-cold.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/shell/20261222-v4190/shell-application-cold.json",
+      "sha256": "90c25fdc58b42904198ef6272386d2f2da6aac00d2c422507c1915479701453e",
+      "origin_sha256": "90c25fdc58b42904198ef6272386d2f2da6aac00d2c422507c1915479701453e"
+    },
+    "content/benchmarks/data/history/20261222-v4190/shell/shell-workloads.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/shell/20261222-v4190/shell-workloads.json",
+      "sha256": "a96db454b6d36d3d79a1ba8e17f5253ceee168ecb2e1556865b9b0b8e3fc749d",
+      "origin_sha256": "a96db454b6d36d3d79a1ba8e17f5253ceee168ecb2e1556865b9b0b8e3fc749d"
+    },
+    "content/benchmarks/data/history/20261222-v4190/shell/rc-before.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/shell/20261222-v4190/rc-before.json",
+      "sha256": "8b243cbab6e7e91b10babdf608d75660330ceeda145c34b2bb05efe93d77cb8d",
+      "origin_sha256": "8b243cbab6e7e91b10babdf608d75660330ceeda145c34b2bb05efe93d77cb8d"
+    },
+    "content/benchmarks/data/history/20261222-v4190/shell/rc-after.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616",
+      "path": "benchmarks/shell/20261222-v4190/rc-after.json",
+      "sha256": "b5dccc83455fb843857942b508e88270e3fd3daf7d93d4d2a2878c06834dd00a",
+      "origin_sha256": "b5dccc83455fb843857942b508e88270e3fd3daf7d93d4d2a2878c06834dd00a"
     }
   }
 }

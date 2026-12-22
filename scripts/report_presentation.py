@@ -26,7 +26,7 @@ def website(text):
  out+='</div><p class="rig-note">Nift-only production iteration; no competitor incremental/HMR comparison. Byte equality with full recomputation is checked.</p></div><!-- timing-rig:end -->'
  from iteration_memory import inject
  text=inject(text.replace('<div class="pipeline">',out+'<div class="pipeline">',1),'website-generator')
- new='https://github.com/nift-experiments/lab-evidence/blob/6c965cd2f59d55ebf85571321fb41fbd31e3ea00/benchmarks/website-generator/20261221-v4180-allcore/incremental-memory.json'
+ new='https://github.com/nift-experiments/lab-evidence/blob/c91201894b7f20dca1d0dd9dd8d4efce68ffc616/benchmarks/website-generator/20261222-v4190-allcore/incremental-memory.json'
  return re.sub(r'https://github\.com/nift-experiments/lab-evidence/(?:blob|tree)/[0-9a-f]{40}/(?:benchmarks/website-generator/[^/\"\s]+/incremental-memory\.json|campaigns/[^/\"\s]+/publication/website-iteration-memory\.json)',new,text)
 if __name__=='__main__':
  p=R/'content/benchmarks/website-generator/index.html';p.write_text(website(p.read_text()))

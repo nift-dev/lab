@@ -36,7 +36,7 @@ def draw_comparison(labels, series, output, title, unit, slug, log=False):
     output=Path(output)
     bg,ink,line,colors=palettes[slug]
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'svg.hashsalt':'nift-october-2026','svg.fonttype':'none'})
-    fig,ax=plt.subplots(figsize=(9,max(3.8,len(labels)*.65+1.5)))
+    fig,ax=plt.subplots(figsize=(9,max(3.8,len(labels)*.65+max(0,len(series)-2)*len(labels)*.18+1.5)))
     fig.set_facecolor(bg);ax.set_facecolor(bg);height=.72/len(series)
     if output.stem=='scaling':
         markers=['o','s','^','D']
