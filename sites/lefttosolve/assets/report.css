@@ -145,3 +145,10 @@ footer{padding:2.5rem 0 3.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-cont
 .chapter{min-width:0}
 pre{max-width:100%;min-width:0}
 html,body{overflow-x:clip}
+.mast nav{gap:.65rem}
+.mast nav a{font-size:.68rem}
+.chart-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto}
+.stack-row{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr) auto}
+.chart-val,.stack-val{white-space:nowrap}
+.chart-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.chart,.stack-chart{overflow-x:clip}
