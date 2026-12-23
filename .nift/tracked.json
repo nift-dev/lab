@@ -2,12 +2,12 @@
   "tracked": [
     {
       "name": "/",
-      "title": "Nift Labs \u2014 ideas put to the test",
+      "title": "Nift Labs — ideas put to the test",
       "template": "templates/labs/template.html"
     },
     {
       "name": "sites/",
-      "title": "Website experiments \u2014 Nift Labs",
+      "title": "Website experiments — Nift Labs",
       "template": "templates/labs/template.html"
     },
     {
@@ -27,22 +27,22 @@
     },
     {
       "name": "benchmarks/",
-      "title": "Nift Benchmarks \u2014 Nift Labs",
+      "title": "Nift Benchmarks — Nift Labs",
       "template": "templates/labs/template.html"
     },
     {
       "name": "benchmarks/scripting/",
-      "title": "Scripting Benchmark \u2014 Nift Labs",
+      "title": "Scripting Benchmark — Nift Labs",
       "template": "templates/benchmarks/scripting/template.html"
     },
     {
       "name": "benchmarks/website-generator/",
-      "title": "Website Generator Benchmark \u2014 Nift Labs",
+      "title": "Website Generator Benchmark — Nift Labs",
       "template": "templates/benchmarks/website-generator/template.html"
     },
     {
       "name": "benchmarks/shell/",
-      "title": "Shell Benchmark \u2014 Nift Labs",
+      "title": "Shell Benchmark — Nift Labs",
       "template": "templates/benchmarks/shell/template.html"
     },
     {
@@ -72,22 +72,22 @@
     },
     {
       "name": "benchmarks/build-systems/",
-      "title": "Build Systems Benchmark \u2014 Nift Labs",
+      "title": "Build Systems Benchmark — Nift Labs",
       "template": "templates/benchmarks/build-systems/template.html"
     },
     {
       "name": "benchmarks/task-runners/",
-      "title": "Task Runners Benchmark \u2014 Nift Labs",
+      "title": "Task Runners Benchmark — Nift Labs",
       "template": "templates/benchmarks/task-runners/template.html"
     },
     {
       "name": "benchmarks/template-engines/",
-      "title": "Template Engines Benchmark \u2014 Nift Labs",
+      "title": "Template Engines Benchmark — Nift Labs",
       "template": "templates/benchmarks/template-engines/template.html"
     },
     {
       "name": "benchmarks/concurrency/",
-      "title": "Concurrency Benchmark \u2014 Nift Labs",
+      "title": "Concurrency Benchmark — Nift Labs",
       "template": "templates/benchmarks/concurrency/template.html"
     },
     {
@@ -97,17 +97,17 @@
     },
     {
       "name": "benchmarks/filesystem-automation/",
-      "title": "Filesystem / Project Automation \u2014 Nift Labs",
+      "title": "Filesystem / Project Automation — Nift Labs",
       "template": "templates/benchmarks/filesystem-automation/template.html"
     },
     {
       "name": "sites/agora/",
-      "title": "Agora Docs \u2014 Nift + TanStack Start",
+      "title": "Agora Docs — Nift + TanStack Start",
       "template": "templates/sites/agora/template.html"
     },
     {
       "name": "integrations/",
-      "title": "Integrations \u2014 Nift Labs",
+      "title": "Integrations — Nift Labs",
       "template": "templates/labs/template.html"
     },
     {
@@ -129,6 +129,11 @@
       "name": "sites/museumsvic/",
       "title": "Museums Victoria Collections: 1,438,209 records, two static inheritances",
       "template": "templates/sites/museumsvic/template.html"
+    },
+    {
+      "name": "sites/lefttosolve/",
+      "title": "LeftToSolve: 62,827 problems, two static inheritances",
+      "template": "templates/sites/lefttosolve/template.html"
     }
   ]
 }
