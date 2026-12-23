@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "slug": "lefttosolve",
-  "title": "LeftToSolve: 62,827 problems, two static inheritances",
+  "title": "LeftToSolve: production readiness and incremental publishing",
   "publication_state": "released",
   "published_at": "2026-12-23",
   "evidence": {
-    "commit": "ca2feb98daa6480b4ae0aa6cfe2e32a3d4f41908",
-    "path": "sites/lefttosolve/20261223-v420"
+    "commit": "1cd4619e772c9cc3dc491235cbc5c21eb8c0e8f9",
+    "path": "sites/lefttosolve/20261223-readiness"
   },
   "measured_commits": {
     "upstream": "4996fd5106b235350f9e7a0e523d75e610077261",
-    "faithful": "c5858f7763b9547d11bddeb37d2c42fe024bf098",
-    "agent": "610022e3c461a9b215ba26d7a185785caab4a7f6"
+    "faithful": "dc0a233bfff9e1c5b29d2cd864af46c09d8dc3a7",
+    "agent": "341606268e6362010620d4accfdaf9e0564e52aa"
   }
 }

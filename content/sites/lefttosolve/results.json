@@ -1,5 +1,1437 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "generated_at": "2026-12-23T08:12:17Z",
+  "baseline": {
+    "evidence_commit": "ca2feb98daa6480b4ae0aa6cfe2e32a3d4f41908",
+    "evidence_path": "sites/lefttosolve/20261223-v420",
+    "build": {
+      "upstream": {
+        "fresh_wall_s": [
+          34.501,
+          20.679,
+          20.467
+        ],
+        "fresh_peak_rss_kib": [
+          1620820,
+          1624384,
+          1620408
+        ],
+        "warm_wall_s": [
+          20.687,
+          20.726,
+          20.405
+        ],
+        "warm_peak_rss_kib": [
+          1624156,
+          1625272,
+          1619668
+        ],
+        "recovery_rerun_wall_s": 21.685,
+        "recovery_dist_files": 3,
+        "install_reference": {
+          "time_s": 17.23,
+          "peak_rss_kib": 609228,
+          "node_modules_bytes": 902823936,
+          "note": "measured earlier on this Linode; npm ci from clean package-lock"
+        }
+      },
+      "faithful": {
+        "commit": "c5858f7763b9547d11bddeb37d2c42fe024bf098",
+        "fresh": [
+          {
+            "prep_s": 96.467,
+            "build_s": 15.522,
+            "total_s": 111.989,
+            "prep_peak_rss_kib": 588100,
+            "build_peak_rss_kib": 443660
+          },
+          {
+            "prep_s": 82.538,
+            "build_s": 10.543,
+            "total_s": 93.081,
+            "prep_peak_rss_kib": 588096,
+            "build_peak_rss_kib": 444440
+          },
+          {
+            "prep_s": 82.872,
+            "build_s": 11.119,
+            "total_s": 93.991,
+            "prep_peak_rss_kib": 588324,
+            "build_peak_rss_kib": 444244
+          }
+        ],
+        "warm": [
+          {
+            "wall_s": 9.633,
+            "peak_rss_kib": 437912
+          },
+          {
+            "wall_s": 9.686,
+            "peak_rss_kib": 439180
+          },
+          {
+            "wall_s": 9.649,
+            "peak_rss_kib": 437408
+          }
+        ],
+        "incremental": {
+          "noop": {
+            "wall_s": [
+              0.185,
+              0.15,
+              0.151
+            ],
+            "peak_rss_kib": [
+              32028,
+              32252,
+              32296
+            ]
+          },
+          "single": {
+            "wall_s": [
+              0.246,
+              0.234,
+              0.229
+            ],
+            "peak_rss_kib": [
+              32324,
+              32544,
+              32408
+            ],
+            "marker_visible": true
+          },
+          "ten": {
+            "wall_s": [
+              0.239,
+              0.241,
+              0.24
+            ],
+            "peak_rss_kib": [
+              32416,
+              32556,
+              32504
+            ],
+            "marker_visible": true
+          },
+          "shared_template": {
+            "wall_s": [
+              10.489,
+              10.406,
+              10.463
+            ],
+            "peak_rss_kib": [
+              440652,
+              440908,
+              440816
+            ],
+            "marker_visible": true
+          },
+          "missing_record": {
+            "rm_rc": 0,
+            "output_exists": false,
+            "build_wall_s": 0.583
+          },
+          "recovery": {
+            "interrupted_after_s": 1.5,
+            "rerun_wall_s": 27.271,
+            "rerun_peak_rss_kib": 500852,
+            "marker_visible": true,
+            "problem_pages": 62827
+          }
+        }
+      },
+      "agent": {
+        "commit": "610022e3c461a9b215ba26d7a185785caab4a7f6",
+        "fresh": [
+          {
+            "prep_s": 42.36,
+            "build_s": 18.528,
+            "total_s": 60.888,
+            "prep_peak_rss_kib": 626056,
+            "build_peak_rss_kib": 465612
+          },
+          {
+            "prep_s": 41.586,
+            "build_s": 10.701,
+            "total_s": 52.287,
+            "prep_peak_rss_kib": 625768,
+            "build_peak_rss_kib": 465768
+          },
+          {
+            "prep_s": 41.713,
+            "build_s": 10.36,
+            "total_s": 52.073,
+            "prep_peak_rss_kib": 625808,
+            "build_peak_rss_kib": 467568
+          }
+        ],
+        "warm": [
+          {
+            "wall_s": 9.991,
+            "peak_rss_kib": 462020
+          },
+          {
+            "wall_s": 10.148,
+            "peak_rss_kib": 461760
+          },
+          {
+            "wall_s": 9.386,
+            "peak_rss_kib": 461424
+          }
+        ],
+        "incremental": {
+          "noop": {
+            "wall_s": [
+              0.195,
+              0.162,
+              0.158
+            ],
+            "peak_rss_kib": [
+              32096,
+              32220,
+              32364
+            ]
+          },
+          "single": {
+            "wall_s": [
+              0.226,
+              0.216,
+              0.219
+            ],
+            "peak_rss_kib": [
+              32488,
+              32108,
+              32328
+            ],
+            "marker_visible": true
+          },
+          "ten": {
+            "wall_s": [
+              0.219,
+              0.217,
+              0.22
+            ],
+            "peak_rss_kib": [
+              32492,
+              32412,
+              32384
+            ],
+            "marker_visible": true
+          },
+          "shared_template": {
+            "wall_s": [
+              10.504,
+              10.692,
+              10.508
+            ],
+            "peak_rss_kib": [
+              464880,
+              465108,
+              465520
+            ],
+            "marker_visible": true
+          },
+          "missing_record": {
+            "rm_rc": 0,
+            "output_exists": false,
+            "build_wall_s": 0.588
+          },
+          "recovery": {
+            "interrupted_after_s": 1.5,
+            "rerun_wall_s": 27.838,
+            "rerun_peak_rss_kib": 529952,
+            "marker_visible": true,
+            "problem_pages": 62827
+          }
+        }
+      }
+    },
+    "serving": {
+      "upstream_problem": {
+        "url": "http://127.0.0.1:3124/p/Erdos352.erdos_352",
+        "samples": [
+          {
+            "rps": 356.6,
+            "latency_ms": {
+              "min": 18.04619,
+              "p50": 55.381361,
+              "p90": 65.964035,
+              "p95": 70.750674,
+              "p99": 84.363243,
+              "max": 91.290676,
+              "mean": 55.93
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": [
+              "HIT"
+            ]
+          },
+          {
+            "rps": 391.4,
+            "latency_ms": {
+              "min": 8.927052,
+              "p50": 48.94586,
+              "p90": 58.846257,
+              "p95": 69.059523,
+              "p99": 85.167184,
+              "max": 125.12349,
+              "mean": 50.97
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": [
+              "HIT"
+            ]
+          },
+          {
+            "rps": 387.3,
+            "latency_ms": {
+              "min": 12.733557,
+              "p50": 48.08991,
+              "p90": 60.503709,
+              "p95": 72.735424,
+              "p99": 98.485927,
+              "max": 128.613097,
+              "mean": 51.53
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": [
+              "HIT"
+            ]
+          }
+        ],
+        "median_rps": 387.3,
+        "median_p50_ms": 48.94586,
+        "median_p95_ms": 70.750674,
+        "median_p99_ms": 85.167184
+      },
+      "faithful_problem": {
+        "url": "http://127.0.0.1:8081/p/Erdos352.erdos_352",
+        "samples": [
+          {
+            "rps": 8129.8,
+            "latency_ms": {
+              "min": 0.511143,
+              "p50": 2.285537,
+              "p90": 3.049096,
+              "p95": 3.754184,
+              "p99": 5.345693,
+              "max": 11.050926,
+              "mean": 2.45
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 8356.4,
+            "latency_ms": {
+              "min": 0.534304,
+              "p50": 2.169854,
+              "p90": 2.985775,
+              "p95": 3.840495,
+              "p99": 5.259581,
+              "max": 14.912942,
+              "mean": 2.38
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 9345.6,
+            "latency_ms": {
+              "min": 0.709558,
+              "p50": 1.98142,
+              "p90": 2.532213,
+              "p95": 3.536398,
+              "p99": 4.314617,
+              "max": 9.517688,
+              "mean": 2.13
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          }
+        ],
+        "median_rps": 8356.4,
+        "median_p50_ms": 2.169854,
+        "median_p95_ms": 3.754184,
+        "median_p99_ms": 5.259581
+      },
+      "agent_problem": {
+        "url": "http://127.0.0.1:8082/p/Erdos352.erdos_352",
+        "samples": [
+          {
+            "rps": 8244.3,
+            "latency_ms": {
+              "min": 0.578705,
+              "p50": 2.283707,
+              "p90": 2.880972,
+              "p95": 3.781744,
+              "p99": 5.073096,
+              "max": 12.664096,
+              "mean": 2.41
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 8109.3,
+            "latency_ms": {
+              "min": 0.514993,
+              "p50": 2.317528,
+              "p90": 2.945623,
+              "p95": 3.792074,
+              "p99": 5.288462,
+              "max": 8.951703,
+              "mean": 2.45
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 8192.1,
+            "latency_ms": {
+              "min": 0.680997,
+              "p50": 2.270787,
+              "p90": 3.069376,
+              "p95": 3.824795,
+              "p99": 5.395425,
+              "max": 10.194935,
+              "mean": 2.43
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          }
+        ],
+        "median_rps": 8192.1,
+        "median_p50_ms": 2.283707,
+        "median_p95_ms": 3.792074,
+        "median_p99_ms": 5.288462
+      },
+      "upstream_search_api": {
+        "url": "http://127.0.0.1:3124/api/problems?q=twin%20primes&limit=30",
+        "samples": [
+          {
+            "rps": 231.1,
+            "latency_ms": {
+              "min": 23.875076,
+              "p50": 81.971097,
+              "p90": 97.558276,
+              "p95": 105.362591,
+              "p99": 178.476665,
+              "max": 263.96612,
+              "mean": 86.43
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 255.3,
+            "latency_ms": {
+              "min": 21.510987,
+              "p50": 74.856399,
+              "p90": 92.13372,
+              "p95": 95.801742,
+              "p99": 101.499544,
+              "max": 205.997303,
+              "mean": 78.24
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 245.7,
+            "latency_ms": {
+              "min": 20.126713,
+              "p50": 74.619653,
+              "p90": 93.219207,
+              "p95": 102.800367,
+              "p99": 117.011702,
+              "max": 561.06342,
+              "mean": 81.2
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          }
+        ],
+        "median_rps": 245.7,
+        "median_p50_ms": 74.856399,
+        "median_p95_ms": 102.800367,
+        "median_p99_ms": 117.011702
+      },
+      "faithful_home": {
+        "url": "http://127.0.0.1:8081/",
+        "samples": [
+          {
+            "rps": 7625.5,
+            "latency_ms": {
+              "min": 0.643566,
+              "p50": 2.325548,
+              "p90": 3.664831,
+              "p95": 4.602734,
+              "p99": 6.159364,
+              "max": 12.306537,
+              "mean": 2.61
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 7385.8,
+            "latency_ms": {
+              "min": 0.720278,
+              "p50": 2.447331,
+              "p90": 3.738014,
+              "p95": 4.743489,
+              "p99": 6.181715,
+              "max": 13.531338,
+              "mean": 2.69
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 7199.9,
+            "latency_ms": {
+              "min": 0.739688,
+              "p50": 2.469992,
+              "p90": 3.823305,
+              "p95": 4.891672,
+              "p99": 6.585425,
+              "max": 11.992649,
+              "mean": 2.76
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          }
+        ],
+        "median_rps": 7385.8,
+        "median_p50_ms": 2.447331,
+        "median_p95_ms": 4.743489,
+        "median_p99_ms": 6.181715
+      },
+      "agent_home": {
+        "url": "http://127.0.0.1:8082/",
+        "samples": [
+          {
+            "rps": 7083.8,
+            "latency_ms": {
+              "min": 0.649606,
+              "p50": 2.593135,
+              "p90": 3.733523,
+              "p95": 4.949084,
+              "p99": 6.434341,
+              "max": 16.692297,
+              "mean": 2.81
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 7635.1,
+            "latency_ms": {
+              "min": 0.935933,
+              "p50": 2.295077,
+              "p90": 3.699282,
+              "p95": 4.615095,
+              "p99": 6.219815,
+              "max": 15.938628,
+              "mean": 2.61
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          },
+          {
+            "rps": 7389.6,
+            "latency_ms": {
+              "min": 0.424001,
+              "p50": 2.438151,
+              "p90": 3.798975,
+              "p95": 4.763939,
+              "p99": 6.157403,
+              "max": 11.776324,
+              "mean": 2.69
+            },
+            "errors": 0,
+            "non2xx": 0,
+            "x_page_cache": []
+          }
+        ],
+        "median_rps": 7389.6,
+        "median_p50_ms": 2.438151,
+        "median_p95_ms": 4.763939,
+        "median_p99_ms": 6.219815
+      }
+    },
+    "search": {
+      "faithful": {
+        "ready_ms": 6287,
+        "heap_used_bytes": 245786748,
+        "heap_total_bytes": 288591860,
+        "resource": [
+          {
+            "name": "http://127.0.0.1:8081/search-data.json",
+            "transferSize": 23889065,
+            "decodedBodySize": 23888765,
+            "duration": 239.20000000018626
+          }
+        ],
+        "eval_search_ms_median": 21.40000000037253,
+        "queries": [
+          {
+            "q": "twin primes",
+            "ms": 246,
+            "count": "183 results for \u201ctwin primes\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Erdos",
+            "ms": 197,
+            "count": "120 results for \u201cErdos\u201d",
+            "rows": 30
+          },
+          {
+            "q": "prime gaps",
+            "ms": 205,
+            "count": "102 results for \u201cprime gaps\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Collatz",
+            "ms": 204,
+            "count": "184 results for \u201cCollatz\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Ramsey",
+            "ms": 196,
+            "count": "73 results for \u201cRamsey\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Sidon",
+            "ms": 196,
+            "count": "24 results for \u201cSidon\u201d",
+            "rows": 24
+          },
+          {
+            "q": "Hadamard",
+            "ms": 196,
+            "count": "72 results for \u201cHadamard\u201d",
+            "rows": 30
+          },
+          {
+            "q": "graph",
+            "ms": 197,
+            "count": "1,487 results for \u201cgraph\u201d",
+            "rows": 30
+          },
+          {
+            "q": "modular forms",
+            "ms": 195,
+            "count": "112 results for \u201cmodular forms\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Riemann hypothesis",
+            "ms": 193,
+            "count": "50 results for \u201cRiemann hypothesis\u201d",
+            "rows": 30
+          }
+        ],
+        "filters": {
+          "sourceCount": "8 results",
+          "sourceKindCount": "13 results",
+          "sortedFirst": "Erd\u0151s Problem 23 \u2014 blowupC5 tight"
+        }
+      },
+      "agent": {
+        "ready_ms": 1077,
+        "heap_used_bytes": 78782991,
+        "heap_total_bytes": 129313507,
+        "resource": [
+          {
+            "name": "http://127.0.0.1:8082/search-data.json",
+            "transferSize": 19592266,
+            "decodedBodySize": 19591966,
+            "duration": 157.29999999981374
+          }
+        ],
+        "eval_search_ms_median": 19.59999999962747,
+        "queries": [
+          {
+            "q": "twin primes",
+            "ms": 227,
+            "count": "171 results for \u201ctwin primes\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Erdos",
+            "ms": 197,
+            "count": "105 results for \u201cErdos\u201d",
+            "rows": 30
+          },
+          {
+            "q": "prime gaps",
+            "ms": 196,
+            "count": "99 results for \u201cprime gaps\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Collatz",
+            "ms": 193,
+            "count": "180 results for \u201cCollatz\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Ramsey",
+            "ms": 195,
+            "count": "67 results for \u201cRamsey\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Sidon",
+            "ms": 204,
+            "count": "24 results for \u201cSidon\u201d",
+            "rows": 24
+          },
+          {
+            "q": "Hadamard",
+            "ms": 196,
+            "count": "62 results for \u201cHadamard\u201d",
+            "rows": 30
+          },
+          {
+            "q": "graph",
+            "ms": 193,
+            "count": "2,216 results for \u201cgraph\u201d",
+            "rows": 30
+          },
+          {
+            "q": "modular forms",
+            "ms": 193,
+            "count": "106 results for \u201cmodular forms\u201d",
+            "rows": 30
+          },
+          {
+            "q": "Riemann hypothesis",
+            "ms": 194,
+            "count": "43 results for \u201cRiemann hypothesis\u201d",
+            "rows": 30
+          }
+        ],
+        "filters": {
+          "sourceCount": "8 results",
+          "sourceKindCount": "13 results",
+          "sortedFirst": "Erd\u0151s Problem 23 \u2014 blowupC5 tight"
+        }
+      }
+    },
+    "verification": {
+      "routes": {
+        "faithful": {
+          "html_count": 62827,
+          "missing_pages": 0,
+          "extra_pages": 0,
+          "missing_briefs": 0,
+          "sources": 33,
+          "missing_program_pages": [],
+          "bad_checked": 0,
+          "bad_samples": [],
+          "sitemap_problem_urls": 62827,
+          "search_rows": 62827,
+          "public_size_bytes": 753391853,
+          "public_files": 125816
+        },
+        "agent": {
+          "html_count": 62827,
+          "missing_pages": 0,
+          "extra_pages": 0,
+          "missing_briefs": 0,
+          "sources": 33,
+          "missing_program_pages": [],
+          "bad_checked": 0,
+          "bad_samples": [],
+          "sitemap_problem_urls": 62827,
+          "search_rows": 62827,
+          "public_size_bytes": 710554349,
+          "public_files": 125760
+        }
+      },
+      "sites": {
+        "at": "2026-12-23T04:16:39.165Z",
+        "impls": {
+          "upstream": {
+            "pages": {
+              "home_390": {
+                "status": 200,
+                "title": "Left to Solve: 53,265 open math problems, attacked by AI agents",
+                "h1": "53,265 open problems. Point your agent at one.",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Left to Solve: 53,265 open math problems in one place, 46,123 already stated in Lean 4. Point your AI agent at one; a proof checker decides what counts.",
+                "skip": true,
+                "ld": [
+                  "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://lef"
+                ]
+              },
+              "programs_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problems: 2,068 problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "All 2,068 problems from Erd\u0151s Problems on Left to Solve: 717 open, 2,068 stated in Lean 4. See what AI agents are working on, what is solved, and point your own agent at one.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 390,
+                "iw": 390,
+                "rows": 2,
+                "katex": 3,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Erd\u0151s Problems \u00b7 Geometry. Is there some c > 0 such that every measurable A \u2286 \u211d\u00b2 of measure \u2265 c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListEl"
+                ]
+              },
+              "brief_390": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 390,
+                "iw": 390,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              },
+              "home_1280": {
+                "status": 200,
+                "title": "Left to Solve: 53,265 open math problems, attacked by AI agents",
+                "h1": "53,265 open problems. Point your agent at one.",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Left to Solve: 53,265 open math problems in one place, 46,123 already stated in Lean 4. Point your AI agent at one; a proof checker decides what counts.",
+                "skip": true,
+                "ld": [
+                  "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://lef"
+                ]
+              },
+              "programs_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problems: 2,068 problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "All 2,068 problems from Erd\u0151s Problems on Left to Solve: 717 open, 2,068 stated in Lean 4. See what AI agents are working on, what is solved, and point your own agent at one.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 2,
+                "katex": 3,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Erd\u0151s Problems \u00b7 Geometry. Is there some c > 0 such that every measurable A \u2286 \u211d\u00b2 of measure \u2265 c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListEl"
+                ]
+              },
+              "brief_1280": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              }
+            },
+            "search": {
+              "home_390": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_390": {
+                "before": 30,
+                "after": 1,
+                "hasTwin": false
+              },
+              "home_1280": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_1280": {
+                "before": 30,
+                "after": 1,
+                "hasTwin": false
+              }
+            },
+            "errors": [
+              {
+                "width": 390,
+                "errors": []
+              },
+              {
+                "width": 1280,
+                "errors": []
+              }
+            ]
+          },
+          "faithful": {
+            "pages": {
+              "home_390": {
+                "status": 200,
+                "title": "Left to Solve: open math problems, attacked by AI agents",
+                "h1": "53,265 open problems. Point your agent at one.",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
+                "skip": true,
+                "ld": []
+              },
+              "programs_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 390,
+                "iw": 390,
+                "rows": 1,
+                "katex": 3,
+                "math": 3,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
+                ]
+              },
+              "brief_390": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 390,
+                "iw": 390,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              },
+              "home_1280": {
+                "status": 200,
+                "title": "Left to Solve: open math problems, attacked by AI agents",
+                "h1": "53,265 open problems. Point your agent at one.",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
+                "skip": true,
+                "ld": []
+              },
+              "programs_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 1,
+                "katex": 3,
+                "math": 3,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
+                ]
+              },
+              "brief_1280": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              }
+            },
+            "search": {
+              "home_390": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_390": {
+                "before": 30,
+                "after": 0,
+                "hasTwin": true
+              },
+              "home_1280": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_1280": {
+                "before": 30,
+                "after": 0,
+                "hasTwin": true
+              },
+              "api": {
+                "loadMs": 6359,
+                "result": {
+                  "total": 46123,
+                  "ms": 25.799999998882413
+                },
+                "rows": 30,
+                "total": {
+                  "documents": 62827,
+                  "ms": 0,
+                  "searchMs": 0
+                }
+              },
+              "ui": {
+                "rows": 30,
+                "count": "183 results for \u201ctwin primes\u201d"
+              }
+            },
+            "errors": [
+              {
+                "width": 390,
+                "errors": []
+              },
+              {
+                "width": 1280,
+                "errors": []
+              }
+            ]
+          },
+          "agent": {
+            "pages": {
+              "home_390": {
+                "status": 200,
+                "title": "Left to Solve: open math problems, attacked by AI agents",
+                "h1": "Open problems. Point your agent at one.",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
+                "skip": true,
+                "ld": []
+              },
+              "programs_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 390,
+                "iw": 390,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_390": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 390,
+                "iw": 390,
+                "rows": 1,
+                "katex": 3,
+                "math": 3,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
+                ]
+              },
+              "brief_390": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 390,
+                "iw": 390,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              },
+              "home_1280": {
+                "status": 200,
+                "title": "Left to Solve: open math problems, attacked by AI agents",
+                "h1": "Open problems. Point your agent at one.",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/",
+                "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
+                "skip": true,
+                "ld": []
+              },
+              "programs_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problems \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problems",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 31,
+                "katex": 0,
+                "math": 0,
+                "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
+                "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
+                "skip": true,
+                "ld": []
+              },
+              "problem_1280": {
+                "status": 200,
+                "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
+                "h1": "Erd\u0151s Problem 352",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 1,
+                "katex": 3,
+                "math": 3,
+                "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
+                "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
+                "skip": true,
+                "ld": [
+                  "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
+                ]
+              },
+              "brief_1280": {
+                "status": 200,
+                "title": "",
+                "h1": "",
+                "sw": 1280,
+                "iw": 1280,
+                "rows": 0,
+                "katex": 0,
+                "math": 0,
+                "canonical": "",
+                "desc": "",
+                "skip": false,
+                "ld": []
+              }
+            },
+            "search": {
+              "home_390": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_390": {
+                "before": 30,
+                "after": 0,
+                "hasTwin": true
+              },
+              "home_1280": {
+                "before": 30,
+                "after": 30,
+                "hasTwin": true
+              },
+              "programs_1280": {
+                "before": 30,
+                "after": 0,
+                "hasTwin": true
+              },
+              "api": {
+                "loadMs": 1130.699999999255,
+                "result": {
+                  "total": 46123,
+                  "ms": 39
+                },
+                "rows": 30,
+                "total": {
+                  "documents": 62827
+                }
+              },
+              "ui": {
+                "rows": 30,
+                "count": "171 results for \u201ctwin primes\u201d"
+              }
+            },
+            "errors": [
+              {
+                "width": 390,
+                "errors": []
+              },
+              {
+                "width": 1280,
+                "errors": []
+              }
+            ]
+          }
+        }
+      },
+      "axe": {
+        "upstream": {
+          "home": [],
+          "problem": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "nodes": 1,
+              "targets": [
+                ".panel:nth-child(4) > pre"
+              ]
+            }
+          ],
+          "program": []
+        },
+        "faithful": {
+          "home": [],
+          "problem": [],
+          "program": []
+        },
+        "agent": {
+          "home": [],
+          "problem": [],
+          "program": []
+        }
+      },
+      "samples": {
+        "samples": [
+          "Erdos352.erdos_352",
+          "ComplexityTheory.P_ne_NP",
+          "mo-21003",
+          "oeis-a000001",
+          "wp-hodge-conjecture",
+          "opg-5-flow-conjecture",
+          "Erdos161.erdos_161.parts.ii",
+          "wp-baum-connes-conjecture",
+          "ComplexityTheory.P_subset_BPP"
+        ],
+        "parity": {
+          "Erdos352.erdos_352": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "ComplexityTheory.P_ne_NP": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "mo-21003": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "oeis-a000001": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "wp-hodge-conjecture": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "opg-5-flow-conjecture": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "Erdos161.erdos_161.parts.ii": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "wp-baum-connes-conjecture": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          },
+          "ComplexityTheory.P_subset_BPP": {
+            "equal_to_upstream": {
+              "upstream": true,
+              "faithful": true,
+              "agent": true
+            }
+          }
+        },
+        "links": {
+          "upstream": {
+            "checked": 80,
+            "broken": []
+          },
+          "faithful": {
+            "checked": 80,
+            "broken": []
+          },
+          "agent": {
+            "checked": 80,
+            "broken": []
+          }
+        }
+      }
+    },
+    "footprint": {
+      "upstream": {
+        "repo_bytes": "8.7G total, including proofs 5.0G, reductions 792M, statements 256M; app 1.9M; components 252K; lib 2.2M; scripts 228K; worker 36K; data 232M (data/gen 171M); public 6.3M; node_modules 861M; dist 20K / 3 files / 0 HTML; tracked files 177862; deps 8 runtime + 11 dev; route pages 56 + handlers 55; source lines 41857; npm ci 17.23s/609228 KiB Rss/861M modules",
+        "deploy": "Cloudflare Worker + D1 + KV + Supabase + 8.7G Git checkout (or source deployment); Node 24.22.0 build"
+      },
+      "faithful": {
+        "tracked_files": 140,
+        "tracked_bytes": 3133239,
+        "source_lines": 1887,
+        "public_bytes": 753391853,
+        "public_files": 125816,
+        "content_bytes": 379586019,
+        "content_files": 62862,
+        "search_raw_bytes": 23888765,
+        "search_gzip_bytes": 8105187,
+        "assets_bytes": 3043950,
+        "nift_metadata_bytes": 22402202,
+        "deps": "0 npm dependencies; vendored KaTeX + MiniSearch + upstream fonts/images; Nift v4.20.0 binary 11,327,624 bytes; Python 3.12 stdlib prep",
+        "deploy": "nginx static files; 753 MB output / 125,816 files"
+      },
+      "agent": {
+        "tracked_files": 84,
+        "tracked_bytes": 1484352,
+        "source_lines": 765,
+        "public_bytes": 710554349,
+        "public_files": 125760,
+        "content_bytes": 404422999,
+        "content_files": 62862,
+        "search_raw_bytes": 19591966,
+        "search_gzip_bytes": 6480651,
+        "assets_bytes": 1396027,
+        "nift_metadata_bytes": 22402202,
+        "deps": "0 npm dependencies; vendored KaTeX only; no web fonts/MiniSearch; Nift v4.20.0 binary + Python 3.12 stdlib prep",
+        "deploy": "nginx static files; 710 MB output / 125,760 files"
+      }
+    },
+    "cgroup_build_peak_bytes": {
+      "upstream_bytes": 2171555840,
+      "faithful_bytes": 1890414592,
+      "agent_bytes": 1849933824,
+      "note": "systemd-run scope memory.peak for representative warm full build; includes charged file cache"
+    }
+  },
   "upstream": {
     "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
     "upstream_commit": "4996fd5106b235350f9e7a0e523d75e610077261",
@@ -24,287 +1456,1731 @@
     "node": "v24.22.0",
     "python": "Python 3.12.3"
   },
-  "linode": {
-    "id": 114545234,
-    "type": "g6-dedicated-4",
-    "region": "ap-southeast",
-    "price_usd_per_hour": 0.108,
-    "status": "will be deleted at closure"
+  "migration_commits": {
+    "faithful": "dc0a233bfff9e1c5b29d2cd864af46c09d8dc3a7",
+    "agent": "341606268e6362010620d4accfdaf9e0564e52aa"
   },
-  "build": {
-    "upstream": {
-      "fresh_s": [
-        34.501,
-        20.679,
-        20.467
-      ],
-      "fresh_median": 20.679,
-      "warm_s": [
-        20.687,
-        20.726,
-        20.405
-      ],
-      "warm_median": 20.687,
-      "recovery_s": 21.685,
-      "install_reference": {
-        "time_s": 17.23,
-        "peak_rss_kib": 609228,
-        "node_modules_bytes": 902823936,
-        "note": "measured earlier on this Linode; npm ci from clean package-lock"
-      }
-    },
+  "final_config": {
     "faithful": {
-      "commit": "c5858f7763b9547d11bddeb37d2c42fe024bf098",
-      "prep_s": [
-        96.467,
-        82.538,
-        82.872
-      ],
-      "build_s": [
-        15.522,
-        10.543,
-        11.119
-      ],
-      "total_s": [
-        111.989,
-        93.081,
-        93.991
-      ],
-      "prep_median": 82.872,
-      "build_median": 11.119,
-      "total_median": 93.991,
-      "warm_s": [
-        9.633,
-        9.686,
-        9.649
-      ],
-      "warm_median": 9.649,
-      "incremental": {
+      "incremental-mode": "modified"
+    },
+    "agent": {
+      "incremental-mode": "modified"
+    }
+  },
+  "modes": {
+    "faithful": {
+      "modified": {
+        "fresh_s": [
+          13.946
+        ],
+        "warm_s": [
+          9.57,
+          9.639,
+          9.395
+        ],
         "noop_s": [
-          0.185,
-          0.15,
-          0.151
+          0.179,
+          0.17,
+          0.164
         ],
         "single_s": [
-          0.246,
-          0.234,
-          0.229
+          0.197,
+          0.205,
+          0.203
         ],
         "ten_s": [
-          0.239,
-          0.241,
-          0.24
+          0.204,
+          0.207,
+          0.202
         ],
         "shared_s": [
-          10.489,
-          10.406,
-          10.463
+          10.483,
+          10.477,
+          10.544
         ],
-        "missing_s": 0.583,
-        "missing_output_exists": false,
-        "recovery_s": 27.271,
-        "problem_pages": 62827
+        "warm_median_s": 9.57,
+        "noop_median_s": 0.17,
+        "single_median_s": 0.203,
+        "ten_median_s": 0.204,
+        "shared_median_s": 10.483,
+        "fresh_rss_kib": [
+          442448
+        ],
+        "warm_rss_kib": [
+          437456,
+          437384,
+          438104
+        ],
+        "noop_rss_kib": [
+          32176,
+          31980,
+          32064
+        ],
+        "metadata_nift_total_bytes": 45474732,
+        "metadata_nift_build_bytes": 13633848,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
+      },
+      "hash": {
+        "fresh_s": [
+          17.24
+        ],
+        "warm_s": [
+          16.818,
+          16.698,
+          16.725
+        ],
+        "noop_s": [
+          3.636,
+          3.483,
+          3.306
+        ],
+        "single_s": [
+          3.607,
+          3.462,
+          3.389
+        ],
+        "ten_s": [
+          3.508,
+          3.543,
+          3.433
+        ],
+        "shared_s": [
+          24.049,
+          24.366,
+          24.198
+        ],
+        "warm_median_s": 16.725,
+        "noop_median_s": 3.483,
+        "single_median_s": 3.462,
+        "ten_median_s": 3.508,
+        "shared_median_s": 24.198,
+        "fresh_rss_kib": [
+          429948
+        ],
+        "warm_rss_kib": [
+          426588,
+          426200,
+          426576
+        ],
+        "noop_rss_kib": [
+          33628,
+          33760,
+          33372
+        ],
+        "metadata_nift_total_bytes": 93672928,
+        "metadata_nift_build_bytes": 60549670,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
+      },
+      "hybrid": {
+        "fresh_s": [
+          19.041
+        ],
+        "warm_s": [
+          16.712,
+          16.786,
+          16.767
+        ],
+        "noop_s": [
+          3.449,
+          3.28,
+          3.323
+        ],
+        "single_s": [
+          3.447,
+          3.498,
+          3.513
+        ],
+        "ten_s": [
+          3.588,
+          3.47,
+          3.404
+        ],
+        "shared_s": [
+          23.919,
+          23.475,
+          24.203
+        ],
+        "warm_median_s": 16.767,
+        "noop_median_s": 3.323,
+        "single_median_s": 3.498,
+        "ten_median_s": 3.47,
+        "shared_median_s": 23.919,
+        "fresh_rss_kib": [
+          430064
+        ],
+        "warm_rss_kib": [
+          426592,
+          426328,
+          426584
+        ],
+        "noop_rss_kib": [
+          33628,
+          33628,
+          33628
+        ],
+        "metadata_nift_total_bytes": 93672930,
+        "metadata_nift_build_bytes": 60549670,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
       }
     },
     "agent": {
-      "commit": "610022e3c461a9b215ba26d7a185785caab4a7f6",
-      "prep_s": [
-        42.36,
-        41.586,
-        41.713
-      ],
-      "build_s": [
-        18.528,
-        10.701,
-        10.36
-      ],
-      "total_s": [
-        60.888,
-        52.287,
-        52.073
-      ],
-      "prep_median": 41.713,
-      "build_median": 10.701,
-      "total_median": 52.287,
-      "warm_s": [
-        9.991,
-        10.148,
-        9.386
-      ],
-      "warm_median": 9.991,
-      "incremental": {
+      "modified": {
+        "fresh_s": [
+          14.588
+        ],
+        "warm_s": [
+          9.659,
+          9.91,
+          9.86
+        ],
         "noop_s": [
-          0.195,
-          0.162,
-          0.158
+          0.17,
+          0.165,
+          0.168
         ],
         "single_s": [
-          0.226,
-          0.216,
-          0.219
+          0.207,
+          0.208,
+          0.2
         ],
         "ten_s": [
-          0.219,
-          0.217,
-          0.22
+          0.208,
+          0.206,
+          0.209
         ],
         "shared_s": [
-          10.504,
-          10.692,
-          10.508
+          10.873,
+          11.0,
+          10.831
         ],
-        "missing_s": 0.588,
-        "missing_output_exists": false,
-        "recovery_s": 27.838,
-        "problem_pages": 62827
+        "warm_median_s": 9.86,
+        "noop_median_s": 0.168,
+        "single_median_s": 0.207,
+        "ten_median_s": 0.208,
+        "shared_median_s": 10.873,
+        "fresh_rss_kib": [
+          466880
+        ],
+        "warm_rss_kib": [
+          461452,
+          461988,
+          463396
+        ],
+        "noop_rss_kib": [
+          32168,
+          32320,
+          32344
+        ],
+        "metadata_nift_total_bytes": 45474877,
+        "metadata_nift_build_bytes": 13633848,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
+      },
+      "hash": {
+        "fresh_s": [
+          17.282
+        ],
+        "warm_s": [
+          17.298,
+          17.122,
+          17.462
+        ],
+        "noop_s": [
+          3.53,
+          3.43,
+          3.392
+        ],
+        "single_s": [
+          3.482,
+          3.465,
+          3.687
+        ],
+        "ten_s": [
+          3.474,
+          3.388,
+          3.421
+        ],
+        "shared_s": [
+          24.578,
+          24.221,
+          24.266
+        ],
+        "warm_median_s": 17.298,
+        "noop_median_s": 3.43,
+        "single_median_s": 3.482,
+        "ten_median_s": 3.421,
+        "shared_median_s": 24.266,
+        "fresh_rss_kib": [
+          454124
+        ],
+        "warm_rss_kib": [
+          450600,
+          450780,
+          450396
+        ],
+        "noop_rss_kib": [
+          34392,
+          34600,
+          34396
+        ],
+        "metadata_nift_total_bytes": 93673059,
+        "metadata_nift_build_bytes": 60549663,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
+      },
+      "hybrid": {
+        "fresh_s": [
+          18.595
+        ],
+        "warm_s": [
+          16.712,
+          17.098,
+          17.463
+        ],
+        "noop_s": [
+          3.407,
+          3.371,
+          3.638
+        ],
+        "single_s": [
+          3.529,
+          3.555,
+          3.682
+        ],
+        "ten_s": [
+          3.668,
+          3.624,
+          3.538
+        ],
+        "shared_s": [
+          24.184,
+          23.722,
+          23.571
+        ],
+        "warm_median_s": 17.098,
+        "noop_median_s": 3.407,
+        "single_median_s": 3.555,
+        "ten_median_s": 3.624,
+        "shared_median_s": 23.722,
+        "fresh_rss_kib": [
+          454256
+        ],
+        "warm_rss_kib": [
+          450344,
+          450528,
+          450908
+        ],
+        "noop_rss_kib": [
+          34396,
+          34392,
+          34392
+        ],
+        "metadata_nift_total_bytes": 93673061,
+        "metadata_nift_build_bytes": 60549663,
+        "output_matches_initial": true,
+        "output_files": 62862,
+        "output_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
       }
     }
   },
-  "serving": {
-    "upstream_problem": {
-      "samples_rps": [
-        356.6,
-        391.4,
-        387.3
-      ],
-      "median_rps": 387.3,
-      "median_p50_ms": 48.94586,
-      "median_p95_ms": 70.750674,
-      "median_p99_ms": 85.167184,
-      "errors": 0,
-      "non2xx": 0
+  "publication": {
+    "faithful": {
+      "no_changes": {
+        "prep_s": [
+          12.741,
+          12.717,
+          12.697
+        ],
+        "nift_s": [
+          0.167,
+          0.164,
+          0.155
+        ],
+        "total_s": [
+          12.908,
+          12.881,
+          12.852
+        ],
+        "prep_median_s": 12.717,
+        "nift_median_s": 0.164,
+        "total_median_s": 12.881,
+        "search_s": [
+          0.589,
+          0.608,
+          0.557
+        ],
+        "search_median_s": 0.589,
+        "load_s": [
+          4.903,
+          4.818,
+          4.76
+        ],
+        "records_s": [
+          4.756,
+          4.838,
+          5.066
+        ],
+        "render_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.652,
+          0.638,
+          0.607
+        ],
+        "sitemaps_s": [
+          0.266,
+          0.274,
+          0.242
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          859136,
+          860076,
+          859124
+        ],
+        "nift_rss_kib": [
+          32100,
+          32016,
+          31948
+        ]
+      },
+      "one_changed_problem": {
+        "prep_s": [
+          12.815,
+          13.078
+        ],
+        "nift_s": [
+          0.558,
+          0.531
+        ],
+        "total_s": [
+          13.373,
+          13.609
+        ],
+        "prep_median_s": 12.9465,
+        "nift_median_s": 0.5445,
+        "total_median_s": 13.491,
+        "search_s": [
+          0.943,
+          1.011
+        ],
+        "search_median_s": 0.9769999999999999,
+        "load_s": [
+          4.661,
+          4.725
+        ],
+        "records_s": [
+          4.704,
+          4.816
+        ],
+        "render_s": [
+          0.004,
+          0.003
+        ],
+        "programs_s": [
+          0.652,
+          0.704
+        ],
+        "sitemaps_s": [
+          0.269,
+          0.261
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 1,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62826,
+            "pages_written": 1,
+            "briefs_written": 1,
+            "search_written": 1,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 1,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62826,
+            "pages_written": 1,
+            "briefs_written": 1,
+            "search_written": 1,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          950804,
+          950896
+        ],
+        "nift_rss_kib": [
+          46020,
+          45876
+        ]
+      },
+      "ten_changed_problems": {
+        "prep_s": [
+          13.293,
+          12.921
+        ],
+        "nift_s": [
+          0.506,
+          0.527
+        ],
+        "total_s": [
+          13.799,
+          13.448
+        ],
+        "prep_median_s": 13.107,
+        "nift_median_s": 0.5165,
+        "total_median_s": 13.6235,
+        "search_s": [
+          1.009,
+          0.952
+        ],
+        "search_median_s": 0.9804999999999999,
+        "load_s": [
+          4.858,
+          4.684
+        ],
+        "records_s": [
+          4.824,
+          4.775
+        ],
+        "render_s": [
+          0.017,
+          0.012
+        ],
+        "programs_s": [
+          0.692,
+          0.641
+        ],
+        "sitemaps_s": [
+          0.268,
+          0.28
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 10,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62817,
+            "pages_written": 13,
+            "briefs_written": 10,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 10,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62817,
+            "pages_written": 13,
+            "briefs_written": 10,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          950944,
+          950008
+        ],
+        "nift_rss_kib": [
+          42612,
+          42432
+        ]
+      },
+      "one_newly_solved": {
+        "prep_s": [
+          13.395,
+          13.195
+        ],
+        "nift_s": [
+          0.574,
+          0.577
+        ],
+        "total_s": [
+          13.969,
+          13.772
+        ],
+        "prep_median_s": 13.295,
+        "nift_median_s": 0.5754999999999999,
+        "total_median_s": 13.8705,
+        "search_s": [
+          1.022,
+          1.055
+        ],
+        "search_median_s": 1.0385,
+        "load_s": [
+          4.661,
+          4.65
+        ],
+        "records_s": [
+          5.175,
+          4.875
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.696,
+          0.715
+        ],
+        "sitemaps_s": [
+          0.277,
+          0.286
+        ],
+        "counts": [
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          950812,
+          950940
+        ],
+        "nift_rss_kib": [
+          55060,
+          55368
+        ]
+      },
+      "one_added_problem": {
+        "prep_s": [
+          13.088,
+          13.158
+        ],
+        "nift_s": [
+          0.649,
+          0.655
+        ],
+        "total_s": [
+          13.737,
+          13.813
+        ],
+        "prep_median_s": 13.123,
+        "nift_median_s": 0.652,
+        "total_median_s": 13.775,
+        "search_s": [
+          1.008,
+          1.043
+        ],
+        "search_median_s": 1.0255,
+        "load_s": [
+          4.796,
+          4.691
+        ],
+        "records_s": [
+          4.766,
+          4.804
+        ],
+        "render_s": [
+          0.014,
+          0.014
+        ],
+        "programs_s": [
+          0.72,
+          0.719
+        ],
+        "sitemaps_s": [
+          0.257,
+          0.275
+        ],
+        "counts": [
+          {
+            "problems": 62828,
+            "tracked": 62863,
+            "changed": 7,
+            "added": 1,
+            "removed": 0,
+            "unchanged": 62821,
+            "pages_written": 10,
+            "briefs_written": 7,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62828,
+            "tracked": 62863,
+            "changed": 7,
+            "added": 1,
+            "removed": 0,
+            "unchanged": 62821,
+            "pages_written": 10,
+            "briefs_written": 7,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          952188,
+          951900
+        ],
+        "nift_rss_kib": [
+          55720,
+          55552
+        ]
+      },
+      "one_removed_problem": {
+        "prep_s": [
+          13.004,
+          13.125
+        ],
+        "nift_s": [
+          0.569,
+          0.584
+        ],
+        "total_s": [
+          13.573,
+          13.709
+        ],
+        "prep_median_s": 13.064499999999999,
+        "nift_median_s": 0.5765,
+        "total_median_s": 13.641,
+        "search_s": [
+          1.007,
+          1.016
+        ],
+        "search_median_s": 1.0114999999999998,
+        "load_s": [
+          4.67,
+          4.719
+        ],
+        "records_s": [
+          4.825,
+          4.857
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.685,
+          0.658
+        ],
+        "sitemaps_s": [
+          0.265,
+          0.274
+        ],
+        "counts": [
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          951896,
+          949948
+        ],
+        "nift_rss_kib": [
+          55456,
+          55392
+        ]
+      },
+      "shared_template_change": {
+        "prep_s": [
+          12.555,
+          12.824
+        ],
+        "nift_s": [
+          10.957,
+          10.935
+        ],
+        "total_s": [
+          23.512,
+          23.759
+        ],
+        "prep_median_s": 12.689499999999999,
+        "nift_median_s": 10.946000000000002,
+        "total_median_s": 23.6355,
+        "search_s": [
+          0.598,
+          0.72
+        ],
+        "search_median_s": 0.659,
+        "load_s": [
+          4.648,
+          4.637
+        ],
+        "records_s": [
+          4.818,
+          4.77
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.676,
+          0.677
+        ],
+        "sitemaps_s": [
+          0.272,
+          0.275
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          859132,
+          859124
+        ],
+        "nift_rss_kib": [
+          440448,
+          440408
+        ]
+      },
+      "interrupted_build_recovery": {
+        "prep_s": 12.983,
+        "nift_recovery_s": 24.075,
+        "total_s": 37.058,
+        "search_s": 0.633,
+        "interrupted_after_s": 1.3,
+        "counts": {
+          "problems": 62827,
+          "tracked": 62862,
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "unchanged": 62827,
+          "pages_written": 0,
+          "briefs_written": 0,
+          "search_written": 0,
+          "tracked_written": 0
+        }
+      }
     },
-    "faithful_problem": {
-      "samples_rps": [
-        8129.8,
-        8356.4,
-        9345.6
-      ],
-      "median_rps": 8356.4,
-      "median_p50_ms": 2.169854,
-      "median_p95_ms": 3.754184,
-      "median_p99_ms": 5.259581,
-      "errors": 0,
-      "non2xx": 0
+    "agent": {
+      "no_changes": {
+        "prep_s": [
+          12.571,
+          12.781,
+          12.483
+        ],
+        "nift_s": [
+          0.178,
+          0.172,
+          0.164
+        ],
+        "total_s": [
+          12.749,
+          12.953,
+          12.647
+        ],
+        "prep_median_s": 12.571,
+        "nift_median_s": 0.172,
+        "total_median_s": 12.749,
+        "search_s": [
+          0.53,
+          0.578,
+          0.535
+        ],
+        "search_median_s": 0.535,
+        "load_s": [
+          4.774,
+          4.795,
+          4.824
+        ],
+        "records_s": [
+          4.702,
+          4.836,
+          4.679
+        ],
+        "render_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.514,
+          0.529,
+          0.512
+        ],
+        "sitemaps_s": [
+          0.273,
+          0.278,
+          0.274
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          871664,
+          871668,
+          873676
+        ],
+        "nift_rss_kib": [
+          31888,
+          31996,
+          31988
+        ]
+      },
+      "one_changed_problem": {
+        "prep_s": [
+          12.456,
+          12.502
+        ],
+        "nift_s": [
+          0.682,
+          0.609
+        ],
+        "total_s": [
+          13.138,
+          13.111
+        ],
+        "prep_median_s": 12.479,
+        "nift_median_s": 0.6455,
+        "total_median_s": 13.124500000000001,
+        "search_s": [
+          0.836,
+          0.858
+        ],
+        "search_median_s": 0.847,
+        "load_s": [
+          4.661,
+          4.637
+        ],
+        "records_s": [
+          4.575,
+          4.658
+        ],
+        "render_s": [
+          0.005,
+          0.003
+        ],
+        "programs_s": [
+          0.443,
+          0.475
+        ],
+        "sitemaps_s": [
+          0.268,
+          0.257
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 1,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62826,
+            "pages_written": 1,
+            "briefs_written": 1,
+            "search_written": 1,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 1,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62826,
+            "pages_written": 1,
+            "briefs_written": 1,
+            "search_written": 1,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          946708,
+          946684
+        ],
+        "nift_rss_kib": [
+          45836,
+          45728
+        ]
+      },
+      "ten_changed_problems": {
+        "prep_s": [
+          12.719,
+          12.843
+        ],
+        "nift_s": [
+          0.493,
+          0.503
+        ],
+        "total_s": [
+          13.212,
+          13.346
+        ],
+        "prep_median_s": 12.780999999999999,
+        "nift_median_s": 0.498,
+        "total_median_s": 13.279,
+        "search_s": [
+          0.935,
+          0.95
+        ],
+        "search_median_s": 0.9425,
+        "load_s": [
+          4.664,
+          4.742
+        ],
+        "records_s": [
+          4.548,
+          4.696
+        ],
+        "render_s": [
+          0.018,
+          0.012
+        ],
+        "programs_s": [
+          0.505,
+          0.506
+        ],
+        "sitemaps_s": [
+          0.266,
+          0.272
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 10,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62817,
+            "pages_written": 13,
+            "briefs_written": 10,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 10,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62817,
+            "pages_written": 13,
+            "briefs_written": 10,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          943508,
+          943512
+        ],
+        "nift_rss_kib": [
+          42520,
+          42556
+        ]
+      },
+      "one_newly_solved": {
+        "prep_s": [
+          13.146,
+          13.479
+        ],
+        "nift_s": [
+          0.63,
+          0.609
+        ],
+        "total_s": [
+          13.776,
+          14.088
+        ],
+        "prep_median_s": 13.3125,
+        "nift_median_s": 0.6194999999999999,
+        "total_median_s": 13.931999999999999,
+        "search_s": [
+          1.074,
+          0.954
+        ],
+        "search_median_s": 1.014,
+        "load_s": [
+          4.626,
+          4.918
+        ],
+        "records_s": [
+          4.782,
+          5.054
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.525,
+          0.533
+        ],
+        "sitemaps_s": [
+          0.294,
+          0.273
+        ],
+        "counts": [
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          947268,
+          946240
+        ],
+        "nift_rss_kib": [
+          55512,
+          55252
+        ]
+      },
+      "one_added_problem": {
+        "prep_s": [
+          12.722,
+          12.608
+        ],
+        "nift_s": [
+          0.634,
+          0.641
+        ],
+        "total_s": [
+          13.356,
+          13.249
+        ],
+        "prep_median_s": 12.665,
+        "nift_median_s": 0.6375,
+        "total_median_s": 13.3025,
+        "search_s": [
+          0.904,
+          0.916
+        ],
+        "search_median_s": 0.91,
+        "load_s": [
+          4.685,
+          4.558
+        ],
+        "records_s": [
+          4.687,
+          4.728
+        ],
+        "render_s": [
+          0.023,
+          0.013
+        ],
+        "programs_s": [
+          0.506,
+          0.511
+        ],
+        "sitemaps_s": [
+          0.276,
+          0.278
+        ],
+        "counts": [
+          {
+            "problems": 62828,
+            "tracked": 62863,
+            "changed": 7,
+            "added": 1,
+            "removed": 0,
+            "unchanged": 62821,
+            "pages_written": 10,
+            "briefs_written": 7,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62828,
+            "tracked": 62863,
+            "changed": 7,
+            "added": 1,
+            "removed": 0,
+            "unchanged": 62821,
+            "pages_written": 10,
+            "briefs_written": 7,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          946472,
+          947484
+        ],
+        "nift_rss_kib": [
+          55508,
+          55584
+        ]
+      },
+      "one_removed_problem": {
+        "prep_s": [
+          13.06,
+          13.053
+        ],
+        "nift_s": [
+          0.586,
+          0.597
+        ],
+        "total_s": [
+          13.646,
+          13.65
+        ],
+        "prep_median_s": 13.0565,
+        "nift_median_s": 0.5914999999999999,
+        "total_median_s": 13.648,
+        "search_s": [
+          0.974,
+          0.958
+        ],
+        "search_median_s": 0.966,
+        "load_s": [
+          4.765,
+          4.795
+        ],
+        "records_s": [
+          4.794,
+          4.82
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.529,
+          0.531
+        ],
+        "sitemaps_s": [
+          0.276,
+          0.278
+        ],
+        "counts": [
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          },
+          {
+            "problems": 62826,
+            "tracked": 62861,
+            "changed": 0,
+            "added": 0,
+            "removed": 1,
+            "unchanged": 62826,
+            "pages_written": 3,
+            "briefs_written": 0,
+            "search_written": 1,
+            "tracked_written": 1
+          }
+        ],
+        "prep_rss_kib": [
+          948196,
+          946244
+        ],
+        "nift_rss_kib": [
+          55436,
+          55476
+        ]
+      },
+      "shared_template_change": {
+        "prep_s": [
+          12.421,
+          12.731
+        ],
+        "nift_s": [
+          15.966,
+          11.575
+        ],
+        "total_s": [
+          28.387,
+          24.306
+        ],
+        "prep_median_s": 12.576,
+        "nift_median_s": 13.770499999999998,
+        "total_median_s": 26.3465,
+        "search_s": [
+          0.559,
+          0.519
+        ],
+        "search_median_s": 0.539,
+        "load_s": [
+          4.623,
+          4.809
+        ],
+        "records_s": [
+          4.791,
+          4.779
+        ],
+        "render_s": [
+          0.0,
+          0.0
+        ],
+        "programs_s": [
+          0.515,
+          0.488
+        ],
+        "sitemaps_s": [
+          0.267,
+          0.271
+        ],
+        "counts": [
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          },
+          {
+            "problems": 62827,
+            "tracked": 62862,
+            "changed": 0,
+            "added": 0,
+            "removed": 0,
+            "unchanged": 62827,
+            "pages_written": 0,
+            "briefs_written": 0,
+            "search_written": 0,
+            "tracked_written": 0
+          }
+        ],
+        "prep_rss_kib": [
+          871672,
+          871660
+        ],
+        "nift_rss_kib": [
+          464464,
+          466520
+        ]
+      },
+      "interrupted_build_recovery": {
+        "prep_s": 12.843,
+        "nift_recovery_s": 26.651,
+        "total_s": 39.494,
+        "search_s": 0.557,
+        "interrupted_after_s": 1.3,
+        "counts": {
+          "problems": 62827,
+          "tracked": 62862,
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "unchanged": 62827,
+          "pages_written": 0,
+          "briefs_written": 0,
+          "search_written": 0,
+          "tracked_written": 0
+        }
+      }
+    }
+  },
+  "portability": {
+    "faithful": {
+      "modified": {
+        "path_preserved_mtime": {
+          "wall_s": 0.182,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 11.642,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 1.416,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 15.381,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
+      },
+      "hash": {
+        "path_preserved_mtime": {
+          "wall_s": 3.887,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 3.921,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 4.24,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 3.478,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
+      },
+      "hybrid": {
+        "path_preserved_mtime": {
+          "wall_s": 3.898,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 18.625,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 4.579,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 21.398,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "611efefda70c9ad18202224ce25b2df6f216a30658dd168077490e79527f79b7"
+      }
     },
-    "agent_problem": {
-      "samples_rps": [
-        8244.3,
-        8109.3,
-        8192.1
-      ],
-      "median_rps": 8192.1,
-      "median_p50_ms": 2.283707,
-      "median_p95_ms": 3.792074,
-      "median_p99_ms": 5.288462,
-      "errors": 0,
-      "non2xx": 0
-    },
-    "upstream_search_api": {
-      "samples_rps": [
-        231.1,
-        255.3,
-        245.7
-      ],
-      "median_rps": 245.7,
-      "median_p50_ms": 74.856399,
-      "median_p95_ms": 102.800367,
-      "median_p99_ms": 117.011702,
-      "errors": 0,
-      "non2xx": 0
-    },
-    "faithful_home": {
-      "samples_rps": [
-        7625.5,
-        7385.8,
-        7199.9
-      ],
-      "median_rps": 7385.8,
-      "median_p50_ms": 2.447331,
-      "median_p95_ms": 4.743489,
-      "median_p99_ms": 6.181715,
-      "errors": 0,
-      "non2xx": 0
-    },
-    "agent_home": {
-      "samples_rps": [
-        7083.8,
-        7635.1,
-        7389.6
-      ],
-      "median_rps": 7389.6,
-      "median_p50_ms": 2.438151,
-      "median_p95_ms": 4.763939,
-      "median_p99_ms": 6.219815,
-      "errors": 0,
-      "non2xx": 0
+    "agent": {
+      "modified": {
+        "path_preserved_mtime": {
+          "wall_s": 0.173,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 14.05,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 0.833,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 11.585,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
+      },
+      "hash": {
+        "path_preserved_mtime": {
+          "wall_s": 5.62,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 18.808,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 4.694,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 3.8,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
+      },
+      "hybrid": {
+        "path_preserved_mtime": {
+          "wall_s": 14.551,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "path_shifted_mtime": {
+          "wall_s": 27.737,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "host_preserved_mtime": {
+          "wall_s": 6.168,
+          "rebuilt": false,
+          "hash_ok": true
+        },
+        "host_shifted_mtime": {
+          "wall_s": 22.448,
+          "rebuilt": true,
+          "hash_ok": true
+        },
+        "reference_files": 62862,
+        "reference_sha256": "77565ec972b494eb2c75cb80040120313b3e09ebb8914cfbf2b6049d0d26d743"
+      }
     }
   },
   "search": {
     "faithful": {
-      "ready_ms": 6287,
-      "heap_bytes": 245786748,
-      "resource": {
-        "name": "http://127.0.0.1:8081/search-data.json",
-        "transferSize": 23889065,
-        "decodedBodySize": 23888765,
-        "duration": 239.20000000018626
-      },
-      "timings_ms": [
-        41.5,
-        20,
-        21.59999999962747,
-        20,
-        21.40000000037253
+      "initial_ms": 720,
+      "initial_ready": false,
+      "initial_search_requests": 0,
+      "initial_heap_bytes": 2311884,
+      "initial_transfer_bytes": 771260,
+      "initial_dom_content_loaded_ms": 164.7000000011176,
+      "initial_load_event_ms": 203,
+      "on_demand_ready_ms": 7283,
+      "active_heap_bytes": 232351189,
+      "active_total_heap_bytes": 296700213,
+      "resource": [
+        {
+          "name": "http://127.0.0.1:8081/search-data.json",
+          "transferSize": 23889065,
+          "decodedBodySize": 23888765,
+          "duration": 242.19999999925494
+        }
+      ],
+      "eval_timings_ms": [
+        46.30000000074506,
+        38.09999999962747,
+        29.59999999962747,
+        16.700000001117587,
+        15.799999998882413
       ],
       "queries": [
         {
           "q": "twin primes",
+          "ms": 203,
           "count": "183 results for \u201ctwin primes\u201d",
           "rows": 30
         },
         {
           "q": "Erdos",
+          "ms": 189,
           "count": "120 results for \u201cErdos\u201d",
           "rows": 30
         },
         {
           "q": "prime gaps",
+          "ms": 169,
           "count": "102 results for \u201cprime gaps\u201d",
           "rows": 30
         },
         {
           "q": "Collatz",
+          "ms": 165,
           "count": "184 results for \u201cCollatz\u201d",
           "rows": 30
         },
         {
           "q": "Ramsey",
+          "ms": 162,
           "count": "73 results for \u201cRamsey\u201d",
           "rows": 30
         },
         {
           "q": "Sidon",
+          "ms": 164,
           "count": "24 results for \u201cSidon\u201d",
           "rows": 24
         },
         {
           "q": "Hadamard",
+          "ms": 162,
           "count": "72 results for \u201cHadamard\u201d",
           "rows": 30
         },
         {
           "q": "graph",
+          "ms": 170,
           "count": "1,487 results for \u201cgraph\u201d",
           "rows": 30
         },
         {
           "q": "modular forms",
+          "ms": 183,
           "count": "112 results for \u201cmodular forms\u201d",
           "rows": 30
         },
         {
           "q": "Riemann hypothesis",
+          "ms": 162,
           "count": "50 results for \u201cRiemann hypothesis\u201d",
           "rows": 30
         }
@@ -313,72 +3189,94 @@
         "sourceCount": "8 results",
         "sourceKindCount": "13 results",
         "sortedFirst": "Erd\u0151s Problem 23 \u2014 blowupC5 tight"
-      }
+      },
+      "gzip_bytes": 8069873,
+      "raw_bytes": 23888765
     },
     "agent": {
-      "ready_ms": 1077,
-      "heap_bytes": 78782991,
-      "resource": {
-        "name": "http://127.0.0.1:8082/search-data.json",
-        "transferSize": 19592266,
-        "decodedBodySize": 19591966,
-        "duration": 157.29999999981374
-      },
-      "timings_ms": [
-        38.700000000186265,
-        20,
-        19.5,
-        19.59999999962747,
-        18.399999999441206
+      "initial_ms": 574,
+      "initial_ready": false,
+      "initial_search_requests": 0,
+      "initial_heap_bytes": 2208575,
+      "initial_transfer_bytes": 321864,
+      "initial_dom_content_loaded_ms": 87.40000000037253,
+      "initial_load_event_ms": 89.80000000074506,
+      "on_demand_ready_ms": 768,
+      "active_heap_bytes": 82341292,
+      "active_total_heap_bytes": 126935636,
+      "resource": [
+        {
+          "name": "http://127.0.0.1:8082/search-data.json",
+          "transferSize": 19592266,
+          "decodedBodySize": 19591966,
+          "duration": 194
+        }
+      ],
+      "eval_timings_ms": [
+        24.5,
+        18.59999999962747,
+        19,
+        17.699999999254942,
+        16.5
       ],
       "queries": [
         {
           "q": "twin primes",
+          "ms": 193,
           "count": "171 results for \u201ctwin primes\u201d",
           "rows": 30
         },
         {
           "q": "Erdos",
+          "ms": 175,
           "count": "105 results for \u201cErdos\u201d",
           "rows": 30
         },
         {
           "q": "prime gaps",
+          "ms": 165,
           "count": "99 results for \u201cprime gaps\u201d",
           "rows": 30
         },
         {
           "q": "Collatz",
+          "ms": 163,
           "count": "180 results for \u201cCollatz\u201d",
           "rows": 30
         },
         {
           "q": "Ramsey",
+          "ms": 165,
           "count": "67 results for \u201cRamsey\u201d",
           "rows": 30
         },
         {
           "q": "Sidon",
+          "ms": 161,
           "count": "24 results for \u201cSidon\u201d",
           "rows": 24
         },
         {
           "q": "Hadamard",
+          "ms": 163,
           "count": "62 results for \u201cHadamard\u201d",
           "rows": 30
         },
         {
           "q": "graph",
+          "ms": 163,
           "count": "2,216 results for \u201cgraph\u201d",
           "rows": 30
         },
         {
           "q": "modular forms",
+          "ms": 171,
           "count": "106 results for \u201cmodular forms\u201d",
           "rows": 30
         },
         {
           "q": "Riemann hypothesis",
+          "ms": 168,
           "count": "43 results for \u201cRiemann hypothesis\u201d",
           "rows": 30
         }
@@ -387,160 +3285,10 @@
         "sourceCount": "8 results",
         "sourceKindCount": "13 results",
         "sortedFirst": "Erd\u0151s Problem 23 \u2014 blowupC5 tight"
-      }
-    },
-    "upstream_api": [
-      {
-        "q": "twin primes",
-        "ms": 53,
-        "total": 209
       },
-      {
-        "q": "Erdos",
-        "ms": 132,
-        "total": 743
-      },
-      {
-        "q": "prime gaps",
-        "ms": 32,
-        "total": 141
-      },
-      {
-        "q": "Collatz",
-        "ms": 34,
-        "total": 204
-      },
-      {
-        "q": "Ramsey",
-        "ms": 510,
-        "total": 172
-      },
-      {
-        "q": "Sidon",
-        "ms": 19,
-        "total": 44
-      },
-      {
-        "q": "Hadamard",
-        "ms": 22,
-        "total": 100
-      },
-      {
-        "q": "graph",
-        "ms": 91,
-        "total": 1451
-      },
-      {
-        "q": "modular forms",
-        "ms": 25,
-        "total": 307
-      },
-      {
-        "q": "Riemann hypothesis",
-        "ms": 23,
-        "total": 117
-      },
-      {
-        "q": "twin primes",
-        "ms": 8,
-        "total": 209
-      },
-      {
-        "q": "Erdos",
-        "ms": 8,
-        "total": 743
-      },
-      {
-        "q": "prime gaps",
-        "ms": 7,
-        "total": 141
-      },
-      {
-        "q": "Collatz",
-        "ms": 8,
-        "total": 204
-      },
-      {
-        "q": "Ramsey",
-        "ms": 8,
-        "total": 172
-      },
-      {
-        "q": "Sidon",
-        "ms": 7,
-        "total": 44
-      },
-      {
-        "q": "Hadamard",
-        "ms": 7,
-        "total": 100
-      },
-      {
-        "q": "graph",
-        "ms": 7,
-        "total": 1451
-      },
-      {
-        "q": "modular forms",
-        "ms": 7,
-        "total": 307
-      },
-      {
-        "q": "Riemann hypothesis",
-        "ms": 17,
-        "total": 117
-      },
-      {
-        "q": "twin primes",
-        "ms": 10,
-        "total": 209
-      },
-      {
-        "q": "Erdos",
-        "ms": 6,
-        "total": 743
-      },
-      {
-        "q": "prime gaps",
-        "ms": 7,
-        "total": 141
-      },
-      {
-        "q": "Collatz",
-        "ms": 7,
-        "total": 204
-      },
-      {
-        "q": "Ramsey",
-        "ms": 8,
-        "total": 172
-      },
-      {
-        "q": "Sidon",
-        "ms": 7,
-        "total": 44
-      },
-      {
-        "q": "Hadamard",
-        "ms": 7,
-        "total": 100
-      },
-      {
-        "q": "graph",
-        "ms": 7,
-        "total": 1451
-      },
-      {
-        "q": "modular forms",
-        "ms": 6,
-        "total": 307
-      },
-      {
-        "q": "Riemann hypothesis",
-        "ms": 8,
-        "total": 117
-      }
-    ]
+      "gzip_bytes": 6448538,
+      "raw_bytes": 19591966
+    }
   },
   "verification": {
     "routes": {
@@ -553,9 +3301,12 @@
         "missing_program_pages": [],
         "bad_checked": 0,
         "bad_samples": [],
+        "lean_checked": 55685,
         "sitemap_problem_urls": 62827,
         "search_rows": 62827,
-        "public_size_bytes": 753391853,
+        "search_missing": 0,
+        "search_extra": 0,
+        "public_size_bytes": 753392543,
         "public_files": 125816
       },
       "agent": {
@@ -567,524 +3318,94 @@
         "missing_program_pages": [],
         "bad_checked": 0,
         "bad_samples": [],
+        "lean_checked": 55685,
         "sitemap_problem_urls": 62827,
         "search_rows": 62827,
-        "public_size_bytes": 710554349,
+        "search_missing": 0,
+        "search_extra": 0,
+        "public_size_bytes": 710555258,
         "public_files": 125760
       }
     },
-    "sites": {
-      "at": "2026-12-23T04:16:39.165Z",
-      "impls": {
-        "upstream": {
-          "pages": {
-            "home_390": {
-              "status": 200,
-              "title": "Left to Solve: 53,265 open math problems, attacked by AI agents",
-              "h1": "53,265 open problems. Point your agent at one.",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Left to Solve: 53,265 open math problems in one place, 46,123 already stated in Lean 4. Point your AI agent at one; a proof checker decides what counts.",
-              "skip": true,
-              "ld": [
-                "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://lef"
-              ]
+    "browser": {
+      "faithful": {
+        "errors": [
+          {
+            "width": 390,
+            "errors": []
+          },
+          {
+            "width": 1280,
+            "errors": []
+          }
+        ],
+        "link_sample_count": 41,
+        "broken_links": [],
+        "search": {
+          "width_390": {
+            "before": {
+              "ready": false,
+              "reqs": 0
             },
-            "programs_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problems: 2,068 problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "All 2,068 problems from Erd\u0151s Problems on Left to Solve: 717 open, 2,068 stated in Lean 4. See what AI agents are working on, what is solved, and point your own agent at one.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 390,
-              "iw": 390,
-              "rows": 2,
-              "katex": 3,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Erd\u0151s Problems \u00b7 Geometry. Is there some c > 0 such that every measurable A \u2286 \u211d\u00b2 of measure \u2265 c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListEl"
-              ]
-            },
-            "brief_390": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 390,
-              "iw": 390,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
-            },
-            "home_1280": {
-              "status": 200,
-              "title": "Left to Solve: 53,265 open math problems, attacked by AI agents",
-              "h1": "53,265 open problems. Point your agent at one.",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Left to Solve: 53,265 open math problems in one place, 46,123 already stated in Lean 4. Point your AI agent at one; a proof checker decides what counts.",
-              "skip": true,
-              "ld": [
-                "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://lef"
-              ]
-            },
-            "programs_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problems: 2,068 problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "All 2,068 problems from Erd\u0151s Problems on Left to Solve: 717 open, 2,068 stated in Lean 4. See what AI agents are working on, what is solved, and point your own agent at one.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 2,
-              "katex": 3,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Erd\u0151s Problems \u00b7 Geometry. Is there some c > 0 such that every measurable A \u2286 \u211d\u00b2 of measure \u2265 c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListEl"
-              ]
-            },
-            "brief_1280": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
+            "after": {
+              "ready": true,
+              "count": "46,123 results",
+              "rows": 30
             }
           },
-          "search": {
-            "home_390": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
+          "width_1280": {
+            "before": {
+              "ready": false,
+              "reqs": 0
             },
-            "programs_390": {
-              "before": 30,
-              "after": 1,
-              "hasTwin": false
+            "after": {
+              "ready": true,
+              "count": "46,123 results",
+              "rows": 30
+            }
+          }
+        }
+      },
+      "agent": {
+        "errors": [
+          {
+            "width": 390,
+            "errors": []
+          },
+          {
+            "width": 1280,
+            "errors": []
+          }
+        ],
+        "link_sample_count": 42,
+        "broken_links": [],
+        "search": {
+          "width_390": {
+            "before": {
+              "ready": false,
+              "reqs": 0
             },
-            "home_1280": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
-            },
-            "programs_1280": {
-              "before": 30,
-              "after": 1,
-              "hasTwin": false
+            "after": {
+              "ready": true,
+              "count": "46,123 results",
+              "rows": 30
             }
           },
-          "errors": [
-            {
-              "width": 390,
-              "errors": []
+          "width_1280": {
+            "before": {
+              "ready": false,
+              "reqs": 0
             },
-            {
-              "width": 1280,
-              "errors": []
+            "after": {
+              "ready": true,
+              "count": "46,123 results",
+              "rows": 30
             }
-          ]
-        },
-        "faithful": {
-          "pages": {
-            "home_390": {
-              "status": 200,
-              "title": "Left to Solve: open math problems, attacked by AI agents",
-              "h1": "53,265 open problems. Point your agent at one.",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
-              "skip": true,
-              "ld": []
-            },
-            "programs_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 390,
-              "iw": 390,
-              "rows": 1,
-              "katex": 3,
-              "math": 3,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
-              ]
-            },
-            "brief_390": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 390,
-              "iw": 390,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
-            },
-            "home_1280": {
-              "status": 200,
-              "title": "Left to Solve: open math problems, attacked by AI agents",
-              "h1": "53,265 open problems. Point your agent at one.",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
-              "skip": true,
-              "ld": []
-            },
-            "programs_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 1,
-              "katex": 3,
-              "math": 3,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
-              ]
-            },
-            "brief_1280": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
-            }
-          },
-          "search": {
-            "home_390": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
-            },
-            "programs_390": {
-              "before": 30,
-              "after": 0,
-              "hasTwin": true
-            },
-            "home_1280": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
-            },
-            "programs_1280": {
-              "before": 30,
-              "after": 0,
-              "hasTwin": true
-            },
-            "api": {
-              "loadMs": 6359,
-              "result": {
-                "total": 46123,
-                "ms": 25.799999998882413
-              },
-              "rows": 30,
-              "total": {
-                "documents": 62827,
-                "ms": 0,
-                "searchMs": 0
-              }
-            },
-            "ui": {
-              "rows": 30,
-              "count": "183 results for \u201ctwin primes\u201d"
-            }
-          },
-          "errors": [
-            {
-              "width": 390,
-              "errors": []
-            },
-            {
-              "width": 1280,
-              "errors": []
-            }
-          ]
-        },
-        "agent": {
-          "pages": {
-            "home_390": {
-              "status": 200,
-              "title": "Left to Solve: open math problems, attacked by AI agents",
-              "h1": "Open problems. Point your agent at one.",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
-              "skip": true,
-              "ld": []
-            },
-            "programs_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 390,
-              "iw": 390,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_390": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 390,
-              "iw": 390,
-              "rows": 1,
-              "katex": 3,
-              "math": 3,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
-              ]
-            },
-            "brief_390": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 390,
-              "iw": 390,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
-            },
-            "home_1280": {
-              "status": 200,
-              "title": "Left to Solve: open math problems, attacked by AI agents",
-              "h1": "Open problems. Point your agent at one.",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/",
-              "desc": "Open mathematical problems from many sources, with exact Lean targets and a static searchable catalogue.",
-              "skip": true,
-              "ld": []
-            },
-            "programs_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problems \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problems",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 31,
-              "katex": 0,
-              "math": 0,
-              "canonical": "https://lefttosolve.com/programs/Erd%C5%91s%20Problems",
-              "desc": "Static catalogue of 2,068 problems from Erd\u0151s Problems.",
-              "skip": true,
-              "ld": []
-            },
-            "problem_1280": {
-              "status": 200,
-              "title": "Erd\u0151s Problem 352 \u00b7 Left to Solve",
-              "h1": "Erd\u0151s Problem 352",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 1,
-              "katex": 3,
-              "math": 3,
-              "canonical": "https://lefttosolve.com/p/Erdos352.erdos_352",
-              "desc": "Is there some c > 0 such that every measurable A \u2286\u211d^2 of measure \u2265c contains the vertices of a triangle of area 1?",
-              "skip": true,
-              "ld": [
-                "{\"\\u0040context\": \"https://schema.org\", \"\\u0040graph\": [{\"\\u0040type\": \"Breadcru"
-              ]
-            },
-            "brief_1280": {
-              "status": 200,
-              "title": "",
-              "h1": "",
-              "sw": 1280,
-              "iw": 1280,
-              "rows": 0,
-              "katex": 0,
-              "math": 0,
-              "canonical": "",
-              "desc": "",
-              "skip": false,
-              "ld": []
-            }
-          },
-          "search": {
-            "home_390": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
-            },
-            "programs_390": {
-              "before": 30,
-              "after": 0,
-              "hasTwin": true
-            },
-            "home_1280": {
-              "before": 30,
-              "after": 30,
-              "hasTwin": true
-            },
-            "programs_1280": {
-              "before": 30,
-              "after": 0,
-              "hasTwin": true
-            },
-            "api": {
-              "loadMs": 1130.699999999255,
-              "result": {
-                "total": 46123,
-                "ms": 39
-              },
-              "rows": 30,
-              "total": {
-                "documents": 62827
-              }
-            },
-            "ui": {
-              "rows": 30,
-              "count": "171 results for \u201ctwin primes\u201d"
-            }
-          },
-          "errors": [
-            {
-              "width": 390,
-              "errors": []
-            },
-            {
-              "width": 1280,
-              "errors": []
-            }
-          ]
+          }
         }
       }
     },
     "axe": {
-      "upstream": {
-        "home": [],
-        "problem": [
-          {
-            "id": "scrollable-region-focusable",
-            "impact": "serious",
-            "nodes": 1,
-            "targets": [
-              ".panel:nth-child(4) > pre"
-            ]
-          }
-        ],
-        "program": []
-      },
       "faithful": {
         "home": [],
         "problem": [],
@@ -1095,140 +3416,74 @@
         "problem": [],
         "program": []
       }
-    },
-    "samples": {
-      "samples": [
-        "Erdos352.erdos_352",
-        "ComplexityTheory.P_ne_NP",
-        "mo-21003",
-        "oeis-a000001",
-        "wp-hodge-conjecture",
-        "opg-5-flow-conjecture",
-        "Erdos161.erdos_161.parts.ii",
-        "wp-baum-connes-conjecture",
-        "ComplexityTheory.P_subset_BPP"
-      ],
-      "parity": {
-        "Erdos352.erdos_352": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
+    }
+  },
+  "clean_equivalence": {
+    "combined": {
+      "faithful_sha256": "5cada43af56ecb76d916fc5b1e814cb27c932e65f6bcdeca1a24df67fe9e174d",
+      "agent_sha256": "016470400bec5f32cadb6d93a62299bf79faf9e0b41e6502d29381df30f80c5c",
+      "result": "incremental output tree hash equals independent clean --full + nift build --all output"
+    }
+  },
+  "metadata_footprint": {
+    "note": "Nift build metadata (nift_build_bytes) and total .nift bytes are from modes-bench.json. prepare-state and tracked sizes are measured on the final clones; the raw modes helper reported 0 for file paths.",
+    "prepare_state_bytes": 23072530,
+    "tracked_bytes": 8767984,
+    "by_implementation": {
+      "faithful": {
+        "modified": {
+          "nift_total_bytes": 45474732,
+          "nift_build_bytes": 13633848,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         },
-        "ComplexityTheory.P_ne_NP": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
+        "hash": {
+          "nift_total_bytes": 93672928,
+          "nift_build_bytes": 60549670,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         },
-        "mo-21003": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "oeis-a000001": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "wp-hodge-conjecture": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "opg-5-flow-conjecture": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "Erdos161.erdos_161.parts.ii": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "wp-baum-connes-conjecture": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
-        },
-        "ComplexityTheory.P_subset_BPP": {
-          "equal_to_upstream": {
-            "upstream": true,
-            "faithful": true,
-            "agent": true
-          }
+        "hybrid": {
+          "nift_total_bytes": 93672930,
+          "nift_build_bytes": 60549670,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         }
       },
-      "links": {
-        "upstream": {
-          "checked": 80,
-          "broken": []
+      "agent": {
+        "modified": {
+          "nift_total_bytes": 45474877,
+          "nift_build_bytes": 13633848,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         },
-        "faithful": {
-          "checked": 80,
-          "broken": []
+        "hash": {
+          "nift_total_bytes": 93673059,
+          "nift_build_bytes": 60549663,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         },
-        "agent": {
-          "checked": 80,
-          "broken": []
+        "hybrid": {
+          "nift_total_bytes": 93673061,
+          "nift_build_bytes": 60549663,
+          "prepare_state_bytes": 23072530,
+          "tracked_bytes": 8767984
         }
       }
     }
   },
-  "footprint": {
-    "upstream": {
-      "repo_bytes": "8.7G total, including proofs 5.0G, reductions 792M, statements 256M; app 1.9M; components 252K; lib 2.2M; scripts 228K; worker 36K; data 232M (data/gen 171M); public 6.3M; node_modules 861M; dist 20K / 3 files / 0 HTML; tracked files 177862; deps 8 runtime + 11 dev; route pages 56 + handlers 55; source lines 41857; npm ci 17.23s/609228 KiB Rss/861M modules",
-      "deploy": "Cloudflare Worker + D1 + KV + Supabase + 8.7G Git checkout (or source deployment); Node 24.22.0 build"
+  "hosts": {
+    "primary": {
+      "id": 114558009,
+      "type": "g6-dedicated-4",
+      "region": "ap-southeast",
+      "role": "modes, publication, search, verification, clean equivalence"
     },
-    "faithful": {
-      "tracked_files": 140,
-      "tracked_bytes": 3133239,
-      "source_lines": 1887,
-      "public_bytes": 753391853,
-      "public_files": 125816,
-      "content_bytes": 379586019,
-      "content_files": 62862,
-      "search_raw_bytes": 23888765,
-      "search_gzip_bytes": 8105187,
-      "assets_bytes": 3043950,
-      "nift_metadata_bytes": 22402202,
-      "deps": "0 npm dependencies; vendored KaTeX + MiniSearch + upstream fonts/images; Nift v4.20.0 binary 11,327,624 bytes; Python 3.12 stdlib prep",
-      "deploy": "nginx static files; 753 MB output / 125,816 files"
-    },
-    "agent": {
-      "tracked_files": 84,
-      "tracked_bytes": 1484352,
-      "source_lines": 765,
-      "public_bytes": 710554349,
-      "public_files": 125760,
-      "content_bytes": 404422999,
-      "content_files": 62862,
-      "search_raw_bytes": 19591966,
-      "search_gzip_bytes": 6480651,
-      "assets_bytes": 1396027,
-      "nift_metadata_bytes": 22402202,
-      "deps": "0 npm dependencies; vendored KaTeX only; no web fonts/MiniSearch; Nift v4.20.0 binary + Python 3.12 stdlib prep",
-      "deploy": "nginx static files; 710 MB output / 125,760 files"
+    "portability": {
+      "id": 114562637,
+      "type": "g6-dedicated-4",
+      "region": "ap-southeast",
+      "role": "cross-machine cache portability"
     }
-  },
-  "cgroup": {
-    "upstream_bytes": 2171555840,
-    "faithful_bytes": 1890414592,
-    "agent_bytes": 1849933824,
-    "note": "systemd-run scope memory.peak for representative warm full build; includes charged file cache"
   }
 }

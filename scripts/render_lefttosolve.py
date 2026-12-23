@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Render the LeftToSolve campaign report from its compact published summary.
+"""Render the LeftToSolve production-readiness report from its compact summary.
 
-Canonical raw evidence lives in nift-experiments/lab-evidence at the commit
-recorded in content/sites/lefttosolve/published.json. Running this script only
-writes content/sites/lefttosolve/index.html; it performs no network, benchmark
-or deployment work.
+Raw evidence lives in nift-experiments/lab-evidence at the commits recorded in
+content/sites/lefttosolve/published.json. This script only writes
+content/sites/lefttosolve/index.html; it performs no network or benchmark work.
 """
 from pathlib import Path
 import html, json, statistics
@@ -13,19 +12,22 @@ R = Path(__file__).resolve().parents[1]
 D = R / 'content/sites/lefttosolve'
 pub = json.loads((D / 'published.json').read_text())
 d = json.loads((D / 'results.json').read_text())
-E = pub['evidence']
-EV_URL = f"https://github.com/nift-experiments/lab-evidence/tree/{E['commit']}/{E['path']}"
-UP = d['upstream']
-M = pub['measured_commits']
+E = pub['evidence']; EV_URL = f"https://github.com/nift-experiments/lab-evidence/tree/{E['commit']}/{E['path']}"
+BASE = d['baseline']; BASE_URL = f"https://github.com/nift-experiments/lab-evidence/tree/{BASE['evidence_commit']}/{BASE['evidence_path']}"
+M = pub['measured_commits']; UP = d['upstream']
 
-def esc(v):
-    return html.escape(str(v), quote=True)
+def esc(v): return html.escape(str(v), quote=True)
+def med(xs): return statistics.median(xs)
+def rng(xs, nd=2): return f"{min(xs):.{nd}f}–{max(xs):.{nd}f}"
+def mib(n): return f"{n/1048576:.2f} MiB"
+def ms(s): return f"{s*1000:,.0f} ms"
 
-def med(xs):
-    return statistics.median(xs)
-
-def rng(xs, nd=2):
-    return f"{min(xs):.{nd}f}–{max(xs):.{nd}f}"
+def table(caption, head, rows):
+    s = f'<div class="table-scroll" tabindex="0" role="region" aria-label="{esc(caption)}"><table><caption>{esc(caption)}</caption><thead><tr>'
+    s += ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>'
+    for row in rows:
+        s += '<tr>' + ''.join((f'<th scope="row">{c}</th>' if i == 0 else f'<td>{c}</td>') for i, c in enumerate(row)) + '</tr>'
+    return s + '</tbody></table></div>'
 
 def chart(title, sub, rows, maxv, unit='', nd=1):
     s = f'<figure class="chart"><h3>{esc(title)}</h3><p class="chart-sub">{esc(sub)}</p>'
@@ -36,292 +38,319 @@ def chart(title, sub, rows, maxv, unit='', nd=1):
               f'<div class="chart-val">{value:,.{nd}f}{unit}</div></div>')
     return s + '</figure>'
 
-def table(caption, head, rows):
-    s = f'<div class="table-scroll" tabindex="0" role="region" aria-label="{esc(caption)}"><table><caption>{esc(caption)}</caption><thead><tr>'
-    s += ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>'
-    for row in rows:
-        s += '<tr>' + ''.join((f'<th scope="row">{c}</th>' if i == 0 else f'<td>{c}</td>') for i, c in enumerate(row)) + '</tr>'
-    return s + '</tbody></table></div>'
+def stacked(title, sub, rows, maxv, unit='s'):
+    # rows: (label, prep, gen, total, cls, note)
+    s = f'<figure class="stack-chart"><h3>{esc(title)}</h3><p class="chart-sub">{esc(sub)}</p>'
+    for label, prep, gen, total, cls, note in rows:
+        p = prep / maxv * 100; g = gen / maxv * 100
+        s += (f'<div class="stack-row"><div class="stack-label">{esc(label)}</div>'
+              f'<div class="stack-track" aria-hidden="true">'
+              f'<i class="stack-prep" style="width:{p:.3f}%"></i><i class="stack-gen" style="width:{g:.3f}%"></i></div>'
+              f'<div class="stack-val">{total:,.2f} {unit}</div></div>')
+        if note: s += f'<p class="chart-note" style="margin:-.3rem 0 .4rem">{note}</p>'
+    s += '<div class="legend"><span><i class="stack-prep"></i>Preparation / compatibility stage</span><span><i class="stack-gen"></i>Nift generation</span><span><i class="stack-up"></i>Upstream application build</span></div></figure>'
+    return s
 
-u = d['build']['upstream']; f = d['build']['faithful']; a = d['build']['agent']
-up_fresh_med = u['fresh_median']; f_total = f['total_median']; a_total = a['total_median']
-sv = d['serving']; se = d['search']; ver = d['verification']
+# Baseline values
+bu = BASE['build']['upstream']; bf = BASE['build']['faithful']; ba = BASE['build']['agent']
+up_fresh = med(bu['fresh_wall_s']); up_warm = med(bu['warm_wall_s'])
+f_prep = med([x['prep_s'] for x in bf['fresh']]); f_build = med([x['build_s'] for x in bf['fresh']]); f_total = med([x['total_s'] for x in bf['fresh']])
+a_prep = med([x['prep_s'] for x in ba['fresh']]); a_build = med([x['build_s'] for x in ba['fresh']]); a_total = med([x['total_s'] for x in ba['fresh']])
+f_warm = med([x['wall_s'] for x in bf['warm']]); a_warm = med([x['wall_s'] for x in ba['warm']])
+bsv = BASE['serving']; bse = BASE['search']; bver = BASE['verification']
+modes = d['modes']; pubd = d['publication']; port = d['portability']; srch = d['search']; ver = d['verification']
 
-# Hero SVG: graph-lattice / prime constellation motif with two inheritance markers.
-hero_svg = '''<svg viewBox="0 0 620 470" role="img" aria-label="Mathematical graph lattice with two static inheritance bars and route count 62,827">
+# Hero SVG: deliberately separated rows; no text sits on a bar.
+hero_svg = '''<svg viewBox="0 0 620 540" role="img" aria-label="Mathematical graph lattice, 62,827 problems, and separated throughput bars for upstream cache-hit and Nift static serving">
 <defs>
   <linearGradient id="lts-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12213a"/><stop offset="1" stop-color="#060c16"/></linearGradient>
   <pattern id="lts-grid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" fill="none" stroke="#e0aa47" stroke-width=".5" opacity=".16"/></pattern>
   <radialGradient id="lts-glow"><stop offset="0" stop-color="#e0aa47" stop-opacity=".28"/><stop offset="1" stop-color="#e0aa47" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="620" height="470" fill="url(#lts-bg)"/><rect width="620" height="470" fill="url(#lts-grid)"/>
-<circle cx="410" cy="180" r="170" fill="url(#lts-glow)"/>
+<rect width="620" height="540" fill="url(#lts-bg)"/><rect width="620" height="540" fill="url(#lts-grid)"/>
+<circle cx="410" cy="175" r="165" fill="url(#lts-glow)"/>
 <g fill="none" stroke="#65b8ae" stroke-width="1" opacity=".5">
-  <path d="M72 292L145 212L218 254L285 164L354 226L430 152L486 205L548 143"/>
-  <path d="M145 212L170 120L285 164L310 86L430 152L466 92M218 254L246 328L354 226L396 308L486 205M72 292L122 352L246 328"/>
+  <path d="M72 280L145 200L218 242L285 152L354 214L430 140L486 193L548 131"/>
+  <path d="M145 200L170 108L285 152L310 74L430 140L466 80M218 242L246 316L354 214L396 296L486 193M72 280L122 340L246 316"/>
 </g>
 <g stroke="#e0aa47" stroke-width="1.1" opacity=".62">
-  <path d="M145 212L285 164L430 152L548 143M218 254L354 226L486 205M170 120L310 86L466 92"/>
+  <path d="M145 200L285 152L430 140L548 131M218 242L354 214L486 193M170 108L310 74L466 80"/>
 </g>
-<g fill="#fbf7ec"><circle cx="72" cy="292" r="4"/><circle cx="145" cy="212" r="5"/><circle cx="218" cy="254" r="4"/><circle cx="285" cy="164" r="6" fill="#e0aa47"/><circle cx="354" cy="226" r="4"/><circle cx="430" cy="152" r="6" fill="#e46f51"/><circle cx="486" cy="205" r="4"/><circle cx="548" cy="143" r="5" fill="#65b8ae"/><circle cx="170" cy="120" r="3"/><circle cx="310" cy="86" r="4" fill="#65b8ae"/><circle cx="466" cy="92" r="3"/><circle cx="246" cy="328" r="3"/><circle cx="396" cy="308" r="4" fill="#e0aa47"/><circle cx="122" cy="352" r="3"/></g>
-<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#a9b6c8" font-size="10" letter-spacing="1.3">
-  <text x="32" y="40">OPEN-MATH-AGENTS / PINNED 4996fd5</text>
-  <text x="32" y="442">FIG. 1 — ONE CORPUS, TWO STATIC INHERITANCES</text>
+<g fill="#fbf7ec"><circle cx="72" cy="280" r="4"/><circle cx="145" cy="200" r="5"/><circle cx="218" cy="242" r="4"/><circle cx="285" cy="152" r="6" fill="#e0aa47"/><circle cx="354" cy="214" r="4"/><circle cx="430" cy="140" r="6" fill="#e46f51"/><circle cx="486" cy="193" r="4"/><circle cx="548" cy="131" r="5" fill="#65b8ae"/><circle cx="170" cy="108" r="3"/><circle cx="310" cy="74" r="4" fill="#65b8ae"/><circle cx="466" cy="80" r="3"/><circle cx="246" cy="316" r="3"/><circle cx="396" cy="296" r="4" fill="#e0aa47"/><circle cx="122" cy="340" r="3"/></g>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#a9b6c8" font-size="10" letter-spacing="1.2">
+  <text x="32" y="38">OPEN-MATH-AGENTS / PINNED 4996fd5</text>
+  <text x="32" y="510">FIG. 1 — ONE CORPUS, TWO STATIC INHERITANCES</text>
 </g>
-<text x="32" y="92" font-family="Georgia,serif" font-style="italic" font-size="47" fill="#fbf7ec">62,827</text>
-<text x="213" y="92" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#e0aa47">problems</text>
-<text x="32" y="120" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1" fill="#a9b6c8">62,848 ROWS − 23 SOLVED OVERRIDES = 62,827 LISTED ROUTES</text>
-<g transform="translate(32 382)">
-  <text x="0" y="0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#a9b6c8">UPSTREAM CACHE-HIT</text>
-  <rect x="0" y="10" width="188" height="6" rx="3" fill="#e46f51"/><text x="198" y="17" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#e46f51">387 rps</text>
-  <text x="0" y="42" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#a9b6c8">NIFT STATIC / NGINX</text>
-  <rect x="0" y="52" width="552" height="6" rx="3" fill="#e0aa47"/><text x="0" y="76" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#e0aa47">FAITHFUL 8,356 · AGENT 8,192 rps · 20 CONNECTIONS, 10 s</text>
+<text x="32" y="88" font-family="Georgia,serif" font-style="italic" font-size="47" fill="#fbf7ec">62,827</text>
+<text x="213" y="88" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#e0aa47">problems</text>
+<text x="32" y="114" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" letter-spacing=".8" fill="#a9b6c8">62,848 ROWS − 23 SOLVED OVERRIDES = 62,827 LISTED ROUTES</text>
+<g transform="translate(32 366)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+  <text x="0" y="0" font-size="10" letter-spacing=".8" fill="#a9b6c8">UPSTREAM CACHE-HIT</text>
+  <rect x="0" y="10" width="188" height="7" rx="3" fill="#e46f51"/><text x="200" y="18" font-size="10" fill="#e46f51">387 rps</text>
+  <text x="0" y="48" font-size="10" letter-spacing=".8" fill="#a9b6c8">NIFT STATIC / NGINX</text>
+  <rect x="0" y="58" width="552" height="7" rx="3" fill="#e0aa47"/>
+  <text x="0" y="84" font-size="9.5" letter-spacing=".5" fill="#e0aa47">FAITHFUL 8,356 · AGENT 8,192 rps · 20 CONNECTIONS, 10 s</text>
 </g>
 </svg>'''
 
 parts = []
 parts.append(f'''<header class="mast wrap">
   <a class="brand" href="@path('sites/lefttosolve/')"><i aria-hidden="true">∑</i><span>Nift Labs</span> · LeftToSolve</a>
-  <nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#scope">Scope</a><a href="#architecture">Architecture</a><a href="#build">Build</a><a href="#serving">Serving</a><a href="#search">Search</a><a href="#verification">Verification</a><a href="#recommendation">Verdict</a><a href="#evidence">Evidence</a></nav>
+  <nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#baseline">Baseline</a><a href="#modes">Modes</a><a href="#incremental">Incremental</a><a href="#build">Build</a><a href="#serving">Serving</a><a href="#search">Search</a><a href="#production">Production</a><a href="#verification">Verification</a><a href="#verdict">Verdict</a><a href="#evidence">Evidence</a></nav>
   <a class="back" href="@path('sites/')">All experiments →</a>
 </header>
 <main id="main">
 <section class="hero wrap">
   <div>
-    <p class="eyebrow">Independent migration campaign · 23 December 2026 · Nift v4.20.0</p>
-    <h1>62,827 problems,<br><em>published twice</em>.</h1>
-    <p class="lede">A fresh second LeftToSolve campaign, rebuilt from the 23 December upstream revision on one dedicated Sydney host: a faithful static inheritance and an agent-optimised one, both carrying the complete listed catalogue, its briefs and programme pages.</p>
-    <p>Every listed problem gets a static page and brief. Nift warm full builds settle around <strong>9.6–10.0 s</strong>, no-op incremental checks around <strong>0.15–0.16 s</strong> and single-page edits around <strong>0.23–0.25 s</strong>. nginx serves the problem pages at <strong>8,192–8,356 rps</strong> versus <strong>387 rps</strong> from a warm local upstream Worker cache in the same test. The agent migration prepares the corpus in parallel, ships a 711 MB output and cuts browser search heap to <strong>79 MB</strong> from the faithful migration’s <strong>246 MB</strong>.</p>
-    <p><strong>But this is a catalogue migration, not a clone of the whole platform.</strong> Upstream desk leases, accounts, proof verdicts, credits, proposals and submissions remain upstream services. Read the scope and comparability notes before reusing a number.</p>
+    <p class="eyebrow">Production-readiness campaign · 23 December 2026 · Nift v4.20.0</p>
+    <h1>62,827 problems,<br><em>ready to publish</em>.</h1>
+    <p class="lede">A second LeftToSolve campaign on the same pinned catalogue: genuinely incremental data preparation, measured modified/hash/hybrid modes, cross-machine cache portability, end-to-end publication timings, lighter browser search and a concrete production integration plan.</p>
+    <p>The static catalogue is now practical to keep current. A no-change end-to-end check takes about <strong>12.8 s</strong>; changing one problem, ten problems, solving one, adding one or removing one takes about <strong>13–14 s</strong> including preparation, search update and Nift generation. That compares with roughly <strong>94 s faithful / 52 s agent</strong> for the original full fresh pipeline. Nift-only incremental builds remain <strong>0.15–0.18 s</strong> no-op and <strong>0.20–0.21 s</strong> for one or ten page edits in the fastest mode.</p>
+    <p><strong>Scope stays honest:</strong> this is the public mathematical catalogue and agent briefs. Accounts, desk leases, proof submissions, verdicts, credits, reviews, proposals and live community services remain upstream. The production plan keeps the existing Worker authoritative and uses Nift for the static catalogue.</p>
     <p class="actions"><a class="button" href="#summary">Read the findings</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve/tree/{M['faithful']}">Faithful repository ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve-agent/tree/{M['agent']}">Agent repository ↗</a></p>
   </div>
   <figure class="plate">{hero_svg}<figcaption class="plate-caption"><span>Fig. 1 · Catalogue graph, not a measured prime constellation</span><span>62,827 × 2 static routes</span></figcaption></figure>
 </section>
 <nav class="section-nav wrap" aria-label="Contents">
-  <a href="#summary">01 Summary</a><a href="#scope">02 Provenance</a><a href="#inventory">03 Inventory</a><a href="#architecture">04 Architecture</a><a href="#build">05 Build</a><a href="#incremental">06 Incremental</a><a href="#serving">07 Serving</a><a href="#search">08 Search</a><a href="#memory">09 Memory</a><a href="#verification">10 Verification</a><a href="#recommendation">11 Verdict</a><a href="#limits">12 Limits</a><a href="#evidence">13 Evidence</a>
+  <a href="#summary">01 Summary</a><a href="#baseline">02 Baseline</a><a href="#modes">03 Modes</a><a href="#incremental">04 Incremental prep</a><a href="#build">05 Build charts</a><a href="#serving">06 Serving</a><a href="#search">07 Search</a><a href="#production">08 Production</a><a href="#verification">09 Verification</a><a href="#verdict">10 Verdict</a><a href="#limits">11 Limits</a><a href="#evidence">12 Evidence</a>
 </nav>''')
 
 parts.append(f'''<section class="chapter wrap" id="summary">
   <p class="eyebrow">01 · Executive summary</p>
-  <h2>The static catalogue moves cleanly. The community platform stays upstream.</h2>
-  <p class="intro">Two independent implementations of the same pinned corpus pass route and content checks with zero missing or extra routes. Faithful keeps the upstream visual language, fonts, KaTeX and MiniSearch; agent keeps KaTeX but replaces the presentation and search layer with compact vanilla assets and parallel preparation. Neither changes Nift core.</p>
+  <h2>The missing piece was the data update path. It now works incrementally.</h2>
+  <p class="intro">The previous campaign proved static generation and serving. This one makes preparation incremental, measures the three Nift incremental modes and tests cache portability across checkout paths and a second Linode. The result is a credible production pilot, not a claim that the whole community platform has been replaced.</p>
   <div class="grid3">
-    <article class="card"><p class="eyebrow">Fresh pipeline · prep + full build</p><p class="metric">{up_fresh_med:.2f} s → {f_total:.1f} / {a_total:.1f} s</p><p>Upstream <code>build:vinext</code> median versus faithful and agent complete static pipeline. Nift’s build phase alone is <strong>{u_med_build if False else '10.5–11.1 s'}</strong>; the remaining gap is mostly Python preparation. Upstream does not prerender the 62,827 pages, so this is not equal output work.</p></article>
-    <article class="card"><p class="eyebrow">Serving · warm local upstream cache</p><p class="metric">387 → 8,356 rps</p><p>20 keep-alive connections, 10 s per sample, median of three: faithful problem page <strong>8,356 rps</strong> (p50 2.17 ms), agent <strong>8,192 rps</strong> (p50 2.28 ms). Upstream used a local Vite/Wrangler preview Worker cache HIT, not Cloudflare edge.</p></article>
-    <article class="card"><p class="eyebrow">Browser search · Loaded index</p><p class="metric">246 → 79 MB heap</p><p>Agent dominates readiness (<strong>1.08 s</strong> vs <strong>6.29 s</strong>) and heap (<strong>78.8 MB</strong> vs <strong>245.8 MB</strong>). Its index is 19.6 MB versus 23.9 MB raw. Result counts differ from faithful and upstream FTS; this is a different search implementation, not identical relevance.</p></article>
+    <article class="card"><p class="eyebrow">End-to-end catalogue update</p><p class="metric">~12.8–13.9 s</p><p>Preparation + Nift generation for no change, one/ten changed problems, solved, added and removed records. Search update is ~0.6–1.1 s of that; Nift generation is ~0.15–0.66 s. Full fresh pipeline baseline: <strong>93.99 s faithful / 52.29 s agent</strong>.</p></article>
+    <article class="card"><p class="eyebrow">Incremental mode decision</p><p class="metric">modified stays default</p><p>Modified is fastest: warm full <strong>9.57 / 9.86 s</strong>, no-op <strong>0.17 / 0.17 s</strong>, shared template <strong>10.48 / 10.87 s</strong>. Hash and hybrid cost ~3.3–3.5 s no-op and ~16.7–17.3 s warm full, with ~60.5 MB Nift metadata versus 13.6 MB. Hybrid is not preferred.</p></article>
+    <article class="card"><p class="eyebrow">Search on the page</p><p class="metric">index loads on demand</p><p>Initial home page no longer downloads the search index: <strong>0.72 / 0.57 s</strong> load, <strong>2.2 / 2.1 MiB</strong> heap, zero search-data requests. On first search interaction: <strong>7.28 s / 0.77 s</strong> ready, active heap <strong>221.6 / 78.5 MiB</strong>. Faithful active heap is ~10% below the previous 245.8 MiB.</p></article>
   </div>
-  <div class="pill-row"><span class="pill pass">Routes exact: bad_checked 0</span><span class="pill pass">9/9 statement samples match</span><span class="pill pass">80 links checked · 0 broken</span><span class="pill pass">axe-core: 0 migration violations</span><span class="pill warnp">Dynamic services excluded</span><span class="pill warnp">Search counts differ</span></div>
-  <div class="upstream-box"><p><strong>Our maintenance verdict.</strong> If the deliverable is the public problem catalogue, either Nift migration is viable; we would maintain the <strong>agent migration</strong> for faster preparation, smaller output and much lower client search memory, or the <strong>faithful migration</strong> where visual and interaction continuity with upstream matters more. Neither replaces upstream for accounts, desk reservations, proof verification, credits, proposals or submissions.</p></div>
+  <div class="pill-row"><span class="pill pass">62,827 routes + briefs exact</span><span class="pill pass">55,685 Lean targets checked</span><span class="pill pass">Incremental = clean output</span><span class="pill pass">axe-core: 0 violations</span><span class="pill warnp">Dynamic platform remains upstream</span><span class="pill warnp">Production routing not implemented</span></div>
+  <div class="upstream-box"><p><strong>Production-readiness verdict.</strong> Ready for a staged pilot with LeftToSolve: Nift can own the static catalogue and briefs, while the existing Worker keeps authentication, desk, submissions, verdicts, credits and live status. The integration plan is documented in <code>PRODUCTION.md</code>; it has not been deployed into their infrastructure. The biggest remaining external checks are Worker/static routing, live-status overlay and Cloudflare/R2 file-count and caching economics.</p></div>
 </section>''')
 
-parts.append(f'''<section class="chapter wrap" id="scope">
-  <p class="eyebrow">02 · Provenance and scope</p>
-  <h2>A frozen corpus, a precise boundary</h2>
-  <p class="intro">Pinned upstream: <code>lefttosolve2/open-math-agents</code> at <code>{esc(UP['upstream_commit'])}</code> (23 Dec 2026 01:56 UTC), read-only. The generated corpus was not vendored or modified. Both new repositories pin the same upstream revision and link back for dynamic functionality.</p>
-  <div class="columns">
-    <article class="card"><span class="tag">Included</span><h3>Public mathematical catalogue</h3><p>Every listed problem page, agent brief, source programme page, home and programme indexes, sitemaps, robots, KaTeX rendering, statement/Lean/source metadata, JSON-LD and canonical metadata. Static search/filter/sort over the pinned catalogue.</p><ul class="clean"><li>62,848 catalogue rows; 23 solved overrides → <strong>62,827</strong> listed problems.</li><li>46,123 open, 9,480 known, 7,142 unformalized, 82 warmup; 33 source programmes.</li><li>61,637 problem statements and 55,685 Lean declarations available in the frozen data.</li></ul></article>
-    <article class="card"><span class="tag b">Deliberately not reimplemented</span><h3>Dynamic community platform</h3><p>Desk leases, authentication/accounts, proof verdict and credit workflows, reviews/comments, proposals, submissions, live/solved/research maps, news, papers, letters, biology/physics/challenges and other per-problem dynamic sections. These remain upstream surfaces; the static migrations do not pretend to be a full application replacement.</p><ul class="clean"><li>No user-generated state, no server-side search index, no D1/KV/Supabase equivalent.</li><li>No regression suite for upstream account, submission or proof workflows was claimed.</li><li>Independent experiment; no LeftToSolve or upstream endorsement.</li></ul></article>
+parts.append(f'''<section class="chapter wrap" id="baseline">
+  <p class="eyebrow">02 · Preserved v4.20 baseline</p>
+  <h2>What the first campaign established</h2>
+  <p class="intro">These measurements are retained unchanged from the 23 December baseline evidence bundle (<a href="{BASE_URL}">commit {BASE['evidence_commit'][:12]}</a>). They remain the reference for static generation, serving and the original Nift-only incremental timings.</p>
+  {table('Baseline v4.20.0 measurements (same dedicated 4-vCPU Sydney Linode)',
+    ['Measurement','Upstream','Faithful','Agent'],
+    [['Static problem pages generated','0','62,827','62,827'],
+     ['Static agent briefs generated','—','62,827','62,827'],
+     ['Fresh complete pipeline',f'{up_fresh:.2f} s*',f'{f_total:.2f} s',f'{a_total:.2f} s'],
+     ['Warm full build',f'{up_warm:.2f} s*',f'{f_warm:.2f} s',f'{a_warm:.2f} s'],
+     ['Incremental no-op','—',ms(med(bf['incremental']['noop']['wall_s'])),ms(med(ba['incremental']['noop']['wall_s']))],
+     ['Single-page rebuild','—',ms(med(bf['incremental']['single']['wall_s'])),ms(med(ba['incremental']['single']['wall_s']))],
+     ['Ten-page rebuild','—',ms(med(bf['incremental']['ten']['wall_s'])),ms(med(ba['incremental']['ten']['wall_s']))],
+     ['Shared template rebuild','—',ms(med(bf['incremental']['shared_template']['wall_s'])),ms(med(ba['incremental']['shared_template']['wall_s']))],
+     ['Problem page requests/sec',f"{bsv['upstream_problem']['median_rps']:,.0f}",f"{bsv['faithful_problem']['median_rps']:,.0f}",f"{bsv['agent_problem']['median_rps']:,.0f}"],
+     ['Median request latency',f"{bsv['upstream_problem']['median_p50_ms']:.2f} ms",f"{bsv['faithful_problem']['median_p50_ms']:.2f} ms",f"{bsv['agent_problem']['median_p50_ms']:.2f} ms"],
+     ['P99 request latency',f"{bsv['upstream_problem']['median_p99_ms']:.2f} ms",f"{bsv['faithful_problem']['median_p99_ms']:.2f} ms",f"{bsv['agent_problem']['median_p99_ms']:.2f} ms"]])}
+  <p class="chart-note">*Upstream builds the application rather than prerendering the catalogue. Serving uses a warm local upstream Worker cache, not Cloudflare's edge. The original serving and search measurements were not rerun in this campaign; they are preserved here as historical baseline.</p>
+  <p>The baseline also established exact route/content coverage, 9/9 sample statement parity, zero migration axe violations and the 59.5% authored-line reduction of the agent implementation (765 vs 1,887 lines).</p>
+</section>''')
+
+# Modes table
+mode_rows=[]
+for label in ['faithful','agent']:
+    for mode in ['modified','hash','hybrid']:
+        m=modes[label][mode]
+        mode_rows.append([f'{label} · {mode}',f"{m['fresh_s'][0]:.2f} s",f"{m['warm_median_s']:.2f} s",f"{m['noop_median_s']:.3f} s",f"{m['single_median_s']:.3f} s",f"{m['ten_median_s']:.3f} s",f"{m['shared_median_s']:.2f} s",mib(m['metadata_nift_build_bytes'])])
+parts.append(f'''<section class="chapter wrap" id="modes">
+  <p class="eyebrow">03 · Incremental modes and portability</p>
+  <h2>Hybrid is correct, but it is not the performance balance we hoped for</h2>
+  <p class="intro">Both migrations were benchmarked in modified, hash and hybrid modes on the same host. Every mode produced output identical to the initial reference build. The performance difference is large and consistent: hash and hybrid hash/check per-consumer dependency state, while modified uses timestamps.</p>
+  {table('Nift-only build timings by incremental mode (medians; fresh is one observation)',
+    ['Implementation / mode','Fresh full','Warm full','No-op','Single edit','Ten edits','Shared template','Nift build metadata'],
+    mode_rows)}
+  <div class="two">
+    <article class="card"><h3>Why modified wins locally</h3><p>Modified keeps Nift build metadata at <strong>13.6 MB</strong> and checks are sub-second. Hash and hybrid grow metadata to <strong>60.5 MB</strong> (about 4.4×) and add ~3.3 s to every no-op build, ~7 s to warm full builds and ~13 s to shared-template rebuilds. Hybrid does not recover modified's speed.</p></article>
+    <article class="card"><h3>When hash is useful</h3><p>Hash mode is the portable choice when file timestamps cannot be trusted across machines or restores. It produced a no-op with identical output after mtimes were shifted, while modified and hybrid correctly rebuilt. Hybrid also rebuilt on shifted mtimes, so it offers neither hash's timestamp resilience nor modified's speed.</p></article>
   </div>
-  <div class="note warn"><strong>Prior v1 campaign retained.</strong> The earlier LeftToSolve migration cohort was archived before this campaign in <a href="https://github.com/nift-experiments/lab-evidence/tree/bb8026d5/sites/lefttosolve/historical-v1">lab-evidence historical-v1</a>, with old repository bundles and timings preserved. This is a fresh second campaign on the current upstream revision, not a rewrite or silent replacement of those results. Old GitHub repos were archived/renamed because the token lacked repository deletion permission; the new repos use the original names.</div>
+  {table('Cache portability: checkout path and second Linode (all output hashes matched the reference)',
+    ['Implementation / mode','Path, preserved mtimes','Path, shifted mtimes','Second Linode, preserved mtimes','Second Linode, shifted mtimes'],
+    [[f'{label} · {mode}',
+      ('reused' if not port[label][mode]['path_preserved_mtime']['rebuilt'] else 'rebuilt')+f" ({port[label][mode]['path_preserved_mtime']['wall_s']:.2f} s)",
+      ('reused' if not port[label][mode]['path_shifted_mtime']['rebuilt'] else 'rebuilt')+f" ({port[label][mode]['path_shifted_mtime']['wall_s']:.2f} s)",
+      ('reused' if not port[label][mode]['host_preserved_mtime']['rebuilt'] else 'rebuilt')+f" ({port[label][mode]['host_preserved_mtime']['wall_s']:.2f} s)",
+      ('reused' if not port[label][mode]['host_shifted_mtime']['rebuilt'] else 'rebuilt')+f" ({port[label][mode]['host_shifted_mtime']['wall_s']:.2f} s)"] for label in ['faithful','agent'] for mode in ['modified','hash','hybrid']])}
+  <p class="chart-note">Portability timings are single observations on copied checkouts and vary with cold storage/page cache; the correctness result is the key: every run's output hash matched the reference. Cross-machine tests used a second dedicated Sydney Linode (ID 114562637) with the same Nift v4.20.0 binary.</p>
+  <div class="note"><strong>Final committed configuration: modified mode in both repositories.</strong> The measured performance and correctness results do not justify making hybrid the default. Use hash mode explicitly when a CI/object-store cache must survive timestamp changes; keep modified for local and timestamp-preserving deployments.</div>
 </section>''')
 
-parts.append(f'''<section class="chapter wrap" id="inventory">
-  <p class="eyebrow">03 · Corpus and route inventory</p>
-  <h2>62,827 problem pages plus briefs and programmes</h2>
-  <p class="intro">Both migrations generate the same content inventory from the pinned <code>data/gen</code> files. Outputs are generated and gitignored; only authored templates, vendored assets, notices and preparation tooling are tracked.</p>
-  {table('Generated static route inventory (identical in both migrations)',
-    ['Surface','Count','Pattern / notes'],
-    [['Problem pages','62,827','<code>/p/&lt;id&gt;.html</code>'],
-     ['Agent briefs','62,827','<code>/p/&lt;id&gt;/agent.txt</code>'],
-     ['Programme pages','33','<code>/programs/&lt;source&gt;</code>'],
-     ['Entry and machine routes','home, programmes, search, sitemaps, robots','static discovery and brief surfaces'],
-     ['Route verification','bad_checked: 0','zero missing/extra pages, briefs or programme pages']])}
-  <div class="proof-grid">
-    <div><strong>125,816</strong><span>faithful public files</span></div>
-    <div><strong>125,760</strong><span>agent public files</span></div>
-    <div><strong>62,862</strong><span>generated content files per migration</span></div>
-    <div><strong>33</strong><span>source programmes</span></div>
-  </div>
-  <div class="note"><strong>Counts come from the pinned data, not the README.</strong> Upstream prose counts disagree with the generated catalogue. This report uses the 62,848 generated rows and 62,827 post-override routes actually verified in both migrations.</div>
-</section>''')
-
-parts.append(f'''<section class="chapter wrap" id="architecture">
-  <p class="eyebrow">04 · Architecture and implementations</p>
-  <h2>Same publish boundary, two inheritance choices</h2>
-  <p class="intro">Both migrations run a Python preparation step over the read-only upstream data, write tracked content and derived search/brief artefacts, then ask Nift v4.20.0 for a complete static build. Nift core is unchanged in this campaign.</p>
-  <div class="columns">
-    <article class="card"><span class="tag">Faithful — lefttosolve</span><h3>Preserve the upstream surface</h3><p>Retains upstream CSS, Newsreader/Inter/JetBrains Mono fonts, KaTeX and MiniSearch. Templates mirror upstream page structure; statement/Lean/source metadata and JSON-LD are preserved. Preparation is serial Python.</p><ul class="clean"><li>1,887 authored source lines; 140 tracked files; 3.13 MB tracked.</li><li>0 npm runtime dependencies (vendored KaTeX/MiniSearch/assets); Nift binary + Python stdlib prep.</li><li>Public output 753.4 MB / 125,816 files; assets 3.04 MB.</li></ul></article>
-    <article class="card"><span class="tag b">Agent — lefttosolve-agent</span><h3>Compact assets and parallel preparation</h3><p>Custom CSS and vanilla JavaScript, no web-font payload, no MiniSearch dependency, compact server-generated linear token search, and 4-worker Python preparation. KaTeX is retained for mathematics.</p><ul class="clean"><li>765 authored source lines; 84 tracked files; 1.48 MB tracked.</li><li>0 npm runtime dependencies (vendored KaTeX only); parallel prep.</li><li>Public output 710.6 MB / 125,760 files; assets 1.40 MB.</li></ul></article>
-  </div>
-  <p>Thus the agent migration is not merely a visual reskin: it changes preparation parallelism, client search structure and assets, while sharing the same route coverage and correct mathematical content. Both remain static nginx deployments with no runtime application server.</p>
-</section>''')
-
-parts.append(f'''<section class="chapter wrap" id="build">
-  <p class="eyebrow">05 · Build measurements</p>
-  <h2>Fast build phase, preparation-dominated full pipeline</h2>
-  <p class="intro">All build observations ran on the same 4-vCPU Linode. Upstream observations use <code>npm run build:vinext</code>; migration fresh observations use clean clones with three fresh and three warm-end-state runs. First fresh observations are retained below because cold-cache variability is real.</p>
-  {chart('Complete fresh pipeline wall time', 'Median & ranges in tables below; prep + Nift build for migrations, build:vinext for upstream. Not equal output work.', [('Upstream build:vinext',up_fresh_med,'up'),('Faithful prep + Nift',f_total,''),('Agent prep + Nift',a_total,'alt')], 115, ' s')}
-{table('Fresh pipeline timings (seconds) — all observations and median',
-  ['Implementation','Preparation observations','Build observations','Total observations','Median total'],
-  [['Upstream <code>build:vinext</code>','—','—',', '.join(f'{x:.3f}' for x in u['fresh_s']),f"{up_fresh_med:.3f}"],
-   ['Faithful',', '.join(f'{x:.3f}' for x in f['prep_s']),', '.join(f'{x:.3f}' for x in f['build_s']),', '.join(f'{x:.3f}' for x in f['total_s']),f"{f_total:.3f}"],
-   ['Agent',', '.join(f'{x:.3f}' for x in a['prep_s']),', '.join(f'{x:.3f}' for x in a['build_s']),', '.join(f'{x:.3f}' for x in a['total_s']),f"{a_total:.3f}"]])}
-  {table('Warm and recovery observations (seconds)',
-    ['Implementation','Warm observations','Median warm','Recovery rerun'],
-    [['Upstream',', '.join(f'{x:.3f}' for x in u['warm_s']),f"{u['warm_median']:.3f}",f"{u['recovery_s']:.3f} s"],
-     ['Faithful',', '.join(f'{x:.3f}' for x in f['warm_s']),f"{f['warm_median']:.3f}",f"{f['incremental']['recovery_s']:.3f} s"],
-     ['Agent',', '.join(f'{x:.3f}' for x in a['warm_s']),f"{a['warm_median']:.3f}",f"{a['incremental']['recovery_s']:.3f} s"]])}
-  <div class="note"><strong>Do not read this as “Nift builds 2–4× faster than upstream.”</strong> Upstream’s <code>build:vinext</code> produces an application build with zero static problem HTML; both Nift totals generate the entire 62,827-route catalogue plus briefs, search data and sitemaps. Nift’s own build phase is {rng(f['build_s'])} s faithful and {rng(a['build_s'])} s agent, while Python preparation dominates faithful’s pipeline. A fair upstream static-export comparison would need a different workload and was not measured.</div>
-  <p>Upstream install reference: <code>npm ci</code> took {UP.get('install_reference', {}).get('wall_s', 17.23) if isinstance(UP.get('install_reference'), dict) else '17.23'} s (first install), with 861 MB <code>node_modules</code>. Node 24.22.0, Python 3.12.3 and the Nift v4.20.0 binary were identical across migration runs.</p>
-</section>''')
-
+# Publication table
+pub_rows=[]
+for label in ['faithful','agent']:
+    for name,labeltxt in [('no_changes','No upstream data changes'),('one_changed_problem','One changed problem'),('ten_changed_problems','Ten changed problems'),('one_newly_solved','One newly solved problem'),('one_added_problem','One newly added problem'),('one_removed_problem','One removed problem'),('shared_template_change','Shared template change')]:
+        p=pubd[label][name]; c=p['counts'][0] if p['counts'] else {}
+        pub_rows.append([f'{label} · {labeltxt}',f"{p['prep_median_s']:.2f} s",f"{p['nift_median_s']:.2f} s",f"{p['total_median_s']:.2f} s",f"{p['search_median_s']:.2f} s",f"{c.get('changed',0)} / {c.get('added',0)} / {c.get('removed',0)}"])
+rec_f=pubd['faithful']['interrupted_build_recovery']; rec_a=pubd['agent']['interrupted_build_recovery']
 parts.append(f'''<section class="chapter wrap" id="incremental">
-  <p class="eyebrow">06 · Incremental work and recovery</p>
-  <h2>Small edits stay sub-second</h2>
-  <p class="intro">Nift <code>build</code> (without <code>--all</code>) uses tracked state and rebuilt only affected outputs in these scenarios. Values below are one or three observations on the live migration projects; no upstream per-edit comparison was collected.</p>
-  {chart('Incremental build wall time', 'Median of repeat observations: no-op (3), single edit (3), ten edits (3), shared template edit (3), missing record (1).', [('Faithful no-op',med(f['incremental']['noop_s']),''),('Agent no-op',med(a['incremental']['noop_s']),'alt'),('Faithful single edit',med(f['incremental']['single_s']),''),('Agent single edit',med(a['incremental']['single_s']),'alt'),('Faithful ten edits',med(f['incremental']['ten_s']),''),('Agent ten edits',med(a['incremental']['ten_s']),'alt'),('Faithful shared template',med(f['incremental']['shared_s']),''),('Agent shared template',med(a['incremental']['shared_s']),'alt')], 12, ' s')}
-  {table('Incremental and recovery observations',
-    ['Scenario','Faithful','Agent'],
-    [['No-op build (3 runs)',f"{rng(f['incremental']['noop_s'],3)} s",f"{rng(a['incremental']['noop_s'],3)} s"],
-     ['Single route textual edit (3 runs)',f"{rng(f['incremental']['single_s'],3)} s",f"{rng(a['incremental']['single_s'],3)} s"],
-     ['Ten route edits (3 runs)',f"{rng(f['incremental']['ten_s'],3)} s",f"{rng(a['incremental']['ten_s'],3)} s"],
-     ['Shared template edit (3 runs)',f"{rng(f['incremental']['shared_s'],3)} s",f"{rng(a['incremental']['shared_s'],3)} s"],
-     ['Removed record then build',f"{f['incremental']['missing_s']:.3f} s; output absent: {f['incremental']['missing_output_exists']}",f"{a['incremental']['missing_s']:.3f} s; output absent: {a['incremental']['missing_output_exists']}"],
-     ['Interrupted full build → rerun',f"{f['incremental']['recovery_s']:.3f} s; {f['incremental']['problem_pages']:,} pages",f"{a['incremental']['recovery_s']:.3f} s; {a['incremental']['problem_pages']:,} pages"]])}
-  <p>Single-page edits complete in roughly a quarter second; ten page edits retain nearly the same wall time because per-file work overlaps with fixed startup/planning. A shared template change correctly fans out to the whole catalogue and costs around 10.5 s, still far below a cold pipeline. Recovery reruns after a killed full build were ~27 s in this cohort, with all 62,827 problem pages restored and checked by the scenario harness. Recovery and shared-template observations are small-sample engineering checks, not distributions.</p>
-</section>''')
-
-uc = sv['upstream_problem']; fc = sv['faithful_problem']; ac = sv['agent_problem']; us = sv['upstream_search_api']; fh = sv['faithful_home']; ah = sv['agent_home']
-parts.append(f'''<section class="chapter wrap" id="serving">
-  <p class="eyebrow">07 · Static serving</p>
-  <h2>Static pages turn latency into housekeeping</h2>
-  <p class="intro">wrk used 20 persistent connections for 10 seconds, repeated three times per target on the same host. Upstream is a local preview serving a warm Wrangler Worker cache (cache HIT); migrations are nginx serving static files from disk. This is a controlled single-host comparison, not a Cloudflare edge benchmark.</p>
-  <div class="grid3">
-    <article class="card"><p class="eyebrow">Problem page</p><p class="metric">{uc['median_rps']:,.0f} → {fc['median_rps']:,.0f} rps</p><p>Upstream cache-hit median p50 <strong>{uc['median_p50_ms']:.1f} ms</strong>, p95 {uc['median_p95_ms']:.1f} ms. Faithful nginx p50 <strong>{fc['median_p50_ms']:.2f} ms</strong>, p95 {fc['median_p95_ms']:.2f} ms. Agent steady around {ac['median_rps']:,.0f} rps.</p></article>
-    <article class="card"><p class="eyebrow">Search / home</p><p class="metric">{us['median_rps']:,.0f} → 7,390 rps</p><p>Upstream search API median {us['median_rps']:,.0f} rps, p50 {us['median_p50_ms']:.1f} ms. Faithful home {fh['median_rps']:,.0f} rps, agent home {ah['median_rps']:,.0f} rps; p50 ≈2.4 ms.</p></article>
-    <article class="card"><p class="eyebrow">Errors in this test</p><p class="metric">0</p><p>No wrk errors and no non-2xx responses were recorded across the measured target samples. This exercises a warm cache/static path, not write operations, cold TLS, global edge distribution or bypass traffic.</p></article>
+  <p class="eyebrow">04 · Incremental data preparation and complete publication</p>
+  <h2>From “rebuild the world” to a ~13-second catalogue update</h2>
+  <p class="intro">Both <code>tools/prepare.py</code> implementations now fingerprint each problem record, compare against a deterministic preparation state, render only changed/missing pages and briefs, remove deleted/solved outputs, and write search, sitemap, programme and tracked files only when bytes change. Unchanged files keep their mtimes and bytes.</p>
+  <div class="two">
+    <article class="card"><h3>Record-level dependencies</h3><p>Each record fingerprint covers the complete problem payload (statement, Lean, title, kind, fields, difficulty, level, source, claim, etc.). A changed statement updates one page, one brief and search data. Deletions and solved-status changes remove both page and brief. Global dependencies are explicit: difficulty levels depend on the whole catalogue, so adding a problem changed 7 existing pages in this corpus; shared templates fan out through Nift.</p></article>
+    <article class="card"><h3>Deterministic and verified</h3><p>Incremental output was compared byte-for-byte with an independent clean build (<code>--full</code> plus <code>nift build --all</code>) for a combined scenario containing a statement edit, an added problem, a solved problem and a removed problem. Both migrations matched exactly. The manifest is deterministic (no wall-clock timestamp), and the preparation state is gitignored cache.</p></article>
   </div>
-  {table('Serving load — median of three 10-second wrk samples (20 connections)',
-    ['Target','Median rps','p50 ms','p95 ms','p99 ms','Sample rps'],
-    [['Upstream problem (Worker cache HIT)',f"{uc['median_rps']:,.1f}",f"{uc['median_p50_ms']:.2f}",f"{uc['median_p95_ms']:.2f}",f"{uc['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in uc['samples_rps'])],
-     ['Faithful problem (nginx static)',f"{fc['median_rps']:,.1f}",f"{fc['median_p50_ms']:.2f}",f"{fc['median_p95_ms']:.2f}",f"{fc['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in fc['samples_rps'])],
-     ['Agent problem (nginx static)',f"{ac['median_rps']:,.1f}",f"{ac['median_p50_ms']:.2f}",f"{ac['median_p95_ms']:.2f}",f"{ac['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in ac['samples_rps'])],
-     ['Upstream search API',f"{us['median_rps']:,.1f}",f"{us['median_p50_ms']:.2f}",f"{us['median_p95_ms']:.2f}",f"{us['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in us['samples_rps'])],
-     ['Faithful home (nginx static)',f"{fh['median_rps']:,.1f}",f"{fh['median_p50_ms']:.2f}",f"{fh['median_p95_ms']:.2f}",f"{fh['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in fh['samples_rps'])],
-     ['Agent home (nginx static)',f"{ah['median_rps']:,.1f}",f"{ah['median_p50_ms']:.2f}",f"{ah['median_p95_ms']:.2f}",f"{ah['median_p99_ms']:.2f}",', '.join(f'{x:,.0f}' for x in ah['samples_rps'])]])}
-  <div class="note warn"><strong>Upstream baseline is warm local infrastructure.</strong> The preview Worker cache had already been warmed and returned HITs for the measured problem route. A real Cloudflare deployment could be faster or slower at the edge; these numbers establish same-host request handling and the huge cost of avoiding per-request worker/database work, not a global CDN comparison.</div>
+  {table('Complete incremental publication: preparation + Nift generation (medians of repeated observations)',
+    ['Scenario','Preparation','Nift generation','Complete pipeline','Search update','Changed / added / removed'],
+    pub_rows)}
+  <p>Search update is included in preparation and shown separately; it is ~0.5–0.6 s for a no-op and ~0.9–1.1 s when the search dataset changes. Preparation still reads and fingerprints the full catalogue (~4.5 s load + ~4.5 s record scan), which sets a ~12–13 s floor; the expensive page rendering is now proportional to changed records. Nift generation is ~0.15–0.66 s for data changes and ~10–11 s for a shared template.</p>
+  <div class="note"><strong>Interrupted publication recovery.</strong> Killing a shared-template Nift build after 1.3 s and rerunning it restored all outputs correctly: faithful <strong>{rec_f['nift_recovery_s']:.2f} s</strong> and agent <strong>{rec_a['nift_recovery_s']:.2f} s</strong> for the recovery build (preparation was a no-op ~{rec_f['prep_s']:.1f} s / {rec_a['prep_s']:.1f} s). Recovery is slower than a clean shared rebuild because the interrupted build leaves partial state to repair, but it converges to the exact reference output.</div>
+  <p class="chart-note">These are end-to-end catalogue update timings, not Nift-only timings. The baseline Nift-only incremental numbers in section 02 exclude Python preparation and are preserved separately.</p>
 </section>''')
 
-fs = se['faithful']; ags = se['agent']; f_idx = fs['resource'] or {}; a_idx = ags['resource'] or {}
+# Build charts requested: three distinct charts
+parts.append(f'''<section class="chapter wrap" id="build">
+  <p class="eyebrow">05 · Build comparisons without hidden work</p>
+  <h2>Three different workloads, three separate charts</h2>
+  <p class="intro">The previous report's single comparison mixed application compilation with complete static publication. These charts separate the workloads and show the preparation/generation split explicitly.</p>
+  {stacked('Application compilation versus complete static publication — different workloads',
+    'Upstream builds the application with zero prerendered problem HTML. Nift pipelines prepare data and generate 62,827 problem pages plus briefs, search and sitemaps.',
+    [('Upstream Vinext',0,up_fresh,up_fresh,'up','Produces 0 static problem HTML pages.'),
+     ('Nift faithful pipeline',f_prep,f_build,f_total,'','Produces 62,827 problem HTML pages + 62,827 briefs.'),
+     ('Nift agent pipeline',a_prep,a_build,a_total,'','Produces 62,827 problem HTML pages + 62,827 briefs.')], 115)}
+  {chart('Rendering an entire prepared catalogue — warm full build', 'Baseline v4.20.0 medians of three warm full builds; lower is better.', [('Nift faithful',f_warm,''),('Nift agent',a_warm,'alt')], 12, ' s', 2)}
+  <div class="chart-pair">
+    {chart('Incremental publishing of a prebuilt catalogue — sub-second edits', 'Baseline Nift-only medians in milliseconds; preparation excluded. Lower is better.', [('Faithful no changes',med(bf['incremental']['noop']['wall_s'])*1000,''),('Agent no changes',med(ba['incremental']['noop']['wall_s'])*1000,'alt'),('Faithful one problem',med(bf['incremental']['single']['wall_s'])*1000,''),('Agent one problem',med(ba['incremental']['single']['wall_s'])*1000,'alt'),('Faithful ten problems',med(bf['incremental']['ten']['wall_s'])*1000,''),('Agent ten problems',med(ba['incremental']['ten']['wall_s'])*1000,'alt')], 300, ' ms', 0)}
+    {chart('Incremental publishing — shared template change', 'Baseline Nift-only medians in milliseconds; preparation excluded. Lower is better.', [('Faithful shared template',med(bf['incremental']['shared_template']['wall_s'])*1000,''),('Agent shared template',med(ba['incremental']['shared_template']['wall_s'])*1000,'alt')], 12000, ' ms', 0)}
+  </div>
+  <p class="chart-note">The sub-second chart uses milliseconds rather than rounded seconds so 151 ms, 162 ms, 219 ms and 240 ms remain distinguishable. End-to-end data updates add ~12–13 s of preparation and are reported in section 04.</p>
+</section>''')
+
+# Serving section: equivalent problem page only; separate non-equivalent context
+uc=bsv['upstream_problem']; fc=bsv['faithful_problem']; ac=bsv['agent_problem']; us=bsv['upstream_search_api']; fh=bsv['faithful_home']; ah=bsv['agent_home']
+parts.append(f'''<section class="chapter wrap" id="serving">
+  <p class="eyebrow">06 · Static serving (preserved baseline)</p>
+  <h2>Equivalent problem-page requests, plus separate context</h2>
+  <p class="intro">The serving comparison below is preserved from the baseline campaign. The main comparison is the same problem-page workload. Homepage and search-API figures are shown separately because they are not equivalent work.</p>
+  {chart('Problem page throughput — equivalent route workload', 'wrk, 20 keep-alive connections, 10 s per sample, median of three. Upstream is a warm local Worker cache HIT; migrations are nginx static files on the same host.', [('Upstream problem page',uc['median_rps'],'up'),('Faithful problem page',fc['median_rps'],''),('Agent problem page',ac['median_rps'],'alt')], 9000, ' rps', 0)}
+  {table('Problem page latency and throughput (baseline, median of three samples)',
+    ['Target','Median rps','p50','p95','p99'],
+    [['Upstream problem (warm Worker cache HIT)',f"{uc['median_rps']:,.1f}",f"{uc['median_p50_ms']:.2f} ms",f"{uc['median_p95_ms']:.2f} ms",f"{uc['median_p99_ms']:.2f} ms"],
+     ['Faithful problem (nginx static)',f"{fc['median_rps']:,.1f}",f"{fc['median_p50_ms']:.2f} ms",f"{fc['median_p95_ms']:.2f} ms",f"{fc['median_p99_ms']:.2f} ms"],
+     ['Agent problem (nginx static)',f"{ac['median_rps']:,.1f}",f"{ac['median_p50_ms']:.2f} ms",f"{ac['median_p95_ms']:.2f} ms",f"{ac['median_p99_ms']:.2f} ms"]])}
+  {table('Separate context — not equivalent to the problem-page comparison',
+    ['Target','Median rps','p50','p95','p99'],
+    [['Upstream search API',f"{us['median_rps']:,.1f}",f"{us['median_p50_ms']:.2f} ms",f"{us['median_p95_ms']:.2f} ms",f"{us['median_p99_ms']:.2f} ms"],
+     ['Faithful home (nginx static)',f"{fh['median_rps']:,.1f}",f"{fh['median_p50_ms']:.2f} ms",f"{fh['median_p95_ms']:.2f} ms",f"{fh['median_p99_ms']:.2f} ms"],
+     ['Agent home (nginx static)',f"{ah['median_rps']:,.1f}",f"{ah['median_p50_ms']:.2f} ms",f"{ah['median_p95_ms']:.2f} ms",f"{ah['median_p99_ms']:.2f} ms"]])}
+  <p class="chart-note">Do not compare the search API row with the static homepage row as if they were the same operation. The upstream baseline is a local preview with a warm Worker cache, not Cloudflare's production edge; the migrations are static files on the same 4-vCPU host.</p>
+</section>''')
+
+# Search section
+fs=srch['faithful']; ags=srch['agent']; fr=fs['resource'][0] if fs['resource'] else {}; ar=ags['resource'][0] if ags['resource'] else {}
 parts.append(f'''<section class="chapter wrap" id="search">
-  <p class="eyebrow">08 · Browser search</p>
-  <h2>A lighter index changes the client budget</h2>
-  <p class="intro">Both migrations ship a static search dataset loaded in Chromium. Faithful uses upstream-style MiniSearch; agent uses a compact generated dataset and a custom linear token search. Measurements were taken with Playwright on the same host.</p>
-  {chart('Search readiness and heap after load', 'Lower is better. Ready ms / used JS heap MiB. Agent avoids MiniSearch construction and web fonts.', [('Faithful ready time',fs['ready_ms'],''),('Agent ready time',ags['ready_ms'],'alt')], 7000, ' ms', 0)}
-  {table('Static search measurements in Chromium',
-    ['Dimension','Faithful','Agent'],
-    [['Ready time',f"{fs['ready_ms']:,.0f} ms",f"{ags['ready_ms']:,.0f} ms"],
-     ['Used JS heap',f"{fs['heap_bytes']/1048576:,.1f} MB",f"{ags['heap_bytes']/1048576:,.1f} MB"],
-     ['Search dataset raw',f"{f_idx.get('decodedBodySize',0)/1048576:,.2f} MB",f"{a_idx.get('decodedBodySize',0)/1048576:,.2f} MB"],
-     ['Search dataset gzip',f"{f_idx.get('transferSize',0)/1048576:,.2f} MB",f"{a_idx.get('transferSize',0)/1048576:,.2f} MB"],
-     ['Resource load duration',f"{f_idx.get('duration',0):,.0f} ms",f"{a_idx.get('duration',0):,.0f} ms"],
-     ['Query round-trip in browser harness',f"{rng(fs['timings_ms'],0)} ms",f"{rng(ags['timings_ms'],0)} ms"],
+  <p class="eyebrow">07 · Browser search improvements</p>
+  <h2>Stop paying for search before someone searches</h2>
+  <p class="intro">Both migrations now keep the server-rendered initial results visible and defer fetching/building the search index until the visitor focuses the search field or uses a filter/tab. Once loaded, search semantics, filters, sorting and result counts are unchanged. The faithful migration also releases its temporary MiniSearch document array after indexing.</p>
+  {table('Initial page load versus active search (Chromium, 1280×900, one observation each)',
+    ['Measurement','Faithful','Agent'],
+    [['Initial page load time',f"{fs['initial_ms']:,.0f} ms",f"{ags['initial_ms']:,.0f} ms"],
+     ['Search index requested before engagement',f"{fs['initial_search_requests']} requests",f"{ags['initial_search_requests']} requests"],
+     ['Initial JS heap',mib(fs['initial_heap_bytes']),mib(ags['initial_heap_bytes'])],
+     ['Initial page transfer (all resources)',mib(fs['initial_transfer_bytes']),mib(ags['initial_transfer_bytes'])],
+     ['On-demand search ready after focus',f"{fs['on_demand_ready_ms']/1000:.2f} s",f"{ags['on_demand_ready_ms']/1000:.2f} s"],
+     ['Active JS heap after index load',mib(fs['active_heap_bytes']),mib(ags['active_heap_bytes'])],
+     ['Search dataset raw',mib(fs['raw_bytes']),mib(ags['raw_bytes'])],
+     ['Search dataset gzip (gzip -9)',mib(fs['gzip_bytes']),mib(ags['gzip_bytes'])],
+     ['Resource load duration',f"{fr.get('duration',0):,.0f} ms",f"{ar.get('duration',0):,.0f} ms"],
+     ['Query evaluation (5 runs)',f"{rng(fs['eval_timings_ms'],1)} ms",f"{rng(ags['eval_timings_ms'],1)} ms"],
      ['Filter / sort checks','source, kind and sort passed','source, kind and sort passed']])}
   <div class="two">
-    <article class="card"><h3>What the agent saves</h3><p>Search readiness improves by about <strong>5.2 s</strong>, used JS heap falls by about <strong>167 MB</strong>, and the raw index shrinks by roughly <strong>4.3 MB</strong>. For a catalogue where search is a convenience over static pages, that is a substantial client-weight improvement.</p></article>
-    <article class="card"><h3>What differs</h3><p>Result counts are not identical: “twin primes” returns <strong>183</strong> faithful, <strong>171</strong> agent and <strong>209</strong> from upstream’s API; “graph” returns <strong>1,487</strong> versus <strong>2,216</strong>. Query round-trip figures include Playwright/DOM overhead and are not pure JS algorithm timings. Text matching semantics differ across all three implementations.</p></article>
+    <article class="card"><h3>What improved</h3><p>Initial catalogue pages avoid a <strong>22.8 MiB / 18.7 MiB</strong> raw index download and index construction. Initial heap is ~2 MiB and initial load is under a second. Faithful active heap fell from <strong>245.8 MiB</strong> to <strong>221.6 MiB</strong> (~10%) after releasing temporary documents. Agent active search remains much lighter at <strong>78.5 MiB</strong>.</p></article>
+    <article class="card"><h3>What did not change</h3><p>On-demand search still downloads the full index and builds the engine; lazy loading improves initial page cost, not the cost when someone actually searches. Faithful on-demand readiness was 7.28 s in this run (baseline 6.29 s; single-observation host variance), agent 0.77 s (baseline 1.08 s). Result counts still differ between implementations and upstream FTS (e.g. “twin primes”: 183 faithful / 171 agent vs upstream API 209).</p></article>
   </div>
+  <p>Further options—partitioned/lazy indexes, a server search endpoint or retaining upstream's search API—remain open. We did not sacrifice mathematical search coverage or correctness to improve the numbers; the lazy-loading change preserves the same index and query behavior.</p>
 </section>''')
 
-parts.append(f'''<section class="chapter wrap" id="memory">
-  <p class="eyebrow">09 · Memory and deployment footprint</p>
-  <h2>Dependencies, output size and what has to run</h2>
-  <p class="intro">The campaign tracked both individual build-process memory and cgroup v2 peak memory for representative warm full builds. cgroup peaks include charged file cache and therefore are not equivalent to process RSS.</p>
+# Production section
+parts.append(f'''<section class="chapter wrap" id="production">
+  <p class="eyebrow">08 · Production integration plan</p>
+  <h2>Keep the platform. Put the catalogue on Nift.</h2>
+  <p class="intro">The full plan is committed as <code>PRODUCTION.md</code> in both migration repositories. It is a proposal for LeftToSolve review, not a deployed change to their site.</p>
   <div class="two">
-    <article class="card"><h3>Build memory</h3><p>cgroup v2 <code>memory.peak</code> for warm full builds: upstream <strong>2.17 GB</strong>, faithful <strong>1.89 GB</strong>, agent <strong>1.85 GB</strong>. Individual migration build processes peaked at roughly <strong>0.44–0.47 GB RSS</strong>; parallel agent preparation peaked around 626 MB. Upstream’s fresh build process peaked around 1.62 GB RSS in the baseline capture.</p></article>
-    <article class="card"><h3>What serving needs</h3><p>Both migrations are static trees: no Node server, no Worker, no D1/KV and no Supabase at request time. Upstream’s complete app depends on Cloudflare Worker/D1/KV plus Supabase for dynamic surfaces; its working checkout also contains ~5 GB proofs and ~792 MB reductions. Those data are not needed to serve the static catalogue.</p></article>
+    <article class="card"><h3>Request ownership</h3><p>Keep the existing <code>open-math-agents</code> Worker on <code>lefttosolve.com</code>. Serve the static catalogue allowlist from Nift: home, programmes, <code>/p/&lt;id&gt;</code>, <code>/p/&lt;id&gt;/agent.txt</code>, search data, sitemaps, robots and static assets. All <code>/api/*</code>, auth, desk, submissions, verdicts, credits, reviews, proposals, non-GET requests and dynamic per-problem sections stay with the existing Worker.</p></article>
+    <article class="card"><h3>Live status overlay</h3><p>Static pages render immediately with a snapshot notice. A small read-only upstream endpoint such as <code>/api/catalogue-status?ids=…</code> can supply current solved/claimed/lease/verdict badges with short cache headers; a tiny same-origin script updates the status region progressively and fails open to the snapshot. No private or authenticated data enters the static build.</p></article>
   </div>
-  {chart('Warm full-build cgroup peak memory', 'Includes charged cache; lower is better.', [('Upstream',d['cgroup']['upstream_bytes']/1e9,'up'),('Faithful',d['cgroup']['faithful_bytes']/1e9,''),('Agent',d['cgroup']['agent_bytes']/1e9,'alt')], 2.4, ' GB', 2)}
-  {table('Repository and published-output footprint',
-    ['Dimension','Upstream app (pinned)','Faithful migration','Agent migration'],
-    [['Tracked files','177,862 (incl. proofs/data)',f"{d['footprint']['faithful']['tracked_files']}",f"{d['footprint']['agent']['tracked_files']}"],
-     ['Tracked bytes (exported)','~8.7 GB checkout; 861 MB node_modules',f"{d['footprint']['faithful']['tracked_bytes']:,} B",f"{d['footprint']['agent']['tracked_bytes']:,} B"],
-     ['Authored source lines','41,857',f"{d['footprint']['faithful']['source_lines']:,}",f"{d['footprint']['agent']['source_lines']:,}"],
-     ['Static output size','app dist 3 files / 0 HTML',f"{d['footprint']['faithful']['public_bytes']:,} B",f"{d['footprint']['agent']['public_bytes']:,} B"],
-     ['Static output files','dist 3 files',f"{d['footprint']['faithful']['public_files']:,}",f"{d['footprint']['agent']['public_files']:,}"],
-     ['npm runtime dependencies','8 runtime + 11 dev','0 (vendored KaTeX/MiniSearch/fonts)','0 (vendored KaTeX only)'],
-     ['Generated content bytes','data/gen 171 MB',f"{d['footprint']['faithful']['content_bytes']:,} B",f"{d['footprint']['agent']['content_bytes']:,} B"],
-     ['Search raw / gzip','n/a; dynamic API',f"{d['footprint']['faithful']['search_raw_bytes']:,} / {d['footprint']['faithful']['search_gzip_bytes']:,} B",f"{d['footprint']['agent']['search_raw_bytes']:,} / {d['footprint']['agent']['search_gzip_bytes']:,} B"]])}
-  <p>Both migrations depend on the Nift v4.20.0 binary (11.3 MB) and Python 3.12 standard library for preparation; neither installs npm packages. Assets include KaTeX; faithful additionally carries upstream fonts and MiniSearch. Output and content trees are regenerated and gitignored, so a checkout is small while deployment output is hundreds of MB.</p>
+  <div class="two">
+    <article class="card"><h3>Cloudflare fit and file count</h3><p>The output is 125,760–125,816 files (~710–753 MB). Direct Pages/Workers Static Assets upload must be checked against current file-count limits (Pages documents a 20,000-file limit; verify Workers Assets too). The realistic options are an R2/static origin served through the existing Worker with cache, or a dedicated static origin/CDN behind the same domain. Keep the existing D1/KV/R2/Supabase bindings and secrets untouched.</p></article>
+    <article class="card"><h3>Sync, rollback and SEO</h3><p>CI restores preparation/Nift caches, runs incremental prepare + Nift build, validates routes/content/search, uploads a versioned output manifest and atomically promotes it. Keep the previous version and a Worker feature flag that falls back to the existing application. Preserve canonical URLs, JSON-LD, sitemaps, robots and <code>agent.txt</code>; decide a terminal-page or redirect policy for solved/removed problem URLs instead of silent 404s.</p></article>
+  </div>
+  <div class="note"><strong>What is still needed before production.</strong> Implement and test the static-route branch in the Worker, the status endpoint/overlay, R2/CDN deployment and cache purge, CI caching/rollback, and a canary with instant fallback. The experiment provides the static catalogue, incremental update path, evidence and plan; it does not claim those production integration steps are already done.</div>
 </section>''')
 
+# Verification section
+routes=ver['routes']; browser=ver['browser']; axe=ver['axe']
 parts.append(f'''<section class="chapter wrap" id="verification">
-  <p class="eyebrow">10 · Functional verification</p>
-  <h2>Routes and samples checked; limits made explicit</h2>
+  <p class="eyebrow">09 · Verification and correctness</p>
+  <h2>Exact routes, clean equivalence, browser checks</h2>
   <div class="proof-grid">
     <div><strong>0</strong><span>bad routes after checking 62,827 pages + briefs + 33 programmes</span></div>
-    <div><strong>9/9</strong><span>sample statements equal upstream after normalized wrapper comparison</span></div>
-    <div><strong>0</strong><span>broken links among 80 internal links checked</span></div>
+    <div><strong>55,685</strong><span>Lean targets checked in generated pages</span></div>
+    <div><strong>0</strong><span>broken links among 41 / 42 sampled internal links</span></div>
     <div><strong>0</strong><span>axe-core violations in both migrations</span></div>
   </div>
   <div class="columns">
-    <article class="card"><h3>Route and content audit</h3><p>Verified exact page, brief and programme path sets against the pinned catalogue; canonical, description, JSON-LD and Lean presence checked. Zero missing, zero extra, <code>bad_checked: 0</code> after normalizing line endings. Sample statement text matched upstream after accounting for the added <code>div.statement</code> wrapper.</p><p>Playwright checked home, problem, programme and brief pages at 390 px and 1280 px widths: no horizontal overflow and no console errors. KaTeX rendered on sample problems; JSON-LD parsed correctly.</p></article>
-    <article class="card"><h3>Accessibility and interaction</h3><p>axe-core WCAG A/AA checks found zero violations in both migration surfaces. Upstream’s problem page had one serious <code>scrollable-region-focusable</code> finding. Search, source/kind filters and sort order were exercised. These are representative samples, not an exhaustive pixel or assistive-technology audit of every route.</p><p>Known divergences: dynamic upstream sections and services are omitted, and search result counts differ. Neither is hidden behind a “100% parity” claim.</p></article>
+    <article class="card"><h3>Route and content audit</h3><p>Both final clones contain exactly 62,827 problem HTML pages, 62,827 briefs, 33 programme pages and 62,827 search rows, with zero missing/extra pages or briefs. Sitemaps contain 62,827 problem URLs. Every generated page was checked for title, canonical, description, JSON-LD, statement and Lean structure; 55,685 Lean targets matched their source text.</p><p>Browser checks at 390 px and 1280 px found no overflow and no console errors on home, programme, problem and brief pages. KaTeX rendered on sample problems; JSON-LD parsed; search worked after lazy engagement.</p></article>
+    <article class="card"><h3>Incremental and clean equivalence</h3><p>Incremental preparation and Nift build were compared with an independent clean build for a combined mutation (statement edit, added problem, solved problem, removed problem). The complete generated tree hashes matched for both migrations: faithful <code>5cada43a…</code>, agent <code>01647040…</code>. Deletion checks confirmed removed pages, briefs and search rows disappear; added records appear in pages, briefs, search and counts.</p><p>These are representative browser/accessibility checks plus exhaustive route/content checks, not an exhaustive pixel or assistive-technology audit of every route.</p></article>
   </div>
 </section>''')
 
-parts.append(f'''<section class="chapter wrap" id="recommendation">
-  <p class="eyebrow">11 · Judgment and recommendation</p>
-  <h2>Migrate the catalogue. Keep the platform honest.</h2>
-  <p class="intro">The static catalogue is a strong Nift fit: fixed mathematical content, thousands of similar routes, high read traffic and a strict need for correct rendering. The dynamic community platform is a different product and was not replaced.</p>
+# Verdict section
+parts.append(f'''<section class="chapter wrap" id="verdict">
+  <p class="eyebrow">10 · Maintenance models and recommendation</p>
+  <h2>Which implementation for which maintenance model?</h2>
   <div class="recommend">
-    <article class="preferred"><p class="eyebrow">Our preference for catalogue-only maintenance</p><h3>Agent migration</h3><p>Choose <strong>lefttosolve-agent</strong> when the goal is a maintained static catalogue with low client cost: 4-worker preparation (~42 s vs ~83–96 s serial), 711 MB output vs 753 MB, search ready in 1.08 s with 79 MB heap, and sub-second incremental edits. Accept custom styling and different search ranking/counts; preserve upstream for community workflows.</p></article>
-    <article><p class="eyebrow">When fidelity wins</p><h3>Faithful migration</h3><p>Choose <strong>lefttosolve</strong> when visual continuity, upstream fonts, MiniSearch behavior and statement presentation matter most. It preserves the look and interactions more closely and still serves fast static pages with no npm runtime dependencies. Its serial Python preparation is the main pipeline cost.</p></article>
+    <article class="preferred"><p class="eyebrow">Human + agent maintenance</p><h3>Faithful or agent, by priority</h3><p>For a team maintaining the catalogue with both humans and agents, <strong>faithful</strong> is the safer default when upstream visual continuity, fonts and MiniSearch behavior matter. <strong>Agent</strong> is attractive when lower source size, faster preparation and lower client search heap matter more; its custom styling and search ranking are deliberate differences. Both now have incremental preparation and the same route coverage.</p></article>
+    <article><p class="eyebrow">Agent-led, human-directed maintenance</p><h3>Agent migration</h3><p>For agent-led maintenance under human review, the <strong>agent migration</strong> is the stronger fit: 765 authored lines versus 1,887 (59.5% fewer), parallel preparation, no web fonts/MiniSearch, 78.5 MiB active search heap and compact assets. Human review is still required for mathematical content, Lean statements and upstream data changes; deterministic generation does not replace correctness review.</p></article>
   </div>
-  <div class="upstream-box"><p><strong>Do not replace upstream wholesale with either migration.</strong> Accounts, desk reservations, proof verdicts, credits/reviews, proposals, submission APIs and data-driven status pages remain upstream responsibilities. A production recommendation is a split or phased one: static catalogue on Nift, dynamic platform retained (or separately re-platformed later), with a shared link and content-update process.</p></div>
-  <p>This campaign does not argue that Nift is universally faster at building this upstream app: its full static pipeline is slower than the app-only upstream build once Python preparation is included, and the workloads differ. The case for Nift here rests on exact static route generation, tiny runtime dependency surface, very fast request serving, and cheap incremental catalogue publishing.</p>
+  <div class="upstream-box"><p><strong>Agent-only maintenance is not recommended for the mathematical corpus.</strong> Agents can run the incremental pipeline and inspect diffs, but statement/Lean correctness, source licensing and upstream status changes need human ownership. For the platform as a whole, keep the existing Worker authoritative for dynamic community functionality and pilot Nift on the static catalogue with a fallback.</p></div>
+  <p><strong>Recommendation to approach LeftToSolve:</strong> propose a staged pilot, not a wholesale replacement. Start with the static catalogue and briefs, integrate through the existing Worker with a feature flag, add the live-status overlay and validate hosting/caching. The engineering case is now stronger: exact static generation, sub-second Nift edits, ~13 s end-to-end catalogue updates, lighter initial search and a documented rollback/integration path.</p>
 </section>''')
 
 parts.append(f'''<section class="chapter wrap" id="limits">
-  <p class="eyebrow">12 · Limitations and what is not claimed</p>
-  <h2>Read these before quoting a result</h2>
+  <p class="eyebrow">11 · Limits and what is not claimed</p>
+  <h2>Read the boundaries with the numbers</h2>
   <dl class="method">
-    <dt>Static scope only</dt><dd>The excluded upstream dynamic features are substantial. This is not a full application migration, account workflow test or submission-system assessment. It also does not cover Cloudflare Worker/D1/KV/Supabase production operations.</dd>
-    <dt>Unequal build work</dt><dd>Upstream <code>build:vinext</code> builds the app with zero prerendered problem HTML. Nift observations build 62,827 pages plus briefs/search/sitemaps from prepared content; Python prep is part of the migration total and is the dominant affordable improvement target for faithful.</dd>
-    <dt>Single-host timing</dt><dd>Three repeats for build, serving and incremental edit scenarios improve confidence but do not establish distributions across hosts. The first fresh build is often slower (upstream 34.50 s; faithful 111.99 s; agent 60.89 s). Recovery and missing-record checks are single observations.</dd>
-    <dt>Serving baseline</dt><dd>Upstream was a local Vite/Wrangler preview with a warm Worker cache returning HITs, not an edge PoP. nginx static is same-host and cache-warm. Both used 20 keep-alive connections for 10 s; results are not global latency claims.</dd>
-    <dt>Search differences</dt><dd>Faithful MiniSearch, agent linear token search and upstream FTS produce different counts and ordering. Browser query timings include Playwright/DOM overhead. Search parity is functional (filters, sorts, result UI), not relevance-identical.</dd>
-    <dt>Sample verification</dt><dd>All 62,827 route paths and brief paths were checked, but browser rendering, axe checks, statement parity and link checks used representative samples (9 statements, 80 links, selected pages/widths). No exhaustive pixel diff or assistive-technology audit of every page was performed.</dd>
-    <dt>Memory scope</dt><dd>cgroup peaks include charged file cache and are not process RSS; individual RSS is reported separately. Heap numbers are Chromium used JS heap, not total browser process memory.</dd>
-    <dt>No core changes</dt><dd>Nift v4.20.0 was used unmodified. This campaign generated no v4.21 candidate and makes no new core-engine performance claim.</dd>
+    <dt>Static scope only</dt><dd>Dynamic accounts, desk leases, proof submissions, verdicts, credits, reviews, proposals, live status and other upstream services are not reimplemented. Production routing/status integration is a plan, not a deployed result.</dd>
+    <dt>Preparation floor</dt><dd>Incremental preparation still reads and fingerprints the full catalogue (~4.5 s load + ~4.5 s record scan), so end-to-end updates have a ~12–13 s floor even when one page changes. Page rendering is proportional to changed records; search serialization is ~0.5–1.1 s.</dd>
+    <dt>Mode tradeoffs</dt><dd>Modified relies on timestamps; hash is portable across timestamp changes but costs ~3.3–3.5 s per no-op and ~60.5 MB metadata; hybrid behaves like hash in these tests and rebuilds on shifted mtimes. Final committed config is modified for both; hash is available for portable CI caches.</dd>
+    <dt>Single-host and small samples</dt><dd>Mode and publication timings are from one dedicated 4-vCPU Sydney Linode; some scenarios have two or three repeats and recovery/portability are single observations. Host/cache variance is visible (e.g. first fresh builds and shared-template outliers). Portability timings are not a performance distribution.</dd>
+    <dt>Search</dt><dd>Lazy loading improves initial page cost, not on-demand index download/construction. Faithful on-demand readiness was 7.28 s in this run; agent 0.77 s. Search result counts differ from upstream FTS and between migrations; query timings include Playwright/DOM overhead. No exhaustive relevance evaluation was performed.</dd>
+    <dt>Baseline serving</dt><dd>The serving comparison is preserved from the first campaign and uses a warm local upstream Worker cache, not Cloudflare edge. Home and search API rows are not equivalent work and are not compared as a speedup.</dd>
+    <dt>Verification</dt><dd>All route paths, briefs, programme pages, search rows and Lean targets were checked; browser, link and axe checks used representative samples. Clean equivalence was verified for a combined mutation, not every possible mutation sequence.</dd>
+    <dt>No core changes</dt><dd>Nift v4.20.0 was used unmodified. No v4.21 candidate or core performance claim is made.</dd>
   </dl>
 </section>''')
 
 parts.append(f'''<section class="chapter wrap" id="evidence">
-  <p class="eyebrow">13 · Evidence and reproduction</p>
-  <h2>Pinned revisions and raw observations</h2>
-  <p class="intro">Raw JSON, logs, SHA-256 manifest, source/toolchain manifest and the derived campaign summary are published in lab-evidence at commit <code>{esc(E['commit'][:12])}</code>. The website keeps only this compact summary.</p>
-  <p class="actions"><a class="button" href="{EV_URL}">Canonical evidence ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve/tree/{M['faithful']}">Faithful at {M['faithful'][:7]} ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve-agent/tree/{M['agent']}">Agent at {M['agent'][:7]} ↗</a><a class="button alt" href="https://github.com/lefttosolve2/open-math-agents/tree/{M['upstream']}">Upstream at {M['upstream'][:7]} ↗</a></p>
-  {table('Pinned revisions and host',
+  <p class="eyebrow">12 · Evidence and reproduction</p>
+  <h2>Pinned revisions, raw observations and plan</h2>
+  <p class="intro">Raw JSON, logs, portability receipts, clean-equivalence receipt, source manifest and teardown receipt are published in lab-evidence at commit <code>{esc(E['commit'][:12])}</code>. The baseline evidence remains at commit <code>{BASE['evidence_commit'][:12]}</code>.</p>
+  <p class="actions"><a class="button" href="{EV_URL}">Production-readiness evidence ↗</a><a class="button alt" href="{BASE_URL}">Baseline v4.20 evidence ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve/tree/{M['faithful']}">Faithful at {M['faithful'][:7]} ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve-agent/tree/{M['agent']}">Agent at {M['agent'][:7]} ↗</a><a class="button alt" href="https://github.com/lefttosolve2/open-math-agents/tree/{M['upstream']}">Upstream at {M['upstream'][:7]} ↗</a></p>
+  {table('Pinned revisions and campaign hosts',
     ['Item','Value'],
     [['Upstream','<code>lefttosolve2/open-math-agents</code> @ <code>'+esc(M['upstream'])+'</code>'],
      ['Faithful migration','<code>nift-experiments/lefttosolve</code> @ <code>'+esc(M['faithful'])+'</code>'],
      ['Agent migration','<code>nift-experiments/lefttosolve-agent</code> @ <code>'+esc(M['agent'])+'</code>'],
      ['Nift','v4.20.0 Linux binary SHA-256 <code>'+esc(UP['nift_binary']['sha256'])+'</code>'],
-     ['Host','Linode <code>'+str(d['linode']['id'])+'</code>, g6-dedicated-4, ap-southeast (Sydney), 4 vCPU / 8 GiB / 160 GB; Node v24.22.0, Python 3.12.3, nginx 1.24'],
-     ['Cost','List price US$0.108/hour; approximately US$0.36 for this campaign (hourly billing). Host deleted after publication; teardown receipt recorded in evidence main branch after deletion.']])}
+     ['Primary host','Linode <code>114558009</code>, g6-dedicated-4, ap-southeast (Sydney), 4 vCPU / 8 GiB / 160 GB'],
+     ['Portability host','Linode <code>114562637</code>, g6-dedicated-4, ap-southeast (Sydney), same Nift binary'],
+     ['Production plan','<code>PRODUCTION.md</code> in both migration repositories (routing, live status, Cloudflare/R2 fit, sync, rollback, SEO)']])}
   <pre><code># read-only upstream checkout at the pinned commit, with data/gen built
 git clone https://github.com/nift-experiments/lefttosolve.git
 git clone https://github.com/nift-experiments/lefttosolve-agent.git
 export UPSTREAM_DIR=/path/to/open-math-agents
 cd lefttosolve    # or lefttosolve-agent
-python3 tools/prepare.py
-nift build --all # full static catalogue
-nift build       # incremental: no-op / edited pages
+python3 tools/prepare.py --timings   # incremental catalogue preparation
+nift build                           # incremental Nift publication
+nift build --all                     # full/recovery build
+python3 tools/prepare.py --full      # force full preparation for clean comparison
 # serve public/ with nginx; map /p/&lt;id&gt; to /p/&lt;id&gt;.html</code></pre>
-  <p>Generated corpus, content and public outputs are intentionally gitignored; the upstream corpus is read-only and not redistributed in the migration repositories. See each repository’s <code>UPSTREAM.md</code>, <code>THIRD_PARTY_NOTICES.md</code>, <code>investigation/KNOWN-DIVERGENCES.md</code> and <code>investigation/STATUS.md</code> for provenance, licences and known gaps. Historical v1 archive: <a href="https://github.com/nift-experiments/lab-evidence/tree/bb8026d5/sites/lefttosolve/historical-v1">lab-evidence historical-v1</a>.</p>
+  <p>Generated corpus, content and public outputs are gitignored; the upstream corpus is read-only and not redistributed. See each repository’s <code>README.md</code>, <code>PRODUCTION.md</code>, <code>UPSTREAM.md</code>, <code>THIRD_PARTY_NOTICES.md</code> and <code>investigation/KNOWN-DIVERGENCES.md</code> for provenance, licences and known gaps.</p>
 </section>
-<footer class="wrap"><span>LeftToSolve / Nift v4.20.0 · 23 December 2026</span><a href="@path('sites/')">Explore the migration series →</a><span>Independent experiment · not affiliated with LeftToSolve</span></footer>
+<footer class="wrap"><span>LeftToSolve / Nift v4.20.0 · production-readiness campaign · 23 December 2026</span><a href="@path('sites/')">Explore the migration series →</a><span>Independent experiment · not affiliated with LeftToSolve</span></footer>
 </main>''')
 
 (D / 'index.html').write_text('\n'.join(parts) + '\n')
