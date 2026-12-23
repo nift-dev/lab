@@ -152,3 +152,5 @@ html,body{overflow-x:clip}
 .chart-val,.stack-val{white-space:nowrap}
 .chart-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .chart,.stack-chart{overflow-x:clip}
+.mast nav{gap:.45rem}
+.mast nav a{font-size:.64rem;letter-spacing:.06em}
