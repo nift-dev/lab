@@ -1,0 +1,427 @@
+{
+  "host": {
+    "hostname": "localhost",
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "ncpu": 6,
+    "region": "ap-southeast",
+    "region_label": "Sydney",
+    "plan": "g6-standard-6",
+    "vcpu": 6,
+    "ram_gib": 16,
+    "disk_gb": 320,
+    "price_hour": 0.144,
+    "id": 114603920,
+    "ip": "172.105.174.50",
+    "created": 1798046163.5261397,
+    "deleted": 1798067163.7281106
+  },
+  "full_records": 7204791,
+  "raw_total": 7204791,
+  "stages": {
+    "faithful": {
+      "1000": {
+        "prepare_time": {
+          "wall_s": 1.06,
+          "max_rss_mib": 61.25
+        },
+        "nift_build_time": {
+          "wall_s": 0.45,
+          "max_rss_mib": 10.113
+        },
+        "search_time": {
+          "wall_s": 0.07,
+          "max_rss_mib": 18.0
+        },
+        "noop_runs": [
+          {
+            "wall_s": 0.01,
+            "max_rss_mib": 8.738
+          },
+          {
+            "wall_s": 0.01,
+            "max_rss_mib": 8.738
+          },
+          {
+            "wall_s": 0.01,
+            "max_rss_mib": 8.484
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-1000/generated/search.sqlite",
+          "bytes": 815104,
+          "records": 1000,
+          "families": {
+            "specimens": 880,
+            "indexlots": 119,
+            "artefacts": 1
+          },
+          "seconds": 0.031,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 6624111,
+          "generated": 4095384,
+          ".nift": 1588853
+        },
+        "public_files": 1021,
+        "context_files": 1017
+      },
+      "10000": {
+        "prepare_time": {
+          "wall_s": 1.17,
+          "max_rss_mib": 177.375
+        },
+        "nift_build_time": {
+          "wall_s": 3.79,
+          "max_rss_mib": 17.539
+        },
+        "search_time": {
+          "wall_s": 0.34,
+          "max_rss_mib": 31.5
+        },
+        "noop_runs": [
+          {
+            "wall_s": 0.13,
+            "max_rss_mib": 14.164
+          },
+          {
+            "wall_s": 0.12,
+            "max_rss_mib": 14.414
+          },
+          {
+            "wall_s": 0.12,
+            "max_rss_mib": 14.289
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-10000/generated/search.sqlite",
+          "bytes": 8355840,
+          "records": 10000,
+          "families": {
+            "specimens": 8804,
+            "indexlots": 1195,
+            "artefacts": 1
+          },
+          "seconds": 0.291,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 62629110,
+          "generated": 39414303,
+          ".nift": 15703593
+        },
+        "public_files": 10021,
+        "context_files": 10017
+      },
+      "100000": {
+        "prepare_time": {
+          "wall_s": 11.79,
+          "max_rss_mib": 543.445
+        },
+        "nift_build_time": {
+          "wall_s": 42.59,
+          "max_rss_mib": 140.941
+        },
+        "search_time": {
+          "wall_s": 4.19,
+          "max_rss_mib": 108.996
+        },
+        "noop_runs": [
+          {
+            "wall_s": 0.74,
+            "max_rss_mib": 61.473
+          },
+          {
+            "wall_s": 0.57,
+            "max_rss_mib": 61.855
+          },
+          {
+            "wall_s": 1.27,
+            "max_rss_mib": 61.5
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-100000/generated/search.sqlite",
+          "bytes": 77180928,
+          "records": 100000,
+          "families": {
+            "specimens": 88041,
+            "indexlots": 11958,
+            "artefacts": 1
+          },
+          "seconds": 4.128,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 718951431,
+          "generated": 437399635,
+          ".nift": 56257077
+        },
+        "public_files": 100023,
+        "context_files": 100017
+      },
+      "500000": {
+        "prepare_time": {
+          "wall_s": 38.9,
+          "max_rss_mib": 683.613
+        },
+        "nift_build_time": {
+          "wall_s": 231.15,
+          "max_rss_mib": 604.551
+        },
+        "search_time": {
+          "wall_s": 22.09,
+          "max_rss_mib": 244.941
+        },
+        "noop_runs": [
+          {
+            "wall_s": 1.91,
+            "max_rss_mib": 267.648
+          },
+          {
+            "wall_s": 1.87,
+            "max_rss_mib": 268.121
+          },
+          {
+            "wall_s": 1.9,
+            "max_rss_mib": 268.129
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-500000/generated/search.sqlite",
+          "bytes": 377446400,
+          "records": 500000,
+          "families": {
+            "specimens": 440205,
+            "indexlots": 59793,
+            "artefacts": 2
+          },
+          "seconds": 21.973,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 3695905657,
+          "generated": 2254205645,
+          ".nift": 281237903
+        },
+        "public_files": 500031,
+        "context_files": 500017
+      },
+      "1000000": {
+        "prepare_time": {
+          "wall_s": 62.77,
+          "max_rss_mib": 640.535
+        },
+        "nift_build_time": {
+          "wall_s": 421.3,
+          "max_rss_mib": 1203.02
+        },
+        "search_time": {
+          "wall_s": 43.34,
+          "max_rss_mib": 245.207
+        },
+        "noop_runs": [
+          {
+            "wall_s": 3.93,
+            "max_rss_mib": 527.316
+          },
+          {
+            "wall_s": 3.75,
+            "max_rss_mib": 527.059
+          },
+          {
+            "wall_s": 4.04,
+            "max_rss_mib": 527.02
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-1000000/generated/search.sqlite",
+          "bytes": 743530496,
+          "records": 1000000,
+          "families": {
+            "specimens": 880410,
+            "indexlots": 119585,
+            "artefacts": 5
+          },
+          "seconds": 43.251,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 7277051022,
+          "generated": 4412804702,
+          ".nift": 562369331
+        },
+        "public_files": 1000041,
+        "context_files": 1000017
+      },
+      "2000000": {
+        "prepare_time": {
+          "wall_s": 126.95,
+          "max_rss_mib": 831.465
+        },
+        "nift_build_time": {
+          "wall_s": 937.28,
+          "max_rss_mib": 2395.059
+        },
+        "search_time": {
+          "wall_s": 89.85,
+          "max_rss_mib": 245.207
+        },
+        "noop_runs": [
+          {
+            "wall_s": 7.89,
+            "max_rss_mib": 1044.41
+          },
+          {
+            "wall_s": 7.61,
+            "max_rss_mib": 1044.48
+          },
+          {
+            "wall_s": 7.62,
+            "max_rss_mib": 1044.273
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-2000000/generated/search.sqlite",
+          "bytes": 1481842688,
+          "records": 2000000,
+          "families": {
+            "specimens": 1760821,
+            "indexlots": 239170,
+            "artefacts": 9
+          },
+          "seconds": 89.768,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 14578350539,
+          "generated": 8860643572,
+          ".nift": 1122005683
+        },
+        "public_files": 2000061,
+        "context_files": 2000017
+      },
+      "0": {
+        "prepare_time": {
+          "wall_s": 510.84,
+          "max_rss_mib": 984.93
+        },
+        "nift_build_time": {
+          "wall_s": 3450.33,
+          "max_rss_mib": 8748.871
+        },
+        "search_time": {
+          "wall_s": 338.83,
+          "max_rss_mib": 245.301
+        },
+        "noop_runs": [
+          {
+            "wall_s": 78.14,
+            "max_rss_mib": 3722.547
+          },
+          {
+            "wall_s": 81.51,
+            "max_rss_mib": 3732.805
+          },
+          {
+            "wall_s": 80.9,
+            "max_rss_mib": 3733.121
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/faithful-0/generated/search.sqlite",
+          "bytes": 5294518272,
+          "records": 7204791,
+          "families": {
+            "specimens": 6343174,
+            "indexlots": 861584,
+            "artefacts": 33
+          },
+          "seconds": 338.658,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 53066288344,
+          "generated": 32121508966,
+          ".nift": 4028506917
+        },
+        "public_files": 7204956,
+        "context_files": 7204808
+      }
+    },
+    "agent": {
+      "0": {
+        "prepare_time": {
+          "wall_s": 499.37,
+          "max_rss_mib": 1012.992
+        },
+        "nift_build_time": {
+          "wall_s": 1967.97,
+          "max_rss_mib": 4792.957
+        },
+        "search_time": {
+          "wall_s": 319.79,
+          "max_rss_mib": 240.871
+        },
+        "noop_runs": [
+          {
+            "wall_s": 55.71,
+            "max_rss_mib": 2054.027
+          },
+          {
+            "wall_s": 42.84,
+            "max_rss_mib": 2053.969
+          },
+          {
+            "wall_s": 23.18,
+            "max_rss_mib": 2052.469
+          }
+        ],
+        "search_report": {
+          "database": "/root/stages/agent-0/generated/search.sqlite",
+          "bytes": 3565867008,
+          "records": 7204791,
+          "families": {
+            "specimens": 6343174,
+            "indexlots": 861584,
+            "artefacts": 33
+          },
+          "seconds": 319.709,
+          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+        },
+        "sizes_bytes": {
+          "public": 30826544283,
+          "generated": 26175153340,
+          ".nift": 1859864103
+        },
+        "public_files": 7204956,
+        "context_files": 7204808
+      }
+    }
+  },
+  "extra_keys": [
+    "acquisition_note",
+    "deployment",
+    "full_assessment",
+    "full_records",
+    "full_sizes",
+    "headline",
+    "incremental",
+    "inodes",
+    "inventory",
+    "lifecycle",
+    "limiting_factor",
+    "modes",
+    "noop_rss",
+    "raw_size",
+    "raw_total",
+    "recovery_text",
+    "scaling_note",
+    "scenarios",
+    "search",
+    "serving",
+    "swap",
+    "upstream",
+    "verification"
+  ]
+}

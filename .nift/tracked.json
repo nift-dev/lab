@@ -149,6 +149,11 @@
       "name": "sites/openai-agents-python/",
       "title": "OpenAI Agents SDK (Python): MkDocs to Nift \u2014 Nift Labs",
       "template": "templates/sites/openai-agents-python/template.html"
+    },
+    {
+      "name": "sites/naturalhistorymuseum/",
+      "title": "Natural History Museum London migration report",
+      "template": "templates/sites/naturalhistorymuseum/template.html"
     }
   ]
 }
