@@ -4,8 +4,9 @@
   <p class="lede">Experiments using substantial public content corpora to explore build performance, implementation choices, and the experience of working with Nift.</p>
 </section>
 <section class="section" aria-label="Website experiments">
-  <div class="collection-heading"><p class="eyebrow">The collection</p><span>Independent designs. Shared curiosity.</span></div>
   @json(experiments, 'content/data/sites.json')
+  @json(experimentStats, 'content/data/migration-stats.json')
+  <div class="collection-heading"><p class="eyebrow">The collection</p><span>$[experimentStats.experiments] experiments · $[experimentStats.verified_pages_label] verified pages · largest first</span></div>
   <div class="experiment-grid" id="site-catalogue" data-page-size="8">@for(experiment : experiments){@input('templates/labs/entry.html')}</div>
   <nav class="pagination" id="catalogue-pagination" aria-label="Collection pages" hidden></nav>
   <p class="sr-only" id="catalogue-status" role="status" aria-live="polite"></p>

@@ -52,9 +52,15 @@ No deployment or push is implied by a local build or commit.
    after changing tracking or config. Keep `.nift/` intact.
 6. Add an object to `content/data/sites.json`. Required display fields are
    `name`, `slug`, `page` (the tracked name), `description`, `category`, `status`,
-   `upstream_framework`, and `page_count` (the experiment corpus size, not the
-   number of Labs report pages). Keep descriptions accurate and counts qualified.
-   The homepage and catalogue share `templates/labs/entry.html`.
+   `upstream_framework`, `page_count` (a positive integer: the verified experiment
+   corpus size, not the number of Labs report pages), and `corpus_label` (the
+   standardised display label, always `N,NNN pages` formatted from `page_count`).
+   Keep descriptions accurate and counts qualified. The homepage and catalogue
+   share this authoritative inventory and `templates/labs/entry.html`; entries
+   are ordered by numeric `page_count` descending (largest verified corpus first).
+   Run `python3 scripts/migration_inventory.py --write` after changing inventory
+   entries; it rewrites the sorted inventory and `content/data/migration-stats.json`
+   used for the automatic aggregate experiment/page statistics shown on both pages.
 7. Record `upstream_repo`, the exact 40-character `upstream_commit`, and
    `experiment_repo`. Optional fields may include `date`, capture date, upstream
    build command, benchmark/report links, and measurement scope. Use null for

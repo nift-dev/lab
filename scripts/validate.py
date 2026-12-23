@@ -3,11 +3,25 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import colorsys
+import json
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 errors = []
+sys.path.insert(0, str(ROOT / 'scripts'))
+import migration_inventory
+
+entries, stats = migration_inventory.load_and_validate()
+expected_cards = [(e['slug'], str(e['page_count'])) for e in entries]
+for rel in ('index.html', 'sites/index.html'):
+    text = (PUBLIC / rel).read_text()
+    cards = re.findall(r'<article class="experiment ([^"]+)" data-page-count="(\d+)"', text)
+    if cards != expected_cards:
+        errors.append(f'{rel}: migration cards are not the shared inventory order')
+    if stats['verified_pages_label'] not in text or str(stats['experiments']) not in text:
+        errors.append(f'{rel}: aggregate migration statistics missing')
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -59,7 +73,7 @@ for path, page in pages.items():
 for slug in ('cloudflare-docs', 'omarchy'):
     if (PUBLIC / slug).exists():
         errors.append(f'stale output directory: {slug}')
-for route in ('index.html', 'sites/index.html', 'sites/cloudflare-docs/index.html', 'sites/omarchy/index.html', 'sites/capgo/index.html', 'sites/docker/index.html', 'sites/deno/index.html', 'sites/ai-sdk/index.html', 'sites/artic/index.html', 'benchmarks/index.html', 'benchmarks/scripting/index.html', 'benchmarks/website-generator/index.html', 'benchmarks/shell/index.html', 'benchmarks/task-runners/index.html'):
+for route in ('index.html', 'sites/index.html', 'sites/cloudflare-docs/index.html', 'sites/omarchy/index.html', 'sites/capgo/index.html', 'sites/docker/index.html', 'sites/deno/index.html', 'sites/ai-sdk/index.html', 'sites/artic/index.html', 'sites/openai-agents-js/index.html', 'sites/openai-agents-python/index.html', 'benchmarks/index.html', 'benchmarks/scripting/index.html', 'benchmarks/website-generator/index.html', 'benchmarks/shell/index.html', 'benchmarks/task-runners/index.html'):
     if not (PUBLIC / route).is_file():
         errors.append(f'missing route: {route}')
 

@@ -16,6 +16,7 @@
   "dependencies": [
     "content/data/benchmarks.json",
     "content/data/integrations.json",
+    "content/data/migration-stats.json",
     "content/data/sites.json",
     "content/index.html",
     "templates/labs/benchmark-entry.html",
