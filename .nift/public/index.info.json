@@ -45,6 +45,7 @@
     "public/labs/identity/favicon-48.png",
     "public/labs/identity/tube-hero.png",
     "public/labs/style.css",
+    "public/sites/acl-anthology/index.html",
     "public/sites/agora/index.html",
     "public/sites/ai-sdk/index.html",
     "public/sites/artic/index.html",
@@ -57,6 +58,8 @@
     "public/sites/lefttosolve/index.html",
     "public/sites/museumsvic/index.html",
     "public/sites/omarchy/index.html",
+    "public/sites/openai-agents-js/index.html",
+    "public/sites/openai-agents-python/index.html",
     "public/sites/spacex/index.html",
     "public/sites/tanstack/index.html",
     "public/sites/temporal/index.html"
