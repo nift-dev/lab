@@ -309,7 +309,7 @@ parts.append(f'''<section class="chapter wrap" id="evidence">
      ['Agent migration','<code>nift-experiments/lefttosolve-agent</code> @ <code>'+esc(M['agent'])+'</code>'],
      ['Nift','v4.20.0 Linux binary SHA-256 <code>'+esc(UP['nift_binary']['sha256'])+'</code>'],
      ['Host','Linode <code>'+str(d['linode']['id'])+'</code>, g6-dedicated-4, ap-southeast (Sydney), 4 vCPU / 8 GiB / 160 GB; Node v24.22.0, Python 3.12.3, nginx 1.24'],
-     ['Cost','US$0.108/hour list price; host deleted after evidence capture; approximate campaign total ~US$0.4–0.5 including report build (teardown receipt in evidence)']])}
+     ['Cost','List price US$0.108/hour; approximately US$0.36 for this campaign (hourly billing). Host deleted after publication; teardown receipt recorded in evidence main branch after deletion.']])}
   <pre><code># read-only upstream checkout at the pinned commit, with data/gen built
 git clone https://github.com/nift-experiments/lefttosolve.git
 git clone https://github.com/nift-experiments/lefttosolve-agent.git
