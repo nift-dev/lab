@@ -1,0 +1,1 @@
+{"schema":1,"slug":"acl-anthology","title":"ACL Anthology: a Nift migration experiment","publication_state":"released","published_at":"2026-12-23","evidence":{"commit":"058a4a9633c958b837bd0e6c887219552ef9a6c3","path":"sites/acl-anthology/20261223-v420"},"measured_commits":{"upstream":"52af33d12cd14ff3fb543df3fd6ff2b00953ffce","faithful":"d16a77a","agent":"f60bfef"}}

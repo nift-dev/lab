@@ -134,6 +134,11 @@
       "name": "sites/lefttosolve/",
       "title": "LeftToSolve: 62,827 problems, two static inheritances",
       "template": "templates/sites/lefttosolve/template.html"
+    },
+    {
+      "name": "sites/acl-anthology/",
+      "title": "ACL Anthology: a Nift migration experiment",
+      "template": "templates/sites/acl-anthology/template.html"
     }
   ]
 }

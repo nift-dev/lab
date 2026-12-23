@@ -205,5 +205,20 @@
     "experiment_repo": "https://github.com/nift-experiments/lefttosolve",
     "agent_repo": "https://github.com/nift-experiments/lefttosolve-agent",
     "date": "2026-12-23"
+  },
+  {
+    "name": "ACL Anthology",
+    "slug": "acl-anthology",
+    "page": "sites/acl-anthology/",
+    "description": "An experimental Hugo-to-Nift migration of the ACL Anthology: 300,278 routes, two migrations, incremental publication, memory and correctness, with a candid academic-archive assessment.",
+    "category": "Migration / academic archive / performance study",
+    "status": "Results published",
+    "upstream_framework": "Hugo + Python library",
+    "page_count": "300,278 HTML routes",
+    "upstream_repo": "https://github.com/acl-org/acl-anthology",
+    "upstream_commit": "52af33d12cd14ff3fb543df3fd6ff2b00953ffce",
+    "experiment_repo": "https://github.com/nift-experiments/acl-anthology",
+    "agent_repo": "https://github.com/nift-experiments/acl-anthology-agent",
+    "date": "2026-12-23"
   }
 ]
