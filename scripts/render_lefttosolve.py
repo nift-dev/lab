@@ -327,7 +327,7 @@ parts.append(f'''<section class="chapter wrap" id="limits">
 parts.append(f'''<section class="chapter wrap" id="evidence">
   <p class="eyebrow">12 · Evidence and reproduction</p>
   <h2>Pinned revisions, raw observations and plan</h2>
-  <p class="intro">Raw JSON, logs, portability receipts, clean-equivalence receipt, source manifest and teardown receipt are published in lab-evidence at commit <code>{esc(E['commit'][:12])}</code>. The baseline evidence remains at commit <code>{BASE['evidence_commit'][:12]}</code>.</p>
+  <p class="intro">Raw JSON, logs, portability receipts, clean-equivalence receipt and source manifest are pinned in lab-evidence at commit <code>{esc(E['commit'][:12])}</code>; the teardown receipt is recorded in the following evidence commit. The baseline evidence remains at commit <code>{BASE['evidence_commit'][:12]}</code>.</p>
   <p class="actions"><a class="button" href="{EV_URL}">Production-readiness evidence ↗</a><a class="button alt" href="{BASE_URL}">Baseline v4.20 evidence ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve/tree/{M['faithful']}">Faithful at {M['faithful'][:7]} ↗</a><a class="button alt" href="https://github.com/nift-experiments/lefttosolve-agent/tree/{M['agent']}">Agent at {M['agent'][:7]} ↗</a><a class="button alt" href="https://github.com/lefttosolve2/open-math-agents/tree/{M['upstream']}">Upstream at {M['upstream'][:7]} ↗</a></p>
   {table('Pinned revisions and campaign hosts',
     ['Item','Value'],
