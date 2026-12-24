@@ -1,427 +1,498 @@
 {
-  "host": {
-    "hostname": "localhost",
-    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
-    "ncpu": 6,
-    "region": "ap-southeast",
-    "region_label": "Sydney",
-    "plan": "g6-standard-6",
-    "vcpu": 6,
-    "ram_gib": 16,
-    "disk_gb": 320,
-    "price_hour": 0.144,
-    "id": 114603920,
-    "ip": "172.105.174.50",
-    "created": 1798046163.5261397,
-    "deleted": 1798067163.7281106
+  "round": "round-two",
+  "generated": "2026-12-24T05:05:55Z",
+  "lifecycle": {
+    "hosts": [
+      {
+        "name": "nhm2",
+        "label": "nift-nhm-r2",
+        "id": 114625666,
+        "ip": "172.105.181.22",
+        "region": "ap-southeast",
+        "plan": "g6-standard-6",
+        "created": 1798069523.058061,
+        "deleted": 1798088715.6979775,
+        "hours": 5.33,
+        "cost": 0.77,
+        "status": "deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "nhm2b",
+        "label": "nift-nhm-r2b",
+        "id": 114630702,
+        "ip": "194.195.248.161",
+        "region": "ap-southeast",
+        "plan": "g6-standard-6",
+        "created": 1798074455.110531,
+        "deleted": 1798086963.75137,
+        "hours": 3.47,
+        "cost": 0.5,
+        "status": "deleted; API GET confirmed HTTP 404"
+      }
+    ],
+    "total_hours": 8.8,
+    "total_cost": 1.27,
+    "prior_round1_cost_usd": 0.84,
+    "combined_cost_usd": 2.11
   },
-  "full_records": 7204791,
-  "raw_total": 7204791,
-  "stages": {
+  "raw": {
+    "ok": true,
+    "families": {
+      "specimens": {
+        "records": 6343174,
+        "unique_ids": 6343174,
+        "duplicates": 0,
+        "pages": 6348,
+        "errors": [],
+        "ok": true
+      },
+      "indexlots": {
+        "records": 861584,
+        "unique_ids": 861584,
+        "duplicates": 0,
+        "pages": 913,
+        "errors": [],
+        "ok": true
+      },
+      "artefacts": {
+        "records": 33,
+        "unique_ids": 33,
+        "duplicates": 0,
+        "pages": 7,
+        "errors": [],
+        "ok": true
+      }
+    },
+    "total": 7204791,
+    "seconds": 185.15
+  },
+  "modes": {
     "faithful": {
-      "1000": {
-        "prepare_time": {
-          "wall_s": 1.06,
-          "max_rss_mib": 61.25
-        },
-        "nift_build_time": {
-          "wall_s": 0.45,
-          "max_rss_mib": 10.113
-        },
-        "search_time": {
-          "wall_s": 0.07,
-          "max_rss_mib": 18.0
-        },
-        "noop_runs": [
-          {
-            "wall_s": 0.01,
-            "max_rss_mib": 8.738
-          },
-          {
-            "wall_s": 0.01,
-            "max_rss_mib": 8.738
-          },
-          {
-            "wall_s": 0.01,
-            "max_rss_mib": 8.484
-          }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-1000/generated/search.sqlite",
-          "bytes": 815104,
-          "records": 1000,
-          "families": {
-            "specimens": 880,
-            "indexlots": 119,
-            "artefacts": 1
-          },
-          "seconds": 0.031,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
-        },
-        "sizes_bytes": {
-          "public": 6624111,
-          "generated": 4095384,
-          ".nift": 1588853
-        },
-        "public_files": 1021,
-        "context_files": 1017
+      "baseline": {
+        "prepare_s": 689.9,
+        "nift_full_s": 4044.0,
+        "nift_full_rss_mib": 8747.6,
+        "search_build_s": 390.13,
+        "noop_median_s": 91.99,
+        "search_old": 39.4262,
+        "search_new": 8.5495
       },
-      "10000": {
-        "prepare_time": {
-          "wall_s": 1.17,
-          "max_rss_mib": 177.375
-        },
-        "nift_build_time": {
-          "wall_s": 3.79,
-          "max_rss_mib": 17.539
-        },
-        "search_time": {
-          "wall_s": 0.34,
-          "max_rss_mib": 31.5
-        },
-        "noop_runs": [
-          {
-            "wall_s": 0.13,
-            "max_rss_mib": 14.164
-          },
-          {
-            "wall_s": 0.12,
-            "max_rss_mib": 14.414
-          },
-          {
-            "wall_s": 0.12,
-            "max_rss_mib": 14.289
-          }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-10000/generated/search.sqlite",
-          "bytes": 8355840,
-          "records": 10000,
-          "families": {
-            "specimens": 8804,
-            "indexlots": 1195,
-            "artefacts": 1
-          },
-          "seconds": 0.291,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
-        },
-        "sizes_bytes": {
-          "public": 62629110,
-          "generated": 39414303,
-          ".nift": 15703593
-        },
-        "public_files": 10021,
-        "context_files": 10017
+      "partition": {
+        "wall_s": 2095.549,
+        "peak_aggregate_rss_mib": 1063.117,
+        "noop_median_s": 65.359,
+        "nift_bytes": 4028624388
       },
-      "100000": {
-        "prepare_time": {
-          "wall_s": 11.79,
-          "max_rss_mib": 543.445
+      "native": {
+        "project_state": {
+          "page_cache_exists": false,
+          "tracked_json_bytes": 1131409397,
+          "nift_public_files": [
+            "index.info.json"
+          ]
         },
-        "nift_build_time": {
-          "wall_s": 42.59,
-          "max_rss_mib": 140.941
+        "nift_version": "/root/bin/nift",
+        "homepage": {
+          "rc": 0,
+          "wall_s": 71.693,
+          "max_rss_mib": 4272.656,
+          "user_s": 76.87,
+          "system_s": 15.26
         },
-        "search_time": {
-          "wall_s": 4.19,
-          "max_rss_mib": 108.996
+        "root_slash": {
+          "rc": 1,
+          "wall_s": 15.266,
+          "stdout_tail": "not tracking:\n /\ntime taken: 14.983458 seconds\n"
         },
-        "noop_runs": [
-          {
-            "wall_s": 0.74,
-            "max_rss_mib": 61.473
+        "single_noop": {
+          "name": "dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/1",
+          "build": {
+            "rc": 0,
+            "wall_s": 17.055,
+            "max_rss_mib": 3195.859,
+            "user_s": 11.13,
+            "system_s": 6.9
           },
-          {
-            "wall_s": 0.57,
-            "max_rss_mib": 61.855
+          "page_bytes_changed": false,
+          "page_mtime_changed": true
+        },
+        "single_edit": {
+          "name": "dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/1",
+          "prepare_s": 0.057,
+          "build": {
+            "rc": 0,
+            "wall_s": 18.374,
+            "max_rss_mib": 3195.742,
+            "user_s": 12.11,
+            "system_s": 7.49
           },
-          {
-            "wall_s": 1.27,
-            "max_rss_mib": 61.5
+          "marker_found": true,
+          "revert_prepare_s": 0.046,
+          "revert_build_s": 17.584,
+          "restored": true,
+          "pipeline_total_s": 18.431
+        },
+        "batches": {
+          "10": {
+            "records": 10,
+            "prepare_s": 0.045,
+            "build": {
+              "rc": 0,
+              "wall_s": 17.343,
+              "max_rss_mib": 3196.121,
+              "user_s": 11.22,
+              "system_s": 6.8
+            },
+            "marked": 10,
+            "changed_bytes": 10,
+            "revert_build_s": 18.312,
+            "restored": 10
+          },
+          "10_separate": {
+            "prepare_s": 0.05,
+            "total_wall_s": 179.267,
+            "invocations": [
+              17.717,
+              17.032,
+              19.222,
+              16.952,
+              17.717,
+              19.206,
+              17.928,
+              17.782,
+              17.988,
+              17.723
+            ],
+            "max_rss_mib": 3195.996,
+            "marked": 10,
+            "restored": 10
+          },
+          "100": {
+            "records": 100,
+            "prepare_s": 0.108,
+            "build": {
+              "rc": 0,
+              "wall_s": 16.392,
+              "max_rss_mib": 3196.906,
+              "user_s": 10.39,
+              "system_s": 6.65
+            },
+            "marked": 100,
+            "changed_bytes": 100,
+            "revert_build_s": 18.329,
+            "restored": 100
+          },
+          "1000": {
+            "records": 1000,
+            "prepare_s": 1.203,
+            "build": {
+              "rc": 0,
+              "wall_s": 21.153,
+              "max_rss_mib": 3197.988,
+              "user_s": 14.46,
+              "system_s": 8.09
+            },
+            "marked": 1000,
+            "changed_bytes": 1000,
+            "revert_build_s": 20.878,
+            "restored": 1000
           }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-100000/generated/search.sqlite",
-          "bytes": 77180928,
-          "records": 100000,
-          "families": {
-            "specimens": 88041,
-            "indexlots": 11958,
-            "artefacts": 1
+        },
+        "shared_template": {
+          "template": "/root/stages/r2-opt-faithful/templates/record_specimen.html",
+          "build": {
+            "rc": 0,
+            "wall_s": 20.686,
+            "max_rss_mib": 3195.77
           },
-          "seconds": 4.128,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+          "target_marked": true,
+          "other_marked": false,
+          "other_hash_unchanged": true,
+          "revert_build_s": 20.085,
+          "restored_hash": true
         },
-        "sizes_bytes": {
-          "public": 718951431,
-          "generated": 437399635,
-          ".nift": 56257077
-        },
-        "public_files": 100023,
-        "context_files": 100017
-      },
-      "500000": {
-        "prepare_time": {
-          "wall_s": 38.9,
-          "max_rss_mib": 683.613
-        },
-        "nift_build_time": {
-          "wall_s": 231.15,
-          "max_rss_mib": 604.551
-        },
-        "search_time": {
-          "wall_s": 22.09,
-          "max_rss_mib": 244.941
-        },
-        "noop_runs": [
-          {
-            "wall_s": 1.91,
-            "max_rss_mib": 267.648
+        "modes": {
+          "modified": {
+            "prepare_s": 0.044,
+            "build": {
+              "rc": 0,
+              "wall_s": 17.783,
+              "max_rss_mib": 3195.871,
+              "user_s": 11.67,
+              "system_s": 7.08
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 17.827
           },
-          {
-            "wall_s": 1.87,
-            "max_rss_mib": 268.121
+          "hash": {
+            "prepare_s": 0.044,
+            "build": {
+              "rc": 0,
+              "wall_s": 17.501,
+              "max_rss_mib": 3196.0,
+              "user_s": 10.41,
+              "system_s": 7.61
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 17.545
           },
-          {
-            "wall_s": 1.9,
-            "max_rss_mib": 268.129
+          "hybrid": {
+            "prepare_s": 0.049,
+            "build": {
+              "rc": 0,
+              "wall_s": 19.481,
+              "max_rss_mib": 3195.875,
+              "user_s": 12.01,
+              "system_s": 8.54
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 19.53
           }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-500000/generated/search.sqlite",
-          "bytes": 377446400,
-          "records": 500000,
-          "families": {
-            "specimens": 440205,
-            "indexlots": 59793,
-            "artefacts": 2
-          },
-          "seconds": 21.973,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
         },
-        "sizes_bytes": {
-          "public": 3695905657,
-          "generated": 2254205645,
-          ".nift": 281237903
+        "phases": {
+          "rc": 0,
+          "wall_s": 18.04,
+          "max_rss_mib": 3196.031,
+          "phases": [
+            "PHASE load_config 2 ms",
+            "PHASE tracked_hash 1613 ms size=1131409397",
+            "PHASE tracked_cache load=1 4620 ms",
+            "PHASE load_tracking_inner_total 6234 ms",
+            "PHASE load_tracking 6374 ms",
+            "PHASE watch_load 0 ms",
+            "PHASE ensure_info_pack 0 ms",
+            "PHASE ensure_dir_snapshot 0 ms",
+            "PHASE project_open_total 6378 ms"
+          ],
+          "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 17.753865 seconds\n"
         },
-        "public_files": 500031,
-        "context_files": 500017
-      },
-      "1000000": {
-        "prepare_time": {
-          "wall_s": 62.77,
-          "max_rss_mib": 640.535
-        },
-        "nift_build_time": {
-          "wall_s": 421.3,
-          "max_rss_mib": 1203.02
-        },
-        "search_time": {
-          "wall_s": 43.34,
-          "max_rss_mib": 245.207
-        },
-        "noop_runs": [
-          {
-            "wall_s": 3.93,
-            "max_rss_mib": 527.316
-          },
-          {
-            "wall_s": 3.75,
-            "max_rss_mib": 527.059
-          },
-          {
-            "wall_s": 4.04,
-            "max_rss_mib": 527.02
-          }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-1000000/generated/search.sqlite",
-          "bytes": 743530496,
-          "records": 1000000,
-          "families": {
-            "specimens": 880410,
-            "indexlots": 119585,
-            "artefacts": 5
-          },
-          "seconds": 43.251,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
-        },
-        "sizes_bytes": {
-          "public": 7277051022,
-          "generated": 4412804702,
-          ".nift": 562369331
-        },
-        "public_files": 1000041,
-        "context_files": 1000017
-      },
-      "2000000": {
-        "prepare_time": {
-          "wall_s": 126.95,
-          "max_rss_mib": 831.465
-        },
-        "nift_build_time": {
-          "wall_s": 937.28,
-          "max_rss_mib": 2395.059
-        },
-        "search_time": {
-          "wall_s": 89.85,
-          "max_rss_mib": 245.207
-        },
-        "noop_runs": [
-          {
-            "wall_s": 7.89,
-            "max_rss_mib": 1044.41
-          },
-          {
-            "wall_s": 7.61,
-            "max_rss_mib": 1044.48
-          },
-          {
-            "wall_s": 7.62,
-            "max_rss_mib": 1044.273
-          }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-2000000/generated/search.sqlite",
-          "bytes": 1481842688,
-          "records": 2000000,
-          "families": {
-            "specimens": 1760821,
-            "indexlots": 239170,
-            "artefacts": 9
-          },
-          "seconds": 89.768,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
-        },
-        "sizes_bytes": {
-          "public": 14578350539,
-          "generated": 8860643572,
-          ".nift": 1122005683
-        },
-        "public_files": 2000061,
-        "context_files": 2000017
-      },
-      "0": {
-        "prepare_time": {
-          "wall_s": 510.84,
-          "max_rss_mib": 984.93
-        },
-        "nift_build_time": {
-          "wall_s": 3450.33,
-          "max_rss_mib": 8748.871
-        },
-        "search_time": {
-          "wall_s": 338.83,
-          "max_rss_mib": 245.301
-        },
-        "noop_runs": [
-          {
-            "wall_s": 78.14,
-            "max_rss_mib": 3722.547
-          },
-          {
-            "wall_s": 81.51,
-            "max_rss_mib": 3732.805
-          },
-          {
-            "wall_s": 80.9,
-            "max_rss_mib": 3733.121
-          }
-        ],
-        "search_report": {
-          "database": "/root/stages/faithful-0/generated/search.sqlite",
-          "bytes": 5294518272,
-          "records": 7204791,
-          "families": {
-            "specimens": 6343174,
-            "indexlots": 861584,
-            "artefacts": 33
-          },
-          "seconds": 338.658,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
-        },
-        "sizes_bytes": {
-          "public": 53066288344,
-          "generated": 32121508966,
-          ".nift": 4028506917
-        },
-        "public_files": 7204956,
-        "context_files": 7204808
+        "final": {
+          "template_restored": true,
+          "config_restored": true,
+          "page1_restored": true,
+          "page2_unchanged": true,
+          "finished": "2026-12-24T04:37:17Z"
+        }
       }
     },
     "agent": {
-      "0": {
-        "prepare_time": {
-          "wall_s": 499.37,
-          "max_rss_mib": 1012.992
+      "baseline": {
+        "prepare_s": 534.47,
+        "nift_full_s": 1748.44,
+        "nift_full_rss_mib": 4794.7,
+        "search_build_s": 298.61,
+        "noop_median_s": 42.73,
+        "search_old": 24.0868,
+        "search_new": 6.1079
+      },
+      "partition": {
+        "wall_s": 1342.076,
+        "peak_aggregate_rss_mib": 635.582,
+        "noop_median_s": 36.388,
+        "nift_bytes": 1859946264
+      },
+      "native": {
+        "project_state": {
+          "page_cache_exists": false,
+          "tracked_json_bytes": 547821326,
+          "nift_public_files": [
+            "index.info.json",
+            "tracked-cache.bin",
+            "sidecar-cache.bin",
+            "dir-snapshot.bin",
+            "specimens"
+          ]
         },
-        "nift_build_time": {
-          "wall_s": 1967.97,
-          "max_rss_mib": 4792.957
+        "nift_version": "/root/bin/nift",
+        "homepage": {
+          "rc": 0,
+          "wall_s": 9.655,
+          "max_rss_mib": 1983.891,
+          "user_s": 5.8,
+          "system_s": 4.25
         },
-        "search_time": {
-          "wall_s": 319.79,
-          "max_rss_mib": 240.871
+        "root_slash": {
+          "rc": 1,
+          "wall_s": 7.204,
+          "stdout_tail": "not tracking:\n /\ntime taken: 7.106506 seconds\n"
         },
-        "noop_runs": [
-          {
-            "wall_s": 55.71,
-            "max_rss_mib": 2054.027
+        "single_noop": {
+          "name": "specimens/1",
+          "build": {
+            "rc": 0,
+            "wall_s": 10.29,
+            "max_rss_mib": 1983.758,
+            "user_s": 5.66,
+            "system_s": 4.97
           },
-          {
-            "wall_s": 42.84,
-            "max_rss_mib": 2053.969
+          "page_bytes_changed": false,
+          "page_mtime_changed": true
+        },
+        "single_edit": {
+          "name": "specimens/1",
+          "prepare_s": 0.048,
+          "build": {
+            "rc": 0,
+            "wall_s": 10.07,
+            "max_rss_mib": 1983.762,
+            "user_s": 5.68,
+            "system_s": 4.78
           },
-          {
-            "wall_s": 23.18,
-            "max_rss_mib": 2052.469
+          "marker_found": true,
+          "revert_prepare_s": 0.038,
+          "revert_build_s": 9.935,
+          "restored": true,
+          "pipeline_total_s": 10.118
+        },
+        "batches": {
+          "10": {
+            "records": 10,
+            "prepare_s": 0.043,
+            "build": {
+              "rc": 0,
+              "wall_s": 10.268,
+              "max_rss_mib": 1983.887,
+              "user_s": 5.98,
+              "system_s": 4.68
+            },
+            "marked": 10,
+            "changed_bytes": 10,
+            "revert_build_s": 9.915,
+            "restored": 10
+          },
+          "10_separate": {
+            "prepare_s": 0.043,
+            "total_wall_s": 103.202,
+            "invocations": [
+              10.137,
+              10.134,
+              10.011,
+              10.316,
+              10.285,
+              12.069,
+              10.028,
+              10.234,
+              10.168,
+              9.82
+            ],
+            "max_rss_mib": 1984.012,
+            "marked": 10,
+            "restored": 10
+          },
+          "100": {
+            "records": 100,
+            "prepare_s": 0.092,
+            "build": {
+              "rc": 0,
+              "wall_s": 10.581,
+              "max_rss_mib": 1984.527,
+              "user_s": 6.65,
+              "system_s": 4.68
+            },
+            "marked": 100,
+            "changed_bytes": 100,
+            "revert_build_s": 11.234,
+            "restored": 100
+          },
+          "1000": {
+            "records": 1000,
+            "prepare_s": 0.476,
+            "build": {
+              "rc": 0,
+              "wall_s": 11.433,
+              "max_rss_mib": 1984.789,
+              "user_s": 7.42,
+              "system_s": 4.9
+            },
+            "marked": 1000,
+            "changed_bytes": 1000,
+            "revert_build_s": 11.252,
+            "restored": 1000
           }
-        ],
-        "search_report": {
-          "database": "/root/stages/agent-0/generated/search.sqlite",
-          "bytes": 3565867008,
-          "records": 7204791,
-          "families": {
-            "specimens": 6343174,
-            "indexlots": 861584,
-            "artefacts": 33
+        },
+        "shared_template": {
+          "template": "/root/stages/r2-opt-agent/templates/record.html",
+          "build": {
+            "rc": 0,
+            "wall_s": 9.972,
+            "max_rss_mib": 1983.887
           },
-          "seconds": 319.709,
-          "schema": "records + contentless FTS5 (contentless_delete=1) + facet table"
+          "target_marked": true,
+          "other_marked": false,
+          "other_hash_unchanged": true,
+          "revert_build_s": 10.065,
+          "restored_hash": true
         },
-        "sizes_bytes": {
-          "public": 30826544283,
-          "generated": 26175153340,
-          ".nift": 1859864103
+        "modes": {
+          "modified": {
+            "prepare_s": 0.039,
+            "build": {
+              "rc": 0,
+              "wall_s": 9.967,
+              "max_rss_mib": 1983.98,
+              "user_s": 5.56,
+              "system_s": 4.75
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 10.006
+          },
+          "hash": {
+            "prepare_s": 0.039,
+            "build": {
+              "rc": 0,
+              "wall_s": 10.137,
+              "max_rss_mib": 1983.879,
+              "user_s": 5.74,
+              "system_s": 4.73
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 10.176
+          },
+          "hybrid": {
+            "prepare_s": 0.041,
+            "build": {
+              "rc": 0,
+              "wall_s": 10.506,
+              "max_rss_mib": 1984.004,
+              "user_s": 5.99,
+              "system_s": 4.86
+            },
+            "marker_found": true,
+            "restored": true,
+            "pipeline_total_s": 10.547
+          }
         },
-        "public_files": 7204956,
-        "context_files": 7204808
+        "phases": {
+          "rc": 0,
+          "wall_s": 10.47,
+          "max_rss_mib": 1983.891,
+          "phases": [
+            "PHASE load_config 0 ms",
+            "PHASE tracked_hash 810 ms size=547821326",
+            "PHASE tracked_cache load=1 2526 ms",
+            "PHASE load_tracking_inner_total 3337 ms",
+            "PHASE load_tracking 3424 ms",
+            "PHASE watch_load 0 ms",
+            "PHASE ensure_info_pack 0 ms",
+            "PHASE ensure_dir_snapshot 0 ms",
+            "PHASE project_open_total 3424 ms"
+          ],
+          "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 10.368595 seconds\n"
+        },
+        "final": {
+          "template_restored": true,
+          "config_restored": true,
+          "page1_restored": true,
+          "page2_unchanged": true,
+          "finished": "2026-12-24T04:24:45Z"
+        }
       }
     }
   },
-  "extra_keys": [
-    "acquisition_note",
-    "deployment",
-    "full_assessment",
-    "full_records",
-    "full_sizes",
-    "headline",
-    "incremental",
-    "inodes",
-    "inventory",
-    "lifecycle",
-    "limiting_factor",
-    "modes",
-    "noop_rss",
-    "raw_size",
-    "raw_total",
-    "recovery_text",
-    "scaling_note",
-    "scenarios",
-    "search",
-    "serving",
-    "swap",
-    "upstream",
-    "verification"
-  ]
+  "fixture_integration_ok": true
 }
