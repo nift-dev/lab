@@ -5,7 +5,7 @@
   "publication_state": "released",
   "published_at": "2026-12-24",
   "evidence": {
-    "commit": "71efa23a3b7d802939c9d792df806c09dd3b8916",
+    "commit": "750af3abae1b273763be23d74a5c397560388ae1",
     "path": "sites/acl-anthology/20261224-v420-r3"
   },
   "measured_commits": {
