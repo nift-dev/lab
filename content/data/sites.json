@@ -51,7 +51,7 @@
     "name": "ACL Anthology",
     "slug": "acl-anthology",
     "page": "sites/acl-anthology/",
-    "description": "Round-two Hugo-to-Nift migration of the ACL Anthology: authoritative XML→publication incremental pipeline, generated citations/search, Hugo-output independence, 300,278 routes and same-host measurements with candid limits.",
+    "description": "Round-three Hugo-to-Nift migration of the ACL Anthology: authoritative XML→publication pipeline with flat optional-content pages, incremental citations/search, 300,278 routes, complete publication in 3m29s–3m36s and candid memory/mode/scale limits.",
     "category": "Migration / academic archive / performance study",
     "status": "Results published",
     "upstream_framework": "Hugo + Python library",

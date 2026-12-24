@@ -1,1 +1,16 @@
-{"schema":1,"slug":"acl-anthology","title":"ACL Anthology: authoritative XML-to-publication Nift experiment","publication_state":"released","published_at":"2026-12-24","evidence":{"commit":"73d6e3a295c90c7452945443736da43c8850bf3a","path":"sites/acl-anthology/20261224-v420-r2"},"measured_commits":{"upstream":"52af33d12cd14ff3fb543df3fd6ff2b00953ffce","faithful":"e8b1ec0514f24cf05593061689bc253d76e3acbf","agent":"9b18b6d303ebd3bbadbe908d9fba8467dcd6e112"}}
+{
+  "schema": 1,
+  "slug": "acl-anthology",
+  "title": "ACL Anthology: authoritative XML-to-publication Nift experiment",
+  "publication_state": "released",
+  "published_at": "2026-12-24",
+  "evidence": {
+    "commit": "71efa23a3b7d802939c9d792df806c09dd3b8916",
+    "path": "sites/acl-anthology/20261224-v420-r3"
+  },
+  "measured_commits": {
+    "upstream": "52af33d12cd14ff3fb543df3fd6ff2b00953ffce",
+    "faithful": "cda4e788531d02ce77b65a876a17995da0b3ead7",
+    "agent": "ab05d7b8cc484bdcf916b87bd6b57986d8c39442"
+  }
+}
