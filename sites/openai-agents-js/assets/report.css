@@ -60,6 +60,8 @@ tr:last-child td{border-bottom:0}
 .evidence-list a{display:flex;justify-content:space-between;gap:1rem;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:.5rem .7rem;background:var(--panel)}
 .evidence-list a:hover{border-color:var(--violet)}
 footer{border-top:1px solid var(--line);padding:1.4rem 0 3rem;color:var(--muted);font-size:.78rem}
+.diagram-mobile{display:none}
+@media(max-width:560px){.diagram-mobile{display:block;font-size:.86rem;line-height:1.5;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.75rem .8rem;background:#100b14}.diagram-mobile p{margin:.35rem 0}.diagram-mobile strong{color:var(--mint)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:1fr}nav.top{display:none}}
 @media(max-width:560px){.metrics{grid-template-columns:1fr}.wrap{width:min(100% - 1.4rem,1160px)}h1{font-size:2.25rem}}
 

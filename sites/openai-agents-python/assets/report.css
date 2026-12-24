@@ -50,7 +50,7 @@ tr:last-child td{border-bottom:0}
 .evidence a:hover{border-color:var(--mint);color:var(--mint)}
 .evidence small{display:block;color:var(--muted);font-weight:400;margin-top:.15rem}
 footer{border-top:1px dashed var(--rule);padding:1.3rem 0 3rem;color:var(--muted);font:600 .72rem/1.5 ui-monospace,monospace}
-@media(max-width:860px){.cover{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.evidence{grid-template-columns:1fr}.cell{grid-template-columns:1fr;gap:.5rem}.cell-index{position:static}.labnav{display:none}}
+@media(max-width:860px){.cover{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.evidence{grid-template-columns:1fr}section.cell{grid-template-columns:1fr;gap:.5rem}.cell-index{position:static}.labnav{display:none}}
 @media(max-width:520px){.summary-strip{grid-template-columns:1fr}.sheet{width:min(100% - 1.4rem,1120px)}}
 
 body,p,li,td,th,a,figcaption,code{overflow-wrap:anywhere}
