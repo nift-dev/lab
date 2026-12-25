@@ -3,9 +3,9 @@
     "name": "Natural History Museum London",
     "slug": "naturalhistorymuseum",
     "page": "sites/naturalhistorymuseum/",
-    "description": "Round-two Natural History Museum London migration optimisation, updated for the v4.21.0 release: exact-candidate sub-second targeted builds on 7.2-million-page agent and faithful migrations, baseline comparison, metadata sizing, 64-way partitioning, guarded incremental integration, search gains and verification.",
+    "description": "Round-two Natural History Museum London migration optimisation plus v4.21.0 release update: 7,204,791 records reacquired, exact-final sub-second monolithic targeted builds at 7.2-million-page scale and about 15 MiB RSS, v4.20.0 historical baseline, metadata sizing, 64-way partitioning, guarded incremental integration, search gains and verification.",
     "category": "Migration / scientific collection scale study",
-    "status": "Round-two optimisation published",
+    "status": "Round-two optimisation + v4.21.0 update published",
     "upstream_framework": "CKAN 2.9.9.3 / MongoDB + Elasticsearch (versioned datastore)",
     "page_count": 7204791,
     "corpus_label": "7,204,791 pages",
@@ -13,7 +13,7 @@
     "upstream_commit": "151962a41d3895c36e70c2cd2eb87bdf0e1d4482",
     "experiment_repo": "https://github.com/nift-experiments/naturalhistorymuseum",
     "agent_repo": "https://github.com/nift-experiments/naturalhistorymuseum-agent",
-    "date": "2026-12-24"
+    "date": "2026-12-25"
   },
   {
     "name": "Museums Victoria Collections",
