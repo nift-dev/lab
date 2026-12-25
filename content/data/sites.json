@@ -3,7 +3,7 @@
     "name": "Natural History Museum London",
     "slug": "naturalhistorymuseum",
     "page": "sites/naturalhistorymuseum/",
-    "description": "Round-two Natural History Museum London migration optimisation: reacquired seven-million-record snapshot, same-snapshot baseline, native Nift v4.20.0 targeted builds, 64-way partitioning, guarded incremental integration, search gains and verification.",
+    "description": "Round-two Natural History Museum London migration optimisation, updated for the v4.21.0 release: exact-candidate sub-second targeted builds on 7.2-million-page agent and faithful migrations, baseline comparison, metadata sizing, 64-way partitioning, guarded incremental integration, search gains and verification.",
     "category": "Migration / scientific collection scale study",
     "status": "Round-two optimisation published",
     "upstream_framework": "CKAN 2.9.9.3 / MongoDB + Elasticsearch (versioned datastore)",
