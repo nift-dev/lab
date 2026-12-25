@@ -154,6 +154,11 @@
       "name": "sites/naturalhistorymuseum/",
       "title": "Natural History Museum London migration report",
       "template": "templates/sites/naturalhistorymuseum/template.html"
+    },
+    {
+      "name": "sites/smithsonian/",
+      "title": "Smithsonian Open Access migration report",
+      "template": "templates/sites/smithsonian/template.html"
     }
   ]
 }
