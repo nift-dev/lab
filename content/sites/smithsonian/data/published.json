@@ -39826,7 +39826,7 @@
     }
   },
   "lifecycle": {
-    "generated": "2026-12-26T03:16:35Z",
+    "generated": "2026-12-26T06:26:43Z",
     "hosts": [
       {
         "name": "faithful",
@@ -39875,6 +39875,18 @@
         "hours": 6.37,
         "cost_usd": 0.92,
         "status": "deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "supplementary",
+        "label": "nift-smithsonian-supp-12260341",
+        "id": 114841993,
+        "plan": "g6-standard-6",
+        "region": "ap-southeast",
+        "ip": "172.105.174.39",
+        "created": "2026-12-26T03:41:22.124547Z",
+        "hours": 2.76,
+        "cost_usd": 0.4,
+        "status": "deleted; API GET confirmed HTTP 404"
       }
     ],
     "volumes": [
@@ -39909,14 +39921,22 @@
         "hours": 6.35,
         "cost_usd": 0.89,
         "status": "detached then deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "supplementary",
+        "id": 20029647,
+        "size_gb": 1024,
+        "hours": 2.76,
+        "cost_usd": 0.39,
+        "status": "detached then deleted; API GET confirmed HTTP 404"
       }
     ],
     "price": {
       "host_hour_usd": 0.144,
       "volume_1024gb_hour_usd": 0.140274
     },
-    "total_instance_hours": 27.72,
-    "estimated_total_cost_usd": 7.87,
+    "total_instance_hours": 30.48,
+    "estimated_total_cost_usd": 8.66,
     "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution. Second campaign host/volume torn down after evidence collection; optimisation host 6.37 h / volume 6.35 h."
   },
   "optimisation": {
@@ -40238,5 +40258,1275 @@
     "verification_ok": true,
     "opinion": "After the second round I would still choose the faithful implementation as the default public migration because its navigation, templates and semantic presentation remain stronger; the optimisation round improves the shared operational layer rather than changing that editorial judgment. For an agent-primary maintenance model, the compact agent implementation is now materially cheaper to index and iterate: compressed search source, sharded search builds, and sub-second small incremental pipelines are concrete advantages. The remaining case for caution is Nift-core full-build and global reconciliation time, plus the need for production search relevance, rights/media ownership and a bounded Smithsonian pilot.",
     "faithful_build_note": "The second-round faithful full HTML build was stopped for campaign time budget after 96 min at 6,451,623 of 17,356,806 files; faithful full preparation and sharded search index completed, while the first-campaign complete faithful build and verification remain the full faithful evidence. An optimised faithful 100k build and fixture passed."
+  },
+  "supplementary": {
+    "full_search": {
+      "agent": {
+        "records": 17356747,
+        "seconds": 630.802,
+        "bytes": 18997006336,
+        "shards": 52
+      },
+      "faithful": {
+        "records": 17356747,
+        "seconds": 668.986,
+        "bytes": 18221305856,
+        "shards": 52
+      }
+    },
+    "single": {
+      "agent": {
+        "baseline": {
+          "n": 86,
+          "errors": 0,
+          "overall": {
+            "p50": 52.865,
+            "p95": 1579.466,
+            "p99": 2601.308,
+            "max": 3205.1,
+            "mean": 335.9
+          },
+          "classes": {
+            "broad": {
+              "n": 14,
+              "p50": 1511.784,
+              "p95": 1915.281,
+              "p99": 2601.308,
+              "max": 2601.3
+            },
+            "narrow": {
+              "n": 60,
+              "p50": 24.634,
+              "p95": 198.777,
+              "p99": 340.246,
+              "max": 364.8
+            },
+            "filter": {
+              "n": 8,
+              "p50": 57.258,
+              "p95": 3205.119,
+              "p99": 3205.119,
+              "max": 3205.1
+            },
+            "filtered_q": {
+              "n": 4,
+              "p50": 789.523,
+              "p95": 789.728,
+              "p99": 789.728,
+              "max": 789.7
+            }
+          }
+        },
+        "candidate": {
+          "n": 86,
+          "errors": 0,
+          "overall": {
+            "p50": 25.112,
+            "p95": 1360.121,
+            "p99": 1891.777,
+            "max": 1947.4,
+            "mean": 229.2
+          },
+          "classes": {
+            "broad": {
+              "n": 14,
+              "p50": 1316.84,
+              "p95": 1891.777,
+              "p99": 1947.363,
+              "max": 1947.4
+            },
+            "narrow": {
+              "n": 60,
+              "p50": 19.514,
+              "p95": 120.498,
+              "p99": 335.209,
+              "max": 350.4
+            },
+            "filter": {
+              "n": 8,
+              "p50": 2.341,
+              "p95": 25.112,
+              "p99": 25.112,
+              "max": 25.1
+            },
+            "filtered_q": {
+              "n": 4,
+              "p50": 249.044,
+              "p95": 249.062,
+              "p99": 249.062,
+              "max": 249.1
+            }
+          }
+        }
+      },
+      "faithful": {
+        "baseline": {
+          "n": 43,
+          "errors": 0,
+          "overall": {
+            "p50": 47.159,
+            "p95": 1359.103,
+            "p99": 2919.751,
+            "max": 2919.8,
+            "mean": 304.4
+          },
+          "classes": {
+            "broad": {
+              "n": 7,
+              "p50": 1209.635,
+              "p95": 2919.751,
+              "p99": 2919.751,
+              "max": 2919.8
+            },
+            "narrow": {
+              "n": 30,
+              "p50": 17.104,
+              "p95": 256.208,
+              "p99": 446.507,
+              "max": 446.5
+            },
+            "filter": {
+              "n": 4,
+              "p50": 83.833,
+              "p95": 1734.355,
+              "p99": 1734.355,
+              "max": 1734.4
+            },
+            "filtered_q": {
+              "n": 2,
+              "p50": 170.345,
+              "p95": 664.777,
+              "p99": 664.777,
+              "max": 664.8
+            }
+          }
+        },
+        "candidate": {
+          "n": 86,
+          "errors": 0,
+          "overall": {
+            "p50": 22.774,
+            "p95": 1090.792,
+            "p99": 1948.826,
+            "max": 2441.4,
+            "mean": 214.1
+          },
+          "classes": {
+            "broad": {
+              "n": 14,
+              "p50": 974.912,
+              "p95": 1948.826,
+              "p99": 2441.449,
+              "max": 2441.4
+            },
+            "narrow": {
+              "n": 60,
+              "p50": 19.223,
+              "p95": 117.498,
+              "p99": 328.066,
+              "max": 356.9
+            },
+            "filter": {
+              "n": 8,
+              "p50": 2.851,
+              "p95": 27.254,
+              "p99": 27.254,
+              "max": 27.3
+            },
+            "filtered_q": {
+              "n": 4,
+              "p50": 199.304,
+              "p95": 199.786,
+              "p99": 199.786,
+              "max": 199.8
+            }
+          }
+        }
+      }
+    },
+    "concurrency": {
+      "agent": {
+        "baseline": [
+          {
+            "clients": 1,
+            "req_per_s": 3.88,
+            "p50": 46.126,
+            "p90": 960.96,
+            "p95": 1016.672,
+            "p99": 2012.652,
+            "max": 2012.652,
+            "errors": 0,
+            "cpu_percent": 196.8,
+            "rss_mib": 234.2
+          },
+          {
+            "clients": 2,
+            "req_per_s": 3.71,
+            "p50": 190.063,
+            "p90": 1528.071,
+            "p95": 2049.437,
+            "p99": 2052.456,
+            "max": 2052.456,
+            "errors": 0,
+            "cpu_percent": 207.1,
+            "rss_mib": 236.0
+          },
+          {
+            "clients": 4,
+            "req_per_s": 5.39,
+            "p50": 711.282,
+            "p90": 1856.443,
+            "p95": 1859.8,
+            "p99": 1982.279,
+            "max": 1982.279,
+            "errors": 0,
+            "cpu_percent": 287.4,
+            "rss_mib": 225.0
+          },
+          {
+            "clients": 8,
+            "req_per_s": 7.03,
+            "p50": 953.594,
+            "p90": 2321.181,
+            "p95": 2324.342,
+            "p99": 2339.49,
+            "max": 2339.49,
+            "errors": 0,
+            "cpu_percent": 303.0,
+            "rss_mib": 247.0
+          },
+          {
+            "clients": 16,
+            "req_per_s": 5.27,
+            "p50": 2793.52,
+            "p90": 5402.865,
+            "p95": 5431.122,
+            "p99": 5528.569,
+            "max": 5528.569,
+            "errors": 0,
+            "cpu_percent": 191.4,
+            "rss_mib": 234.5
+          },
+          {
+            "clients": 32,
+            "req_per_s": 4.88,
+            "p50": 7503.854,
+            "p90": 9128.555,
+            "p95": 9299.565,
+            "p99": 9390.259,
+            "max": 9530.013,
+            "errors": 0,
+            "cpu_percent": 220.6,
+            "rss_mib": 240.2
+          },
+          {
+            "clients": 64,
+            "req_per_s": 6.07,
+            "p50": 9606.817,
+            "p90": 14387.526,
+            "p95": 15414.699,
+            "p99": 15433.668,
+            "max": 15437.177,
+            "errors": 0,
+            "cpu_percent": 207.9,
+            "rss_mib": 250.8
+          }
+        ],
+        "candidate": [
+          {
+            "clients": 1,
+            "req_per_s": 7.59,
+            "p50": 23.144,
+            "p90": 247.352,
+            "p95": 1038.672,
+            "p99": 1075.417,
+            "max": 1075.417,
+            "errors": 0,
+            "cpu_percent": 251.1,
+            "rss_mib": 607.5
+          },
+          {
+            "clients": 2,
+            "req_per_s": 11.71,
+            "p50": 40.103,
+            "p90": 254.364,
+            "p95": 1142.879,
+            "p99": 1862.166,
+            "max": 1995.431,
+            "errors": 0,
+            "cpu_percent": 375.3,
+            "rss_mib": 613.4
+          },
+          {
+            "clients": 4,
+            "req_per_s": 12.27,
+            "p50": 129.503,
+            "p90": 1138.098,
+            "p95": 1380.684,
+            "p99": 1798.6,
+            "max": 2059.777,
+            "errors": 0,
+            "cpu_percent": 425.6,
+            "rss_mib": 626.8
+          },
+          {
+            "clients": 8,
+            "req_per_s": 12.74,
+            "p50": 421.996,
+            "p90": 1221.452,
+            "p95": 1344.616,
+            "p99": 2127.371,
+            "max": 2266.119,
+            "errors": 0,
+            "cpu_percent": 441.6,
+            "rss_mib": 627.5
+          },
+          {
+            "clients": 16,
+            "req_per_s": 20.8,
+            "p50": 556.574,
+            "p90": 1595.676,
+            "p95": 1691.652,
+            "p99": 2448.989,
+            "max": 2850.691,
+            "errors": 0,
+            "cpu_percent": 483.8,
+            "rss_mib": 616.9
+          },
+          {
+            "clients": 32,
+            "req_per_s": 16.6,
+            "p50": 1084.065,
+            "p90": 3734.372,
+            "p95": 3878.813,
+            "p99": 4579.34,
+            "max": 4991.497,
+            "errors": 0,
+            "cpu_percent": 487.0,
+            "rss_mib": 610.8
+          },
+          {
+            "clients": 64,
+            "req_per_s": 18.86,
+            "p50": 2652.88,
+            "p90": 6379.414,
+            "p95": 6580.491,
+            "p99": 6734.408,
+            "max": 7936.977,
+            "errors": 0,
+            "cpu_percent": 526.8,
+            "rss_mib": 629.5
+          }
+        ]
+      },
+      "faithful": {
+        "baseline": [
+          {
+            "clients": 1,
+            "req_per_s": 3.83,
+            "p50": 51.406,
+            "p90": 1133.23,
+            "p95": 1368.449,
+            "p99": 1787.131,
+            "max": 1787.131,
+            "errors": 0,
+            "cpu_percent": 184.0,
+            "rss_mib": 222.3
+          },
+          {
+            "clients": 2,
+            "req_per_s": 4.56,
+            "p50": 131.574,
+            "p90": 1292.225,
+            "p95": 1668.05,
+            "p99": 1674.35,
+            "max": 1674.35,
+            "errors": 0,
+            "cpu_percent": 187.8,
+            "rss_mib": 221.7
+          },
+          {
+            "clients": 4,
+            "req_per_s": 5.43,
+            "p50": 537.884,
+            "p90": 1666.155,
+            "p95": 1676.297,
+            "p99": 1920.645,
+            "max": 1920.645,
+            "errors": 0,
+            "cpu_percent": 227.6,
+            "rss_mib": 219.9
+          },
+          {
+            "clients": 8,
+            "req_per_s": 6.91,
+            "p50": 1212.105,
+            "p90": 2479.204,
+            "p95": 2493.846,
+            "p99": 2633.318,
+            "max": 2633.318,
+            "errors": 0,
+            "cpu_percent": 261.6,
+            "rss_mib": 220.1
+          },
+          {
+            "clients": 16,
+            "req_per_s": 5.67,
+            "p50": 2538.235,
+            "p90": 4740.826,
+            "p95": 4923.505,
+            "p99": 5265.472,
+            "max": 5265.472,
+            "errors": 0,
+            "cpu_percent": 215.2,
+            "rss_mib": 241.8
+          },
+          {
+            "clients": 32,
+            "req_per_s": 5.56,
+            "p50": 5890.2,
+            "p90": 7144.85,
+            "p95": 7314.25,
+            "p99": 8447.152,
+            "max": 8447.152,
+            "errors": 0,
+            "cpu_percent": 223.6,
+            "rss_mib": 240.4
+          },
+          {
+            "clients": 64,
+            "req_per_s": 6.13,
+            "p50": 10748.961,
+            "p90": 14096.226,
+            "p95": 14264.093,
+            "p99": 14384.7,
+            "max": 14390.083,
+            "errors": 0,
+            "cpu_percent": 207.3,
+            "rss_mib": 245.3
+          }
+        ],
+        "candidate": [
+          {
+            "clients": 1,
+            "req_per_s": 8.99,
+            "p50": 18.512,
+            "p90": 191.589,
+            "p95": 963.616,
+            "p99": 1054.662,
+            "max": 1054.662,
+            "errors": 0,
+            "cpu_percent": 198.0,
+            "rss_mib": 431.0
+          },
+          {
+            "clients": 2,
+            "req_per_s": 13.11,
+            "p50": 26.742,
+            "p90": 222.433,
+            "p95": 1043.442,
+            "p99": 1434.532,
+            "max": 1509.806,
+            "errors": 0,
+            "cpu_percent": 349.9,
+            "rss_mib": 467.0
+          },
+          {
+            "clients": 4,
+            "req_per_s": 13.12,
+            "p50": 140.63,
+            "p90": 1059.252,
+            "p95": 1107.403,
+            "p99": 1410.82,
+            "max": 1439.04,
+            "errors": 0,
+            "cpu_percent": 352.6,
+            "rss_mib": 501.0
+          },
+          {
+            "clients": 8,
+            "req_per_s": 14.62,
+            "p50": 262.413,
+            "p90": 1259.494,
+            "p95": 1441.197,
+            "p99": 2026.278,
+            "max": 2556.49,
+            "errors": 0,
+            "cpu_percent": 413.2,
+            "rss_mib": 522.9
+          },
+          {
+            "clients": 16,
+            "req_per_s": 18.48,
+            "p50": 642.865,
+            "p90": 1749.11,
+            "p95": 1943.255,
+            "p99": 2338.213,
+            "max": 2954.474,
+            "errors": 0,
+            "cpu_percent": 440.1,
+            "rss_mib": 555.2
+          },
+          {
+            "clients": 32,
+            "req_per_s": 19.26,
+            "p50": 1441.01,
+            "p90": 2412.247,
+            "p95": 2857.598,
+            "p99": 3768.597,
+            "max": 4558.005,
+            "errors": 0,
+            "cpu_percent": 474.3,
+            "rss_mib": 573.5
+          },
+          {
+            "clients": 64,
+            "req_per_s": 24.04,
+            "p50": 2019.192,
+            "p90": 4549.289,
+            "p95": 4790.964,
+            "p99": 5607.779,
+            "max": 5730.198,
+            "errors": 0,
+            "cpu_percent": 495.1,
+            "rss_mib": 570.9
+          }
+        ]
+      }
+    },
+    "cold": {
+      "agent": [
+        {
+          "name": "title_1",
+          "cold_ms": 102.2,
+          "warm_after_cold_ms": 15.47,
+          "total": 1
+        },
+        {
+          "name": "exact_identifier_0",
+          "cold_ms": 514.43,
+          "warm_after_cold_ms": 192.09,
+          "total": 1
+        },
+        {
+          "name": "common_portrait",
+          "cold_ms": 2392.01,
+          "warm_after_cold_ms": 83.59,
+          "total": 154788
+        },
+        {
+          "name": "common_specimen",
+          "cold_ms": 11749.04,
+          "warm_after_cold_ms": 1017.57,
+          "total": 1714554
+        },
+        {
+          "name": "uncommon_okapi",
+          "cold_ms": 122.37,
+          "warm_after_cold_ms": 12.73,
+          "total": 103
+        },
+        {
+          "name": "zero_zzzz",
+          "cold_ms": 26.16,
+          "warm_after_cold_ms": 6.9,
+          "total": 0
+        },
+        {
+          "name": "filter_unit_botany",
+          "cold_ms": 11.58,
+          "warm_after_cold_ms": 1.41,
+          "total": 4587689
+        },
+        {
+          "name": "filter_unit_botany_specimen",
+          "cold_ms": 10013.11,
+          "warm_after_cold_ms": 259.48,
+          "total": 186091
+        },
+        {
+          "name": "filter_type_component",
+          "cold_ms": 138.79,
+          "warm_after_cold_ms": 23.06,
+          "total": 2800929
+        },
+        {
+          "name": "broad_page2",
+          "cold_ms": 10962.17,
+          "warm_after_cold_ms": 1015.07,
+          "total": 1714554
+        }
+      ],
+      "faithful": [
+        {
+          "name": "title_1",
+          "cold_ms": 45.01,
+          "warm_after_cold_ms": 11.09,
+          "total": 1
+        },
+        {
+          "name": "exact_identifier_0",
+          "cold_ms": 576.52,
+          "warm_after_cold_ms": 117.75,
+          "total": 1
+        },
+        {
+          "name": "common_portrait",
+          "cold_ms": 2466.43,
+          "warm_after_cold_ms": 82.89,
+          "total": 154113
+        },
+        {
+          "name": "common_specimen",
+          "cold_ms": 7951.47,
+          "warm_after_cold_ms": 853.66,
+          "total": 1356539
+        },
+        {
+          "name": "uncommon_okapi",
+          "cold_ms": 112.28,
+          "warm_after_cold_ms": 10.23,
+          "total": 103
+        },
+        {
+          "name": "zero_zzzz",
+          "cold_ms": 23.64,
+          "warm_after_cold_ms": 7.46,
+          "total": 0
+        },
+        {
+          "name": "filter_unit_botany",
+          "cold_ms": 13.09,
+          "warm_after_cold_ms": 1.84,
+          "total": 4587689
+        },
+        {
+          "name": "filter_unit_botany_specimen",
+          "cold_ms": 8142.86,
+          "warm_after_cold_ms": 205.67,
+          "total": 163509
+        },
+        {
+          "name": "filter_type_component",
+          "cold_ms": 172.26,
+          "warm_after_cold_ms": 23.68,
+          "total": 2800929
+        },
+        {
+          "name": "broad_page2",
+          "cold_ms": 7986.03,
+          "warm_after_cold_ms": 872.57,
+          "total": 1356539
+        }
+      ]
+    },
+    "query_plans": {
+      "largest_shard": {
+        "unit": "NMNHBOTANY",
+        "source_unit": "NMNHBOTANY",
+        "file": "NMNHBOTANY.sqlite",
+        "records": 4587689,
+        "bytes": 5482237952,
+        "seconds": 586.85
+      },
+      "cases": [
+        {
+          "name": "fts_count_unfiltered_common",
+          "ms": 155.962,
+          "result": 186091,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ]
+          ]
+        },
+        {
+          "name": "fts_rank_top_unfiltered_common",
+          "ms": 11806.916,
+          "result": 20,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ],
+            [
+              19,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        {
+          "name": "fts_rank_explain_plan",
+          "ms": 334.025,
+          "result": 20,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 32:M1"
+            ]
+          ]
+        },
+        {
+          "name": "fts_rowid_top_unfiltered_common",
+          "ms": 9.838,
+          "result": 20,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ]
+          ]
+        },
+        {
+          "name": "fts_count_filtered_type",
+          "ms": 60968.007,
+          "result": 186091,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ],
+            [
+              9,
+              0,
+              0,
+              "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "name": "fts_rank_filtered_type",
+          "ms": 2853.731,
+          "result": 20,
+          "plan": [
+            [
+              5,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ],
+            [
+              10,
+              0,
+              0,
+              "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              25,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        {
+          "name": "filter_type_count",
+          "ms": 13978.259,
+          "result": 4587689,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH r USING COVERING INDEX idx_records_type (type=?)"
+            ]
+          ]
+        },
+        {
+          "name": "filter_type_top",
+          "ms": 0.063,
+          "result": 20,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SEARCH r USING COVERING INDEX idx_records_type (type=?)"
+            ]
+          ]
+        },
+        {
+          "name": "filter_unit_count",
+          "ms": 214229.838,
+          "result": 4587689,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN r"
+            ]
+          ]
+        },
+        {
+          "name": "records_by_rid",
+          "ms": 0.158,
+          "result": 20,
+          "plan": [
+            [
+              2,
+              0,
+              0,
+              "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "name": "fts_unfiltered_uncommon",
+          "ms": 2.171,
+          "result": 34,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+            ]
+          ]
+        }
+      ]
+    },
+    "equivalence": {
+      "modes": [
+        {
+          "mode": "agent",
+          "queries": 43,
+          "diffs": 0
+        },
+        {
+          "mode": "faithful",
+          "queries": 43,
+          "diffs": 0
+        }
+      ]
+    },
+    "negative_controls": {
+      "baseline_pass": {
+        "ok": true,
+        "rc": 0,
+        "problems": []
+      },
+      "missing_record_and_fts": {
+        "ok": false,
+        "rc": 1,
+        "problems": [
+          "search record count 100246 != prepared records 100247",
+          "unit facet sum 100247 != records 100246",
+          "type facet sum 100247 != records 100246"
+        ]
+      },
+      "missing_fts_row": {
+        "ok": false,
+        "rc": 1,
+        "problems": [
+          "FTS row count 100246 != records 100247"
+        ]
+      },
+      "stale_facet_count": {
+        "ok": false,
+        "rc": 1,
+        "problems": [
+          "type facet sum 100244 != records 100247"
+        ]
+      },
+      "missing_shard": {
+        "ok": false,
+        "rc": 1,
+        "problems": [
+          "missing shard AAA.sqlite",
+          "search record count 97687 != prepared records 100247",
+          "unit facet sum 100247 != records 97687",
+          "type facet sum 100247 != records 97687"
+        ]
+      }
+    },
+    "settled": {
+      "agent": {
+        "first_s": 0.3187,
+        "first_rebuilt": 0,
+        "settled_s": [
+          0.3044,
+          0.3215,
+          0.2757,
+          0.3198,
+          0.3083
+        ],
+        "settled_rebuilt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dirty_s": 0.3576,
+        "dirty_rebuilt": 3,
+        "targeted_rebuild_s": 0.0151,
+        "targeted_repeat_s": 0.02
+      },
+      "faithful": {
+        "first_s": 0.2043,
+        "first_rebuilt": 0,
+        "settled_s": [
+          0.202,
+          0.1859,
+          0.1997,
+          0.2365,
+          0.1967
+        ],
+        "settled_rebuilt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dirty_s": 0.3034,
+        "dirty_rebuilt": 3,
+        "targeted_rebuild_s": 0.0175,
+        "targeted_repeat_s": 0.0142
+      }
+    },
+    "serving": {
+      "agent": {
+        "static_record_hot": {
+          "rps": 12650.344,
+          "p50": 4.248,
+          "p95": 11.848,
+          "p99": 16.293,
+          "p999": 22.327,
+          "errors": 0
+        },
+        "static_home_hot": {
+          "rps": 14418.667,
+          "p50": 3.691,
+          "p95": 10.605,
+          "p99": 14.558,
+          "p999": 19.537,
+          "errors": 0
+        },
+        "mixed_1000": {
+          "rps": 11545.234,
+          "p50": 4.75,
+          "p95": 12.689,
+          "p99": 17.606,
+          "p999": 26.501,
+          "errors": 0
+        },
+        "large_working_set_10000": {
+          "rps": 10018.16,
+          "p50": 5.669,
+          "p95": 14.271,
+          "p99": 21.017,
+          "p999": 30.252,
+          "errors": 0
+        },
+        "mixed_with_search_api": {
+          "rps": 9595.932,
+          "p50": 3.473,
+          "p95": 11.253,
+          "p99": 17.637,
+          "p999": 177.053,
+          "errors": 0
+        },
+        "mixed_1000_gzip_off": {
+          "rps": 58517.235,
+          "p50": 0.581,
+          "p95": 3.596,
+          "p99": 5.321,
+          "p999": 7.875,
+          "errors": 0
+        }
+      },
+      "faithful": {
+        "static_record_hot": {
+          "rps": 12059.326,
+          "p50": 4.581,
+          "p95": 12.18,
+          "p99": 16.568,
+          "p999": 22.889,
+          "errors": 0
+        },
+        "static_home_hot": {
+          "rps": 11385.912,
+          "p50": 4.852,
+          "p95": 12.875,
+          "p99": 17.341,
+          "p999": 23.25,
+          "errors": 0
+        },
+        "mixed_1000": {
+          "rps": 10855.659,
+          "p50": 5.049,
+          "p95": 13.805,
+          "p99": 19.072,
+          "p999": 27.892,
+          "errors": 0
+        },
+        "large_working_set_10000": {
+          "rps": 9620.585,
+          "p50": 5.596,
+          "p95": 16.296,
+          "p99": 24.263,
+          "p999": 51,
+          "errors": 0
+        },
+        "mixed_with_search_api": {
+          "rps": 10042.798,
+          "p50": 4.842,
+          "p95": 13.376,
+          "p99": 18.667,
+          "p999": 108.698,
+          "errors": 0
+        },
+        "mixed_1000_gzip_off": {
+          "rps": 52257.363,
+          "p50": 0.668,
+          "p95": 3.949,
+          "p99": 5.818,
+          "p999": 8.66,
+          "errors": 0
+        }
+      }
+    },
+    "v420": {
+      "target": "object/aaa/AAA.dickelea_ref65",
+      "warmups_excluded": true,
+      "rows": {
+        "v420": [
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1414,
+            "internal_s": 0.136,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136003 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1381,
+            "internal_s": 0.1329,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132947 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1379,
+            "internal_s": 0.133,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132985 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1435,
+            "internal_s": 0.1388,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138816 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1396,
+            "internal_s": 0.1347,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134696 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1577,
+            "internal_s": 0.1527,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.152721 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1498,
+            "internal_s": 0.1444,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.14444 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.136,
+            "internal_s": 0.1306,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.13061 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1492,
+            "internal_s": 0.1441,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.14413 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1387,
+            "internal_s": 0.1335,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.133492 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1398,
+            "internal_s": 0.1346,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134602 seconds\n"
+          },
+          {
+            "tag": "v420",
+            "rc": 0,
+            "wall_s": 0.1428,
+            "internal_s": 0.1373,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.137335 seconds\n"
+          }
+        ],
+        "v421": [
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1436,
+            "internal_s": 0.1382,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138196 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.129,
+            "internal_s": 0.1241,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.124052 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1376,
+            "internal_s": 0.1323,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132302 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1315,
+            "internal_s": 0.1268,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.126824 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1355,
+            "internal_s": 0.1304,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.130388 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1348,
+            "internal_s": 0.1294,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.129352 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1421,
+            "internal_s": 0.1364,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.13645 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1417,
+            "internal_s": 0.1365,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136507 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1416,
+            "internal_s": 0.136,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.135977 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1397,
+            "internal_s": 0.1345,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134539 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.1442,
+            "internal_s": 0.1384,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138397 seconds\n"
+          },
+          {
+            "tag": "v421",
+            "rc": 0,
+            "wall_s": 0.142,
+            "internal_s": 0.1367,
+            "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136708 seconds\n"
+          }
+        ]
+      },
+      "v420": {
+        "n": 12,
+        "wall_median": 0.1406,
+        "wall_min": 0.136,
+        "wall_max": 0.1577,
+        "internal_median": 0.1353,
+        "internal_min": 0.1306,
+        "internal_max": 0.1527
+      },
+      "v421": {
+        "n": 12,
+        "wall_median": 0.1406,
+        "wall_min": 0.129,
+        "wall_max": 0.1442,
+        "internal_median": 0.1353,
+        "internal_min": 0.1241,
+        "internal_max": 0.1384
+      }
+    },
+    "nhm_comparison": {
+      "source": "Natural History Museum London round-three evidence",
+      "agent_noop_full_s": 13.24,
+      "faithful_noop_full_s": 37.45,
+      "note": "NHM round-three complete no-op measurements were 13.24 s agent / 37.45 s faithful on 7.2M pages; Smithsonian 100k settled no-ops here are 0.30 s agent / 0.20 s faithful. Full-scale Smithsonian settled no-op was not re-run because no complete public output tree was retained; old 293\u2013296 s values were not settled no-ops and are not used to infer scaling."
+    },
+    "search_findings": [
+      "SQLite plans on the 4.59M-record NMNHBOTANY shard showed filter-only unit counts used a full records scan (4.4 s warm, >23 s under cache pressure) and type counts scanned the whole index (0.6 s warm, 14 s cold); both now use exact facet/manifest counts.",
+      "Query fan-out exhausted a shared 8-worker pool and 52 single-connection shard locks; at 64 clients baseline throughput was 6.1 req/s at ~208% CPU with 14.4 s p95. Candidate uses 32 pool workers, 2 read-only connections per shard and backlog 128, reaching ~19\u201324 req/s at ~490\u2013530% CPU with zero errors in the tested workload.",
+      "Broad multi-million-match queries remain dominated by FTS5 bm25 ranking and exact counts; e.g. specimen/portrait/smithsonian broad p95 was ~1.9 s single-client and drove broad-inclusive concurrency tails. They are reported separately rather than truncating counts or changing ranking.",
+      "Per-shard imbalance was identified: NMNHBOTANY has 4.59M records and dominates broad-query shard time; NMNHENTO/NMNHINV also lead specimen ranks. Splitting large unit shards is recorded as next optimisation, not applied in this pass.",
+      "The response cache remains bounded (512 entries); all scaling/SQL diagnosis used SEARCH_NO_CACHE=1 to expose uncached database and queueing cost. Cached mixed serving was also measured separately."
+    ],
+    "optimisations_accepted": [
+      "Facet-derived exact counts and all/none filter elimination using per-shard/central facet tables; skip count SQL when result IDs are empty; exact output equivalence verified over 43 deterministic queries in both modes.",
+      "Configurable bounded shard fan-out: 32 global workers, 2 read-only SQLite connections per shard with Lifo queue, 128 listen backlog; request_queue_size and read-only connection settings retained.",
+      "Central facet index on (kind,count DESC) and fast startup facet-kind detection; server error responses instead of silent connection drops.",
+      "Response cache remains optional bounded cache (SEARCH_NO_CACHE=1 disables for controlled measurements); no external search service or SQLite replacement."
+    ],
+    "optimisations_rejected": [
+      "Capping/truncating exact result counts or disabling facets: rejected to preserve semantics.",
+      "Replacing SQLite FTS5 or introducing Elasticsearch/OpenSearch: rejected; simple sharded SQLite improvements delivered large gains.",
+      "Partitioning large unit shards at query time with rowid range filters: rejected (would rescan posting lists); true sub-shard rebuild deferred.",
+      "Ignoring broad-query cost or removing broad terms from the suite: rejected; broad queries reported separately as a known expensive class."
+    ],
+    "verification": "43/43 query payloads (status, total, results, facets) matched baseline exactly for agent and faithful after optimisations. Negative controls (missing record+FTS, missing FTS row, stale facet count, missing shard) all failed verification while baseline passed. Full agent verify_support search check passed after adding FTS-count coverage; snapshot/equivalence fixtures already passed previous round. Full Go exhaustive content verification and complete faithful full rebuild remain open for the next v4.22 publication.",
+    "v420_note": "Paired interleaved 12-rep runs on identical 100k faithful project copies after warm-up: v4.20.0 and v4.21.0 both 0.1406 s wall median / 0.1353 s internal median (targeted record). Initial unpaired warm-up was slower for v4.20 (0.374 s vs 0.134 s), explaining earlier 159 vs 191 ms as cache/warm-state/methodology noise rather than a genuine v4.21 regression. NHM v4.20 did not have the v4.21 targeted path, hence its large gain; Smithsonian v4.20 already accepted targeted record invocations.",
+    "full_search_verify": {
+      "agent_ok": true,
+      "faithful_ok": true
+    }
   }
 }
