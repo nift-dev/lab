@@ -40181,17 +40181,17 @@
         {
           "stage": "index_old",
           "seconds": 3.663,
-          "detail": "{\n  \"raw\": \"/data/subset100k\",\n  \"index\": \"/data/snap-old.sqlite\",\n  \"files\": 52,\n  \"records\": 99955,\n  \"skipped\": 0,\n  \"bytes\": 12374016,\n  \"seconds\": 3.559\n}\n"
+          "detail": "99955 records, 12374016 index bytes, 0 skipped"
         },
         {
           "stage": "index_new",
           "seconds": 3.757,
-          "detail": "{\n  \"raw\": \"/data/snap-new\",\n  \"index\": \"/data/snap-new.sqlite\",\n  \"files\": 52,\n  \"records\": 99952,\n  \"skipped\": 0,\n  \"bytes\": 12386304,\n  \"seconds\": 3.656\n}\n"
+          "detail": "99952 records, 12386304 index bytes, 0 skipped"
         },
         {
           "stage": "diff",
           "seconds": 0.298,
-          "detail": "{\n  \"old_index\": \"/data/snap-old.sqlite\",\n  \"new_index\": \"/data/snap-new.sqlite\",\n  \"old_records\": 99955,\n  \"new_records\": 99952,\n  \"events\": 99,\n  \"counts\": {\n    \"add\": 10,\n    \""
+          "detail": "99 events {'add': 10, 'update': 76, 'delete': 13}, 289813 event-file bytes"
         },
         {
           "stage": "old_prepare",
@@ -40216,12 +40216,12 @@
         {
           "stage": "incremental_apply",
           "seconds": 2.132,
-          "detail": "{\n  \"events\": 99,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"delete_requires_reconciliation\",\n    \"prepare_requested_fallback\"\n  ],\n  \"changed_shared\": [],\n  \"targets\": 0,\n"
+          "detail": "99 events, decision full, stages {'prepare': 0.578, 'nift_build': 0.8199, 'search_update': 0.5227, 'sitemaps': 0.1377}"
         },
         {
           "stage": "verify_equal",
           "seconds": 0,
-          "detail": "{\"public_files_old\": 100066, \"public_files_new\": 100066, \"public_diff_count\": 0, \"public_diff_sample\": [], \"sitemaps_equal\": true, \"search_rows_equal\": true, \"search_facets_equal\":"
+          "detail": "public diffs 0, sitemaps equal True, search rows/facets/FTS equal True/True/True, tracked equal True"
         }
       ]
     },
