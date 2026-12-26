@@ -39826,7 +39826,7 @@
     }
   },
   "lifecycle": {
-    "generated": "2026-12-25T19:23:22Z",
+    "generated": "2026-12-26T03:16:35Z",
     "hosts": [
       {
         "name": "faithful",
@@ -39863,6 +39863,18 @@
         "hours": 6.26,
         "cost_usd": 0.9,
         "status": "deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "optimisation",
+        "label": "nift-smithsonian-opt",
+        "id": 114812401,
+        "plan": "g6-standard-6",
+        "region": "ap-southeast",
+        "ip": "172.105.189.14",
+        "created": "2026-12-25T20:52:41",
+        "hours": 6.37,
+        "cost_usd": 0.92,
+        "status": "deleted; API GET confirmed HTTP 404"
       }
     ],
     "volumes": [
@@ -39889,14 +39901,342 @@
         "hours": 6.24,
         "cost_usd": 0.88,
         "status": "deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "optimisation",
+        "id": 20024505,
+        "size_gb": 1024,
+        "hours": 6.35,
+        "cost_usd": 0.89,
+        "status": "detached then deleted; API GET confirmed HTTP 404"
       }
     ],
     "price": {
       "host_hour_usd": 0.144,
       "volume_1024gb_hour_usd": 0.140274
     },
-    "total_instance_hours": 21.35,
-    "estimated_total_cost_usd": 6.06,
-    "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution."
+    "total_instance_hours": 27.72,
+    "estimated_total_cost_usd": 7.87,
+    "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution. Second campaign host/volume torn down after evidence collection; optimisation host 6.37 h / volume 6.35 h."
+  },
+  "optimisation": {
+    "full": {
+      "agent": {
+        "prepare_s": 1305.41,
+        "prepare_rss_mib": 3837.2,
+        "search_s": 739.988,
+        "search_db_bytes": 18997006336,
+        "build_s": 6525.0,
+        "build_rss_mib": 10961.9,
+        "build_complete": true,
+        "search_source_bytes": 6686016083
+      },
+      "faithful": {
+        "prepare_s": 1234.95,
+        "prepare_rss_mib": 4176.6,
+        "search_s": 772.181,
+        "search_db_bytes": 18221305856,
+        "build_complete": false,
+        "build_attempted_s": 5759.0,
+        "build_attempted_rss_mib": 7893.4,
+        "build_attempted_files": 6451623,
+        "build_attempted_total_files": 17356806
+      }
+    },
+    "storage": {
+      "search_source": {
+        "before": 42520504499,
+        "after": 6686016083,
+        "note": "Per-unit search source gzip-compressed during preparation"
+      },
+      "contexts": {
+        "before": 64222117557,
+        "after": null,
+        "note": "Agent record contexts drop unused arrays; faithful retains facet fields"
+      },
+      "search_db": {
+        "before": 19339014144,
+        "after": 18997006336,
+        "note": "Per-unit sharded SQLite FTS5; global facets in small facets.sqlite"
+      },
+      "public": {
+        "before": 87144368212,
+        "after": null,
+        "note": "Static HTML output remains the dominant byte and file-count cost"
+      }
+    },
+    "build_tuning": [
+      {
+        "label": "Monolithic Nift build, threads=1",
+        "shards": 1,
+        "threads": "1",
+        "workers": 1,
+        "wall_s": 66.13,
+        "peak_rss_mib": 121.7,
+        "result": "PASS"
+      },
+      {
+        "label": "Monolithic Nift build, threads=2",
+        "shards": 1,
+        "threads": "2",
+        "workers": 1,
+        "wall_s": 34.02,
+        "peak_rss_mib": 91.0,
+        "result": "PASS"
+      },
+      {
+        "label": "Monolithic Nift build, threads=4",
+        "shards": 1,
+        "threads": "4",
+        "workers": 1,
+        "wall_s": 18.46,
+        "peak_rss_mib": 125.7,
+        "result": "PASS"
+      },
+      {
+        "label": "Monolithic Nift build, threads=8",
+        "shards": 1,
+        "threads": "8",
+        "workers": 1,
+        "wall_s": 12.52,
+        "peak_rss_mib": 83.9,
+        "result": "PASS"
+      },
+      {
+        "label": "Monolithic Nift build, threads=12",
+        "shards": 1,
+        "threads": "12",
+        "workers": 1,
+        "wall_s": 13.13,
+        "peak_rss_mib": 81.7,
+        "result": "PASS"
+      },
+      {
+        "label": "Monolithic Nift build, threads=-1",
+        "shards": 1,
+        "threads": "-1",
+        "workers": 1,
+        "wall_s": 12.63,
+        "peak_rss_mib": 78.9,
+        "result": "PASS"
+      },
+      {
+        "label": "Partitioned build, 16 shards",
+        "shards": 16,
+        "threads": 1,
+        "workers": 6,
+        "wall_s": 16.803,
+        "peak_rss_mib": 77.777,
+        "result": "PASS"
+      },
+      {
+        "label": "Partitioned build, 32 shards",
+        "shards": 32,
+        "threads": 1,
+        "workers": 6,
+        "wall_s": 16.251,
+        "peak_rss_mib": 68.688,
+        "result": "PASS"
+      },
+      {
+        "label": "Partitioned build, 64 shards",
+        "shards": 64,
+        "threads": 1,
+        "workers": 6,
+        "wall_s": 15.825,
+        "peak_rss_mib": 64.18,
+        "result": "PASS"
+      },
+      {
+        "label": "Partitioned build, 256 shards",
+        "shards": 256,
+        "threads": 1,
+        "workers": 6,
+        "wall_s": 34.355,
+        "peak_rss_mib": 60.238,
+        "result": "PASS"
+      }
+    ],
+    "search": {
+      "cases": [
+        {
+          "label": "Agent 100k \u00b7 sharded (new)",
+          "records": 99955,
+          "build_s": 2.473,
+          "db_bytes": 139550720,
+          "source_bytes": 37000000,
+          "warm_title_p50": 13.536,
+          "warm_broad_p50": 21.377,
+          "warm_filter_p50": 21.503,
+          "server_rss_mib": 41.785
+        },
+        {
+          "label": "Agent 1M \u00b7 sharded (new)",
+          "records": 999705,
+          "build_s": 27.78,
+          "db_bytes": 1186091008,
+          "source_bytes": 367000000,
+          "warm_title_p50": 17.147,
+          "warm_broad_p50": 113.578,
+          "warm_filter_p50": 28.405,
+          "server_rss_mib": 61.078
+        },
+        {
+          "label": "Full \u00b7 single DB (first campaign, faithful)",
+          "records": 17356747,
+          "build_s": 2484.591,
+          "db_bytes": 18059042816,
+          "source_bytes": null,
+          "warm_title_p50": 440.409,
+          "warm_broad_p50": 14204.065,
+          "warm_filter_p50": 12109.583,
+          "server_rss_mib": 349.141
+        },
+        {
+          "label": "Full \u00b7 single DB (first campaign, agent)",
+          "records": 17356747,
+          "build_s": 2935.236,
+          "db_bytes": 19339014144,
+          "source_bytes": null,
+          "warm_title_p50": 218.971,
+          "warm_broad_p50": 5062.284,
+          "warm_filter_p50": 473.852,
+          "server_rss_mib": 223.859
+        },
+        {
+          "label": "Agent full \u00b7 sharded (new)",
+          "records": 17356747,
+          "build_s": 739.988,
+          "db_bytes": 18997006336,
+          "source_bytes": 6686016083,
+          "warm_title_p50": 22.385,
+          "warm_broad_p50": 1507.308,
+          "warm_filter_p50": 79.913,
+          "server_rss_mib": 173.832
+        }
+      ]
+    },
+    "incremental": [
+      {
+        "label": "Agent 100k \u00b7 1-record edit",
+        "total_s": 0.135,
+        "prepare_s": 0.0318,
+        "nift_s": 0.0162,
+        "search_s": 0.0188,
+        "result": "targeted; markers 1/1, revert restored 1/1"
+      },
+      {
+        "label": "Agent 100k \u00b7 100-record edit",
+        "total_s": 0.498,
+        "prepare_s": 0.28,
+        "nift_s": 0.1009,
+        "search_s": 0.0406,
+        "result": "targeted; markers 100/100, revert restored 100/100"
+      },
+      {
+        "label": "Agent 100k \u00b7 1000-record edit",
+        "total_s": 2.248,
+        "prepare_s": 1.0621,
+        "nift_s": 0.7449,
+        "search_s": 0.3265,
+        "result": "targeted; markers 1000/1000, revert restored 1000/1000"
+      },
+      {
+        "label": "Agent 100k \u00b7 add 1 record",
+        "total_s": 0.767,
+        "prepare_s": 0.1892,
+        "nift_s": 0.4252,
+        "search_s": 0.0243,
+        "result": "targeted; page checks passed"
+      },
+      {
+        "label": "Agent 100k \u00b7 delete 1 record",
+        "total_s": 1.075,
+        "prepare_s": 0.1946,
+        "nift_s": 0.7311,
+        "search_s": 0.0245,
+        "result": "full; page checks passed"
+      },
+      {
+        "label": "Agent full \u00b7 1-record edit",
+        "total_s": 3.914,
+        "prepare_s": 0.0194,
+        "nift_s": 2.7409,
+        "search_s": 0.1219,
+        "result": "targeted; markers 1/1, revert restored 1/1"
+      },
+      {
+        "label": "Agent full \u00b7 1000-record edit",
+        "total_s": 12.357,
+        "prepare_s": 4.4987,
+        "nift_s": 3.2204,
+        "search_s": 4.5206,
+        "result": "targeted; markers 1000/1000, revert restored 1000/1000"
+      }
+    ],
+    "snapshot": {
+      "summary": "Reconciled a modified genuine 100k-record snapshot containing 76 in-place updates, 13 blanked deletions and 10 additions. Index construction, streaming diff, event application and clean-rebuild equality were measured without an upstream per-record delta feed.",
+      "overhead": "Old/new index builds 3.663 s / 3.757 s, diff 0.298 s and incremental application 2.132 s. Public/search/tracked equality: public diffs 0, sitemaps equal True, search rows/facets/FTS equal True/True/True, tracked equal True.",
+      "stages": [
+        {
+          "stage": "index_old",
+          "seconds": 3.663,
+          "detail": "{\n  \"raw\": \"/data/subset100k\",\n  \"index\": \"/data/snap-old.sqlite\",\n  \"files\": 52,\n  \"records\": 99955,\n  \"skipped\": 0,\n  \"bytes\": 12374016,\n  \"seconds\": 3.559\n}\n"
+        },
+        {
+          "stage": "index_new",
+          "seconds": 3.757,
+          "detail": "{\n  \"raw\": \"/data/snap-new\",\n  \"index\": \"/data/snap-new.sqlite\",\n  \"files\": 52,\n  \"records\": 99952,\n  \"skipped\": 0,\n  \"bytes\": 12386304,\n  \"seconds\": 3.656\n}\n"
+        },
+        {
+          "stage": "diff",
+          "seconds": 0.298,
+          "detail": "{\n  \"old_index\": \"/data/snap-old.sqlite\",\n  \"new_index\": \"/data/snap-new.sqlite\",\n  \"old_records\": 99955,\n  \"new_records\": 99952,\n  \"events\": 99,\n  \"counts\": {\n    \"add\": 10,\n    \""
+        },
+        {
+          "stage": "old_prepare",
+          "seconds": 9.355,
+          "detail": ""
+        },
+        {
+          "stage": "old_build",
+          "seconds": 13.466,
+          "detail": ""
+        },
+        {
+          "stage": "old_search_build",
+          "seconds": 2.783,
+          "detail": ""
+        },
+        {
+          "stage": "old_sitemaps",
+          "seconds": 0.612,
+          "detail": ""
+        },
+        {
+          "stage": "incremental_apply",
+          "seconds": 2.132,
+          "detail": "{\n  \"events\": 99,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"delete_requires_reconciliation\",\n    \"prepare_requested_fallback\"\n  ],\n  \"changed_shared\": [],\n  \"targets\": 0,\n"
+        },
+        {
+          "stage": "verify_equal",
+          "seconds": 0,
+          "detail": "{\"public_files_old\": 100066, \"public_files_new\": 100066, \"public_diff_count\": 0, \"public_diff_sample\": [], \"sitemaps_equal\": true, \"search_rows_equal\": true, \"search_facets_equal\":"
+        }
+      ]
+    },
+    "notes": [
+      "Search source compression: per-unit gzip during Go preparation cut full agent search source from 42.5 GB to 6.7 GB and reduced preparation wall time slightly; context files remain the large shared surface because Nift reads JSON contexts directly.",
+      "Search indexing: per-unit SQLite FTS5 shards built in parallel cut full agent search build from 2,935 s to 740 s at effectively unchanged database size (19.0 GB vs 19.3 GB); unit-filtered queries route to one shard and incremental updates touch only affected shards in-process.",
+      "Incremental pipeline: removing separate Python prepare/search wrapper processes, using os.wait4 measurement and updating shards in-process cut 1-record and 1,000-record edit pipelines on 100k to 0.135 s and 2.25 s; full agent edits are measured separately. Deletion still falls back to a global incremental Nift build because base pages and tracked state must reconcile.",
+      "Build tuning: on a 100k subset, build threads 8 or -1 were fastest (12.5\u201312.6 s vs 66.1 s at 1, 34.0 s at 2, 18.5 s at 4; 12 threads 13.1 s). 16/32/64-way partitioning was slower (15.8\u201316.8 s) with higher aggregate RSS because a single Nift process already uses the available CPU; partitioning was rejected for full builds.",
+      "Rejected or deferred: per-query capped result counts were not introduced because sharded parallel queries retained exact counts and facets; separate title fast-path index was deferred pending full-corpus latency evidence; browser-side indexes and a dedicated external search service remain rejected/retained options respectively as in the first campaign; Nift core global metadata reconciliation remains unchanged.",
+      "Weekly snapshots: because Smithsonian exposes no per-record delta feed, snapshot_reconcile.py builds a deterministic rid/hash/offset index, streams SQLite join diffs to an event file and reuses the guarded incremental pipeline; it is demonstrated on a genuine 100k snapshot fixture and designed to avoid loading the whole record set into Python memory.",
+      "Target outcomes: full agent search build met the <15 min aspiration (740 s), warm full title p50 met <250 ms (22 ms), single-edit small/large pipelines met <300 ms on 100k and <4 s on 100k 1000 edits; full agent build was 6,525 s / 10,962 MiB and therefore missed the <90 min and <8 GiB targets; full faithful HTML rebuild was stopped for campaign time budget at 6.45M/17.35M files after 96 min (preparation and sharded search completed), so first-campaign faithful full build/verification remains the complete faithful full evidence."
+    ],
+    "verification": "Both incremental fixtures (faithful and agent) pass clean-vs-incremental edit/revert/add/delete/shared/template/CSS/escaping/cache checks with the sharded search database (final fixture logs 3.83 s agent and 3.71 s faithful). Full agent verify_support --all passed (search/facets/sample FTS, every sitemap URL, accessibility sample); the optimised faithful 100k build and verify_support --all passed; snapshot reconciliation matched a clean rebuild with zero public diffs and equal sitemaps/search/facets/tracked state. The first campaign exhaustive Go content verifier remains the full-corpus semantic verification; it was not re-run over all 17M second-round agent outputs within the campaign time budget.",
+    "verification_ok": true,
+    "opinion": "After the second round I would still choose the faithful implementation as the default public migration because its navigation, templates and semantic presentation remain stronger; the optimisation round improves the shared operational layer rather than changing that editorial judgment. For an agent-primary maintenance model, the compact agent implementation is now materially cheaper to index and iterate: compressed search source, sharded search builds, and sub-second small incremental pipelines are concrete advantages. The remaining case for caution is Nift-core full-build and global reconciliation time, plus the need for production search relevance, rights/media ownership and a bounded Smithsonian pilot.",
+    "faithful_build_note": "The second-round faithful full HTML build was stopped for campaign time budget after 96 min at 6,451,623 of 17,356,806 files; faithful full preparation and sharded search index completed, while the first-campaign complete faithful build and verification remain the full faithful evidence. An optimised faithful 100k build and fixture passed."
   }
 }
