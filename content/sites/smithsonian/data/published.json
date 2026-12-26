@@ -41151,6 +41151,14 @@
           "unit facet sum 100247 != records 97687",
           "type facet sum 100247 != records 97687"
         ]
+      },
+      "stale_shard_facet_local": {
+        "ok": false,
+        "rc": 1,
+        "problems": [
+          "central facet unit sum 2 != per-shard sum 1",
+          "shard facet unit sum 1 != records 2"
+        ]
       }
     },
     "settled": {
@@ -41504,15 +41512,15 @@
       "note": "NHM round-three complete no-op measurements were 13.24 s agent / 37.45 s faithful on 7.2M pages; Smithsonian 100k settled no-ops here are 0.30 s agent / 0.20 s faithful. Full-scale Smithsonian settled no-op was not re-run because no complete public output tree was retained; old 293\u2013296 s values were not settled no-ops and are not used to infer scaling."
     },
     "search_findings": [
-      "SQLite plans on the 4.59M-record NMNHBOTANY shard showed filter-only unit counts used a full records scan (4.4 s warm, >23 s under cache pressure) and type counts scanned the whole index (0.6 s warm, 14 s cold); both now use exact facet/manifest counts.",
-      "Query fan-out exhausted a shared 8-worker pool and 52 single-connection shard locks; at 64 clients baseline throughput was 6.1 req/s at ~208% CPU with 14.4 s p95. Candidate uses 32 pool workers, 2 read-only connections per shard and backlog 128, reaching ~19\u201324 req/s at ~490\u2013530% CPU with zero errors in the tested workload.",
-      "Broad multi-million-match queries remain dominated by FTS5 bm25 ranking and exact counts; e.g. specimen/portrait/smithsonian broad p95 was ~1.9 s single-client and drove broad-inclusive concurrency tails. They are reported separately rather than truncating counts or changing ranking.",
-      "Per-shard imbalance was identified: NMNHBOTANY has 4.59M records and dominates broad-query shard time; NMNHENTO/NMNHINV also lead specimen ranks. Splitting large unit shards is recorded as next optimisation, not applied in this pass.",
-      "The response cache remains bounded (512 entries); all scaling/SQL diagnosis used SEARCH_NO_CACHE=1 to expose uncached database and queueing cost. Cached mixed serving was also measured separately."
+      "SQLite EXPLAIN QUERY PLAN and direct timing on the 4.59M-record NMNHBOTANY shard showed filter-only unit count performed a full records scan (214.2 s in the cold-plan probe; 23.2 s in the direct stage probe under cache pressure), while type count scanned the covering type index (14.0 s cold-plan probe; 0.6 s warm). Post-optimisation exact facet counts return filter-only unit/type queries in 1.6\u201317 ms warm single-client.",
+      "Query fan-out exhausted a shared 8-worker pool and 52 single-connection shard locks: at 64 clients the baseline mixed workload reached 6.1 req/s at ~208\u2013220% CPU with p95 ~14.3\u201315.4 s (zero client errors in this run). The candidate uses 32 pool workers, 2 read-only connections per shard, backlog 128 and exact facet filtering, reaching 18.9\u201324.0 req/s at ~490\u2013530% CPU with zero errors; p95 remained ~6.6 s agent / ~4.8 s faithful for the broad-inclusive mixed workload because broad FTS queries dominated.",
+      "Broad multi-million-match queries remain dominated by FTS5 bm25 ranking and exact counts; e.g. common/broad p95 was ~1.9 s single-client and drove broad-inclusive concurrency tails. They are reported separately rather than truncating counts or changing ranking.",
+      "Per-shard imbalance was identified: NMNHBOTANY has 4.59M records and dominates broad-query shard time; NMNHENTO/NMNHINV also lead specimen ranks. Splitting large unit shards is recorded as the next optimisation; shard splitting was not applied in this pass.",
+      "The response cache remains bounded (512 entries); controlled scaling/SQL measurements ran with SEARCH_NO_CACHE=1 to expose uncached database and queueing cost. Facet metadata caches are bounded and invalidated when the manifest/shard version changes; cold-cache single queries are reported separately."
     ],
     "optimisations_accepted": [
-      "Facet-derived exact counts and all/none filter elimination using per-shard/central facet tables; skip count SQL when result IDs are empty; exact output equivalence verified over 43 deterministic queries in both modes.",
-      "Configurable bounded shard fan-out: 32 global workers, 2 read-only SQLite connections per shard with Lifo queue, 128 listen backlog; request_queue_size and read-only connection settings retained.",
+      "Facet-derived exact counts and all/none filter elimination using per-shard/central facet tables; skip count SQL when result IDs are empty; exact output equivalence verified over 43 deterministic queries in both modes. Facet caches are bounded and cleared on database-version change.",
+      "Configurable bounded shard fan-out: 32 global workers, 2 read-only SQLite connections per shard with Lifo queue, 128 listen backlog; request_queue_size, read-only connections and error responses retained.",
       "Central facet index on (kind,count DESC) and fast startup facet-kind detection; server error responses instead of silent connection drops.",
       "Response cache remains optional bounded cache (SEARCH_NO_CACHE=1 disables for controlled measurements); no external search service or SQLite replacement."
     ],
