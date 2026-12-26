@@ -9,21 +9,21 @@
     "results_commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616"
   },
   "scripting": {
-    "series": "20261222-v4190-bench",
-    "date_local": "2026-12-22",
-    "nift_version": "4.19.0",
+    "series": "20261227-v4220-bench",
+    "date_local": "2026-12-27",
+    "nift_version": "4.22.0",
     "nift_status": "released",
-    "nift_revision": "c9a7a44dcc2501190d04f4b9511d7d1493cec00b",
+    "nift_revision": "fb45607e4e402bb405615f393f30b00a02fb6f27",
     "results_repo": "nift-experiments/lab-evidence",
-    "results_commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616"
+    "results_commit": "26328d1c523e24b0a00d870a7468809fc80ae6f5"
   },
   "website-generator": {
-    "series": "20261222-v4190-allcore",
-    "date_local": "2026-12-22",
-    "nift_version": "4.19.0",
+    "series": "20261227-v4220-allcore",
+    "date_local": "2026-12-27",
+    "nift_version": "4.22.0",
     "nift_status": "released",
-    "nift_revision": "c9a7a44dcc2501190d04f4b9511d7d1493cec00b",
+    "nift_revision": "fb45607e4e402bb405615f393f30b00a02fb6f27",
     "results_repo": "nift-experiments/lab-evidence",
-    "results_commit": "c91201894b7f20dca1d0dd9dd8d4efce68ffc616"
+    "results_commit": "26328d1c523e24b0a00d870a7468809fc80ae6f5"
   }
 }

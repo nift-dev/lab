@@ -5,7 +5,7 @@ from pathlib import Path
 from shell_visuals import workload_sections
 from plot_startup import draw_shell_plot, draw_comparison, draw_corpus_scaling
 ROOT=Path(__file__).resolve().parents[1];DATA=__import__('evidence_sources').data_root('content/benchmarks/data');PREVIEW_WORKLOADS=None
-NEW_SERIES='20261222-v4190-bench'
+NEW_SERIES='20261227-v4220-bench'
 esc=lambda x:html.escape(str(x))
 def f(x):return f'{x:,.3f}' if x<100 else f'{x:,.1f}'
 def load(name):
@@ -42,7 +42,10 @@ def series_meta(slug):
 def series_notice(slug):
  meta=series_meta(slug)
  if not meta:return ''
- if meta['series'] in (NEW_SERIES,'20261222-v4190-allcore','20261222-v4190'):
+ if meta.get('nift_version')=='4.22.0':
+  base=f'https://github.com/{meta["results_repo"]}/tree/{meta["results_commit"]}/benchmarks/{slug}/{meta["series"]}'
+  return p(f'Current released Nift <strong>v4.22.0</strong> vs the measured competitor set. Series <strong>{esc(meta["series"])}</strong>, measured {esc(meta["date_local"])} on fresh Sydney g6-standard-4 Linode hosts. Runtime 2.0 remains the default for script files; website builds use the ordinary Nift build path and the legacy template renderer remains the default (the opt-in VM is reported separately in the template-engines report). <a href="{base}">Canonical raw evidence, identity, machine/tool versions and retained samples</a>.')
+ if meta['series'] in ('20261222-v4190-allcore','20261222-v4190','20261222-v4190-bench'):
   base=f'https://github.com/{meta["results_repo"]}/tree/{meta["results_commit"]}/benchmarks/{slug}/{meta["series"]}'
   return p(f'Current released Nift <strong>v4.19.0</strong> vs the measured competitor set. Series <strong>{esc(meta["series"])}</strong>, measured {esc(meta["date_local"])} on fresh g6-standard-4 Linode hosts. Runtime 2.0 is the default for script files; website builds use the ordinary Nift build path, not the VM. <a href="{base}">Canonical raw evidence, identity, machine/tool versions and retained samples</a>.')
  if slug in ('shell','scripting') and meta['series']=='20261015-v4120-final-c14d068':return __import__('legacy_refresh').notice(slug)
@@ -133,9 +136,12 @@ def current_context(slug,d,p,table,section):
  cpu=next((x.split(':',1)[1].strip() for x in m['cpuinfo'].splitlines() if x.startswith('model name')),'Recorded in raw identity')
  rows=[[n,(v['version'].splitlines()[0] if isinstance(v,dict) else str(v))] for n,v in d['tools'].items()]
  base=f'https://github.com/{meta["results_repo"]}/tree/{meta["results_commit"]}/benchmarks/{slug}/{meta["series"]}'
- body=p('Released Nift v4.19.0, release commit c9a7a44dcc2501190d04f4b9511d7d1493cec00b, Linux archive SHA-256 c14473d677c6bc080f9a01e772c6bca01dd395dee9dd7884f9d12f37a8bf30d7; measured binary 124e30beba5bae672b6ba8f59a1905515c21b93441ab009ac514f134a24298c7. '+esc(cpu)+'; 4 vCPU / 8 GiB Ubuntu 24.04.5; timed processes pinned to CPU '+('0' if meta['series'] in (NEW_SERIES,'20261222-v4190') else '0–3')+'. OS caches uncontrolled; not a machine-cold boot.')
+ ver=meta.get('nift_version','4.22.0'); rev=meta.get('nift_revision','')
+ hashes={'4.22.0':('3e890ff16455873af590fdd774615d02642ab04fb7233887c93ab103f69d8f47','5b64df15db4c0ba75e2159349fb581966c45512a4269b7f85fb9d371146c0968'),'4.19.0':('124e30beba5bae672b6ba8f59a1905515c21b93441ab009ac514f134a24298c7','c14473d677c6bc080f9a01e772c6bca01dd395dee9dd7884f9d12f37a8bf30d7')}
+ binh,arch=hashes.get(ver,('',''))
+ body=p('Released Nift v'+esc(ver)+', release commit '+esc(rev)+', Linux archive SHA-256 '+esc(arch)+'; measured binary '+esc(binh)+'. '+esc(cpu)+'; 4 vCPU / 8 GiB Ubuntu 24.04; timed processes pinned to CPU '+('0' if slug in ('scripting',) else '0–3')+'. OS caches uncontrolled; not a machine-cold boot.')
  body+=table(['System','Measured version'],rows,'Detected on this suite’s measurement host')
- body+=p(f'<a href="{base}">Canonical raw evidence, retained samples, host identity and tool versions</a>. This series is current v4.19.0 vs competition; historical development cohorts are not displayed here.')
+ body+=p(f'<a href="{base}">Canonical raw evidence, retained samples, host identity and tool versions</a>. This series is current v'+esc(ver)+' vs competition; historical development cohorts are not displayed here.')
  return section('Frozen environment','Exact source, tools and boundaries.',body,'machine')+section('Reproduce / scrutinise','All observations are retained.',p('Summaries are independently recomputed from raw observations. Warmups remain separate; no failed or superseded attempt is substituted for the accepted run.'),'reproduce')
 
 def scripting():
