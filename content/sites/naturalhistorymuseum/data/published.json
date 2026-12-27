@@ -1,589 +1,306 @@
 {
-  "round": "round-two",
-  "generated": "2026-12-25T11:33:24Z",
+  "round": "round-four",
+  "campaign": "NHM London v4.22.0 publication optimisation",
+  "generated": "2026-12-26T18:11:56Z",
   "lifecycle": {
+    "campaign": "NHM London round-four v4.22.0",
+    "estimated_rate_usd_hour": 0.144,
     "hosts": [
       {
-        "name": "nhm2",
-        "label": "nift-nhm-r2",
-        "id": 114625666,
-        "ip": "172.105.181.22",
-        "region": "ap-southeast",
+        "name": "host",
+        "role": "Primary benchmark host",
+        "label": "nift-nhm-v422",
+        "id": 114898571,
+        "ip": "172.105.176.182",
         "plan": "g6-standard-6",
-        "created": 1798069523.058061,
-        "deleted": 1798088715.6979775,
-        "hours": 5.33,
-        "cost": 0.77,
+        "region": "ap-southeast",
+        "created": 1798310541.0,
+        "deleted": 1798358434.9240427,
+        "hours": 13.3,
+        "cost_usd": 1.92,
         "status": "deleted; API GET confirmed HTTP 404"
       },
       {
-        "name": "nhm2b",
-        "label": "nift-nhm-r2b",
-        "id": 114630702,
-        "ip": "194.195.248.161",
-        "region": "ap-southeast",
+        "name": "remote",
+        "role": "Cross-machine receiver",
+        "label": "nift-nhm-v422-remote",
+        "id": 114902191,
+        "ip": "172.105.177.168",
         "plan": "g6-standard-6",
-        "created": 1798074455.110531,
-        "deleted": 1798086963.75137,
-        "hours": 3.47,
-        "cost": 0.5,
+        "region": "ap-southeast",
+        "created": 1798314713.0,
+        "deleted": 1798358508.415629,
+        "hours": 12.17,
+        "cost_usd": 1.75,
         "status": "deleted; API GET confirmed HTTP 404"
       }
     ],
-    "total_hours": 8.8,
-    "total_cost": 1.27,
-    "prior_round1_cost_usd": 0.84,
-    "combined_cost_usd": 2.11
+    "total_hours": 25.47,
+    "total_cost_usd": 3.67,
+    "confirmed_by": "Linode API GET /linode/instances/<id> => HTTP 404 after DELETE"
   },
-  "raw": {
-    "ok": true,
-    "families": {
-      "specimens": {
-        "records": 6343174,
-        "unique_ids": 6343174,
-        "duplicates": 0,
-        "pages": 6348,
-        "errors": [],
-        "ok": true
-      },
-      "indexlots": {
-        "records": 861584,
-        "unique_ids": 861584,
-        "duplicates": 0,
-        "pages": 913,
-        "errors": [],
-        "ok": true
-      },
-      "artefacts": {
-        "records": 33,
-        "unique_ids": 33,
-        "duplicates": 0,
-        "pages": 7,
-        "errors": [],
-        "ok": true
-      }
-    },
-    "total": 7204791,
-    "seconds": 185.15
+  "release": {
+    "v422_archive_sha256": "5b64df15db4c0ba75e2159349fb581966c45512a4269b7f85fb9d371146c0968",
+    "v422_binary_sha256": "3e890ff16455873af590fdd774615d02642ab04fb7233887c93ab103f69d8f47",
+    "v422_release_commit": "fb45607e4e402bb405615f393f30b00a02fb6f27",
+    "v421_binary_sha256": "38185e851a7f775480e900e30ec528f750cece7f89e18b3ad62635ae338a9795",
+    "raw_archive_sha256": "d48dee823f2a58874751fe8c3e4a29f18207ff6544b9419479df384ef86e40db",
+    "core_modified": false
   },
   "modes": {
-    "faithful": {
-      "baseline": {
-        "prepare_s": 689.9,
-        "nift_full_s": 4044.0,
-        "nift_full_rss_mib": 8747.6,
-        "search_build_s": 390.13,
-        "noop_median_s": 91.99,
-        "search_old": 39.4262,
-        "search_new": 8.5495
-      },
-      "partition": {
-        "wall_s": 2095.549,
-        "peak_aggregate_rss_mib": 1063.117,
-        "noop_median_s": 65.359,
-        "nift_bytes": 4028624388
-      },
-      "native": {
-        "project_state": {
-          "page_cache_exists": false,
-          "tracked_json_bytes": 1131409397,
-          "nift_public_files": [
-            "index.info.json"
-          ]
-        },
-        "nift_version": "/root/bin/nift",
-        "homepage": {
-          "rc": 0,
-          "wall_s": 71.693,
-          "max_rss_mib": 4272.656,
-          "user_s": 76.87,
-          "system_s": 15.26
-        },
-        "root_slash": {
-          "rc": 1,
-          "wall_s": 15.266,
-          "stdout_tail": "not tracking:\n /\ntime taken: 14.983458 seconds\n"
-        },
-        "single_noop": {
-          "name": "dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/1",
-          "build": {
-            "rc": 0,
-            "wall_s": 17.055,
-            "max_rss_mib": 3195.859,
-            "user_s": 11.13,
-            "system_s": 6.9
-          },
-          "page_bytes_changed": false,
-          "page_mtime_changed": true
-        },
-        "single_edit": {
-          "name": "dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/1",
-          "prepare_s": 0.057,
-          "build": {
-            "rc": 0,
-            "wall_s": 18.374,
-            "max_rss_mib": 3195.742,
-            "user_s": 12.11,
-            "system_s": 7.49
-          },
-          "marker_found": true,
-          "revert_prepare_s": 0.046,
-          "revert_build_s": 17.584,
-          "restored": true,
-          "pipeline_total_s": 18.431
-        },
-        "batches": {
-          "10": {
-            "records": 10,
-            "prepare_s": 0.045,
-            "build": {
-              "rc": 0,
-              "wall_s": 17.343,
-              "max_rss_mib": 3196.121,
-              "user_s": 11.22,
-              "system_s": 6.8
-            },
-            "marked": 10,
-            "changed_bytes": 10,
-            "revert_build_s": 18.312,
-            "restored": 10
-          },
-          "10_separate": {
-            "prepare_s": 0.05,
-            "total_wall_s": 179.267,
-            "invocations": [
-              17.717,
-              17.032,
-              19.222,
-              16.952,
-              17.717,
-              19.206,
-              17.928,
-              17.782,
-              17.988,
-              17.723
-            ],
-            "max_rss_mib": 3195.996,
-            "marked": 10,
-            "restored": 10
-          },
-          "100": {
-            "records": 100,
-            "prepare_s": 0.108,
-            "build": {
-              "rc": 0,
-              "wall_s": 16.392,
-              "max_rss_mib": 3196.906,
-              "user_s": 10.39,
-              "system_s": 6.65
-            },
-            "marked": 100,
-            "changed_bytes": 100,
-            "revert_build_s": 18.329,
-            "restored": 100
-          },
-          "1000": {
-            "records": 1000,
-            "prepare_s": 1.203,
-            "build": {
-              "rc": 0,
-              "wall_s": 21.153,
-              "max_rss_mib": 3197.988,
-              "user_s": 14.46,
-              "system_s": 8.09
-            },
-            "marked": 1000,
-            "changed_bytes": 1000,
-            "revert_build_s": 20.878,
-            "restored": 1000
-          }
-        },
-        "shared_template": {
-          "template": "/root/stages/r2-opt-faithful/templates/record_specimen.html",
-          "build": {
-            "rc": 0,
-            "wall_s": 20.686,
-            "max_rss_mib": 3195.77
-          },
-          "target_marked": true,
-          "other_marked": false,
-          "other_hash_unchanged": true,
-          "revert_build_s": 20.085,
-          "restored_hash": true
-        },
-        "modes": {
-          "modified": {
-            "prepare_s": 0.044,
-            "build": {
-              "rc": 0,
-              "wall_s": 17.783,
-              "max_rss_mib": 3195.871,
-              "user_s": 11.67,
-              "system_s": 7.08
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 17.827
-          },
-          "hash": {
-            "prepare_s": 0.044,
-            "build": {
-              "rc": 0,
-              "wall_s": 17.501,
-              "max_rss_mib": 3196.0,
-              "user_s": 10.41,
-              "system_s": 7.61
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 17.545
-          },
-          "hybrid": {
-            "prepare_s": 0.049,
-            "build": {
-              "rc": 0,
-              "wall_s": 19.481,
-              "max_rss_mib": 3195.875,
-              "user_s": 12.01,
-              "system_s": 8.54
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 19.53
-          }
-        },
-        "phases": {
-          "rc": 0,
-          "wall_s": 18.04,
-          "max_rss_mib": 3196.031,
-          "phases": [
-            "PHASE load_config 2 ms",
-            "PHASE tracked_hash 1613 ms size=1131409397",
-            "PHASE tracked_cache load=1 4620 ms",
-            "PHASE load_tracking_inner_total 6234 ms",
-            "PHASE load_tracking 6374 ms",
-            "PHASE watch_load 0 ms",
-            "PHASE ensure_info_pack 0 ms",
-            "PHASE ensure_dir_snapshot 0 ms",
-            "PHASE project_open_total 6378 ms"
-          ],
-          "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 17.753865 seconds\n"
-        },
-        "final": {
-          "template_restored": true,
-          "config_restored": true,
-          "page1_restored": true,
-          "page2_unchanged": true,
-          "finished": "2026-12-24T04:37:17Z"
-        }
-      }
-    },
     "agent": {
-      "baseline": {
-        "prepare_s": 534.47,
-        "nift_full_s": 1748.44,
-        "nift_full_rss_mib": 4794.7,
-        "search_build_s": 298.61,
-        "noop_median_s": 42.73,
-        "search_old": 24.0868,
-        "search_new": 6.1079
-      },
-      "partition": {
-        "wall_s": 1342.076,
-        "peak_aggregate_rss_mib": 635.582,
-        "noop_median_s": 36.388,
-        "nift_bytes": 1859946264
-      },
-      "native": {
-        "project_state": {
-          "page_cache_exists": false,
-          "tracked_json_bytes": 547821326,
-          "nift_public_files": [
-            "index.info.json",
-            "tracked-cache.bin",
-            "sidecar-cache.bin",
-            "dir-snapshot.bin",
-            "specimens"
-          ]
+      "full_builds": {
+        "v421": {
+          "wall_s": 1952.17,
+          "max_rss_kib": 4842516,
+          "cgroup_sampled_peak_anon_mib": 4722.07,
+          "fs_outputs": 97303176
         },
-        "nift_version": "/root/bin/nift",
-        "homepage": {
-          "rc": 0,
-          "wall_s": 9.655,
-          "max_rss_mib": 1983.891,
-          "user_s": 5.8,
-          "system_s": 4.25
+        "v422_legacy": {
+          "wall_s": 1936.98,
+          "max_rss_kib": 4908304,
+          "cgroup_sampled_peak_anon_mib": 4774.77,
+          "fs_outputs": 97304936
         },
-        "root_slash": {
-          "rc": 1,
-          "wall_s": 7.204,
-          "stdout_tail": "not tracking:\n /\ntime taken: 7.106506 seconds\n"
-        },
-        "single_noop": {
-          "name": "specimens/1",
-          "build": {
-            "rc": 0,
-            "wall_s": 10.29,
-            "max_rss_mib": 1983.758,
-            "user_s": 5.66,
-            "system_s": 4.97
-          },
-          "page_bytes_changed": false,
-          "page_mtime_changed": true
-        },
-        "single_edit": {
-          "name": "specimens/1",
-          "prepare_s": 0.048,
-          "build": {
-            "rc": 0,
-            "wall_s": 10.07,
-            "max_rss_mib": 1983.762,
-            "user_s": 5.68,
-            "system_s": 4.78
-          },
-          "marker_found": true,
-          "revert_prepare_s": 0.038,
-          "revert_build_s": 9.935,
-          "restored": true,
-          "pipeline_total_s": 10.118
-        },
-        "batches": {
-          "10": {
-            "records": 10,
-            "prepare_s": 0.043,
-            "build": {
-              "rc": 0,
-              "wall_s": 10.268,
-              "max_rss_mib": 1983.887,
-              "user_s": 5.98,
-              "system_s": 4.68
-            },
-            "marked": 10,
-            "changed_bytes": 10,
-            "revert_build_s": 9.915,
-            "restored": 10
-          },
-          "10_separate": {
-            "prepare_s": 0.043,
-            "total_wall_s": 103.202,
-            "invocations": [
-              10.137,
-              10.134,
-              10.011,
-              10.316,
-              10.285,
-              12.069,
-              10.028,
-              10.234,
-              10.168,
-              9.82
-            ],
-            "max_rss_mib": 1984.012,
-            "marked": 10,
-            "restored": 10
-          },
-          "100": {
-            "records": 100,
-            "prepare_s": 0.092,
-            "build": {
-              "rc": 0,
-              "wall_s": 10.581,
-              "max_rss_mib": 1984.527,
-              "user_s": 6.65,
-              "system_s": 4.68
-            },
-            "marked": 100,
-            "changed_bytes": 100,
-            "revert_build_s": 11.234,
-            "restored": 100
-          },
-          "1000": {
-            "records": 1000,
-            "prepare_s": 0.476,
-            "build": {
-              "rc": 0,
-              "wall_s": 11.433,
-              "max_rss_mib": 1984.789,
-              "user_s": 7.42,
-              "system_s": 4.9
-            },
-            "marked": 1000,
-            "changed_bytes": 1000,
-            "revert_build_s": 11.252,
-            "restored": 1000
-          }
-        },
-        "shared_template": {
-          "template": "/root/stages/r2-opt-agent/templates/record.html",
-          "build": {
-            "rc": 0,
-            "wall_s": 9.972,
-            "max_rss_mib": 1983.887
-          },
-          "target_marked": true,
-          "other_marked": false,
-          "other_hash_unchanged": true,
-          "revert_build_s": 10.065,
-          "restored_hash": true
-        },
-        "modes": {
-          "modified": {
-            "prepare_s": 0.039,
-            "build": {
-              "rc": 0,
-              "wall_s": 9.967,
-              "max_rss_mib": 1983.98,
-              "user_s": 5.56,
-              "system_s": 4.75
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 10.006
-          },
-          "hash": {
-            "prepare_s": 0.039,
-            "build": {
-              "rc": 0,
-              "wall_s": 10.137,
-              "max_rss_mib": 1983.879,
-              "user_s": 5.74,
-              "system_s": 4.73
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 10.176
-          },
-          "hybrid": {
-            "prepare_s": 0.041,
-            "build": {
-              "rc": 0,
-              "wall_s": 10.506,
-              "max_rss_mib": 1984.004,
-              "user_s": 5.99,
-              "system_s": 4.86
-            },
-            "marker_found": true,
-            "restored": true,
-            "pipeline_total_s": 10.547
-          }
-        },
-        "phases": {
-          "rc": 0,
-          "wall_s": 10.47,
-          "max_rss_mib": 1983.891,
-          "phases": [
-            "PHASE load_config 0 ms",
-            "PHASE tracked_hash 810 ms size=547821326",
-            "PHASE tracked_cache load=1 2526 ms",
-            "PHASE load_tracking_inner_total 3337 ms",
-            "PHASE load_tracking 3424 ms",
-            "PHASE watch_load 0 ms",
-            "PHASE ensure_info_pack 0 ms",
-            "PHASE ensure_dir_snapshot 0 ms",
-            "PHASE project_open_total 3424 ms"
-          ],
-          "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 10.368595 seconds\n"
-        },
-        "final": {
-          "template_restored": true,
-          "config_restored": true,
-          "page1_restored": true,
-          "page2_unchanged": true,
-          "finished": "2026-12-24T04:24:45Z"
+        "v422_vm_require": {
+          "wall_s": 1312.71,
+          "max_rss_kib": 4548924,
+          "cgroup_sampled_peak_anon_mib": 4435.66,
+          "fs_outputs": 96555104
         }
-      }
-    }
-  },
-  "fixture_integration_ok": true,
-  "v421": {
-    "release_commit": "adce4c27",
-    "evidence": "docs/evidence/v421-targeted-scaling/EXACT-FINAL-ADCE4C27.md",
-    "page_count": 7204807,
-    "full_baseline_v420": {
-      "agent": {
-        "wall_s": 1637.9,
-        "max_rss_mib": 4790.40625
       },
-      "faithful": {
-        "wall_s": 2152.38,
-        "max_rss_mib": 8740.56640625
-      }
+      "manifests": {
+        "v421": {
+          "count": "7204956",
+          "sha256": "b0431fae1d961f8a5aa20f4a1d32cc8330b922e053ab5dc1ba33f14282b94626  /root/out/r4-agent/full_v421.manifest"
+        },
+        "v422_legacy": {
+          "count": "7204956",
+          "sha256": "b0431fae1d961f8a5aa20f4a1d32cc8330b922e053ab5dc1ba33f14282b94626  /root/out/r4-agent/full_v422_legacy.manifest"
+        },
+        "v422_vm_require": {
+          "count": "7204956",
+          "sha256": "b0431fae1d961f8a5aa20f4a1d32cc8330b922e053ab5dc1ba33f14282b94626  /root/out/r4-agent/full_v422_vm_require.manifest"
+        }
+      },
+      "global": {
+        "v421": {
+          "settled_noop_s": 28.6692,
+          "status_s": 22.0256
+        },
+        "v422_legacy": {
+          "settled_noop_s": 11.7162,
+          "status_s": 10.7025
+        },
+        "v422_vm": {
+          "settled_noop_s": 11.746,
+          "status_s": 11.3374
+        }
+      },
+      "complete": {
+        "v421": {
+          "single_edit": 0.1959,
+          "ten_edit": 0.2173,
+          "hundred_edit": 0.3438,
+          "thousand_edit": 1.4549,
+          "random_thousand": 1.9635,
+          "single_revert": 0.1872,
+          "batch_revert": 0.3131,
+          "search_affecting_edit": 0.1859
+        },
+        "v422_legacy": {
+          "single_edit": 0.0739,
+          "ten_edit": 0.0904,
+          "hundred_edit": 0.2266,
+          "thousand_edit": 1.3319,
+          "random_thousand": 1.7963,
+          "single_revert": 0.0764,
+          "batch_revert": 0.213,
+          "search_affecting_edit": 0.0804
+        },
+        "v422_vm": {
+          "single_edit": 0.0872,
+          "ten_edit": 0.0991,
+          "hundred_edit": 0.2087,
+          "thousand_edit": 1.0869,
+          "random_thousand": 1.489,
+          "single_revert": 0.0791,
+          "batch_revert": 0.1843,
+          "search_affecting_edit": 0.0804
+        }
+      },
+      "add_delete": {
+        "v421": {
+          "addition_1": 44.5194,
+          "deletion_1": 88.9601,
+          "addition_1000": null,
+          "deletion_1000": null
+        },
+        "v422_baseline": {
+          "addition_1": 49.2425,
+          "deletion_1": 84.525,
+          "addition_1000": null,
+          "deletion_1000": null
+        },
+        "v422_integrated_legacy": {
+          "addition_1": 0.1962,
+          "deletion_1": 6.1443,
+          "addition_1000": 2.5754,
+          "deletion_1000": 6.3986
+        },
+        "v422_integrated_vm": {
+          "addition_1": 0.2342,
+          "deletion_1": 5.9174,
+          "addition_1000": 2.2412,
+          "deletion_1000": 7.4291
+        }
+      },
+      "targeted_clean": {
+        "legacy": {
+          "specimen": 21.328,
+          "indexlot": 19.956,
+          "artefact": 20.58,
+          "complex": 20.68,
+          "index": 21.036
+        },
+        "vm": {
+          "specimen": 22.519,
+          "indexlot": 22.355,
+          "artefact": 20.401,
+          "complex": 21.509,
+          "index": 21.432
+        }
+      },
+      "verification": {
+        "incremental-verification": true,
+        "verify-fast": true,
+        "verify-parity": true,
+        "verify-streaming": true
+      },
+      "fixtures": {
+        "build_interruption_agent": true,
+        "round3_fixture_agent": true,
+        "tracking_interruption_agent": true,
+        "v422_feature_agent": true
+      },
+      "global_template_wall_s": 1534.04
     },
-    "modes": {
-      "agent": {
-        "single_target": {
-          "wall_s": 0.192,
-          "max_rss_mib": 15.07
+    "faithful": {
+      "full_builds": {
+        "v421": {
+          "wall_s": 2640.78,
+          "max_rss_kib": 8960376,
+          "cgroup_sampled_peak_anon_mib": 8732.03,
+          "fs_outputs": 138515200
         },
-        "target_1000": {
-          "wall_s": 0.8908,
-          "max_rss_mib": 15.87
+        "v422_legacy": {
+          "wall_s": 2477.75,
+          "max_rss_kib": 8312760,
+          "cgroup_sampled_peak_anon_mib": 8103.0,
+          "fs_outputs": 138516960
         },
-        "random_1000": {
-          "wall_s": 1.4018,
-          "max_rss_mib": 193.74
-        },
-        "edit_1": {
-          "wall_s": 0.0952,
-          "max_rss_mib": 16.01
-        },
-        "global_noop": {
-          "wall_s": 29.3501,
-          "max_rss_mib": 2053.53
-        },
-        "sizes": {
-          "tracked_json": 547821326,
-          "v2_cache": 209195616,
-          "v3_cache": 383011668,
-          "page_cache": 1104566949,
-          "delta": 886,
-          "nift_public_files": [
-            "tracked-cache.bin",
-            "page-cache-delta.bin",
-            "sidecar-cache.bin",
-            "page-cache.bin",
-            "dir-snapshot.bin",
-            "authoritative-metadata"
-          ]
+        "v422_vm_require": {
+          "wall_s": 1661.32,
+          "max_rss_kib": 8313732,
+          "cgroup_sampled_peak_anon_mib": 8110.08,
+          "fs_outputs": 136753936
         }
       },
-      "faithful": {
-        "single_target": {
-          "wall_s": 0.3969,
-          "max_rss_mib": 14.89
+      "manifests": {
+        "v421": {
+          "count": "7204956",
+          "sha256": "b1343f8b56a48da6725b5385e637a768080075084337927575ed1a6b1e00adb9  /root/out/r4-faithful/full_v421.manifest"
         },
-        "target_1000": {
-          "wall_s": 1.4674,
-          "max_rss_mib": 17.21
+        "v422_legacy": {
+          "count": "7204956",
+          "sha256": "b1343f8b56a48da6725b5385e637a768080075084337927575ed1a6b1e00adb9  /root/out/r4-faithful/full_v422_legacy.manifest"
         },
-        "random_1000": {
-          "wall_s": 3.0128,
-          "max_rss_mib": 195.3
-        },
-        "edit_1": {
-          "wall_s": 0.1491,
-          "max_rss_mib": 16.46
-        },
-        "global_noop": {
-          "wall_s": 41.3644,
-          "max_rss_mib": 3740.08
-        },
-        "sizes": {
-          "tracked_json": 1131409397,
-          "v2_cache": 727940645,
-          "v3_cache": 901756700,
-          "page_cache": 2174490704,
-          "delta": 1344,
-          "nift_public_files": [
-            "tracked-cache.bin",
-            "page-cache-delta.bin",
-            "sidecar-cache.bin",
-            "page-cache.bin",
-            "dir-snapshot.bin",
-            "authoritative-metadata"
-          ]
+        "v422_vm_require": {
+          "count": "7204956",
+          "sha256": "b1343f8b56a48da6725b5385e637a768080075084337927575ed1a6b1e00adb9  /root/out/r4-faithful/full_v422_vm_require.manifest"
         }
-      }
+      },
+      "global": {
+        "v422_legacy": {
+          "settled_noop_s": 69.5445,
+          "status_s": 61.5729
+        },
+        "v422_vm": {
+          "settled_noop_s": 60.6181,
+          "status_s": 54.0805
+        }
+      },
+      "complete": {
+        "v422_legacy": {
+          "single_edit": 0.0847,
+          "ten_edit": 0.0993,
+          "hundred_edit": 0.2584,
+          "thousand_edit": 1.6153,
+          "random_thousand": 2.1469,
+          "single_revert": 0.0845,
+          "batch_revert": 0.2474,
+          "search_affecting_edit": 0.0921
+        },
+        "v422_vm": {
+          "single_edit": 0.0896,
+          "ten_edit": 0.1011,
+          "hundred_edit": 0.2194,
+          "thousand_edit": 1.1953,
+          "random_thousand": 1.6188,
+          "single_revert": 0.0912,
+          "batch_revert": 0.2065,
+          "search_affecting_edit": 0.0953
+        }
+      },
+      "add_delete": {
+        "v422_baseline": {
+          "addition_1": 69.3699,
+          "deletion_1": 135.8003,
+          "addition_1000": null,
+          "deletion_1000": null
+        },
+        "v422_integrated_legacy": {
+          "addition_1": 0.2266,
+          "deletion_1": 9.9414,
+          "addition_1000": 2.6901,
+          "deletion_1000": 10.7399
+        },
+        "v422_integrated_vm": {
+          "addition_1": 0.2182,
+          "deletion_1": 9.7675,
+          "addition_1000": 2.4997,
+          "deletion_1000": 11.2722
+        }
+      },
+      "targeted_clean": {
+        "legacy": {
+          "specimen": 6.317,
+          "indexlot": 5.865,
+          "artefact": 6.005,
+          "complex": 6.404,
+          "index": 5.882
+        },
+        "vm": {
+          "specimen": 7.817,
+          "indexlot": 7.288,
+          "artefact": 8.038,
+          "complex": 8.503,
+          "index": 8.322
+        }
+      },
+      "verification": {
+        "incremental-verification": true,
+        "verify-fast": true,
+        "verify-parity": true,
+        "verify-streaming": true
+      },
+      "fixtures": {
+        "build_interruption_faithful": true,
+        "round3_fixture_faithful": true,
+        "tracking_interruption_faithful": true,
+        "v422_feature_faithful": true
+      },
+      "global_template_wall_s": 1549.49
     }
   }
 }
