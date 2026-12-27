@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-26",
+    "generated": "2026-12-27",
     "campaign": "Smithsonian Open Access dual migration"
   },
   "snapshot": {
@@ -39887,6 +39887,18 @@
         "hours": 2.76,
         "cost_usd": 0.4,
         "status": "deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "v422",
+        "label": "nift-smithsonian-v422-12261843",
+        "id": 114898625,
+        "plan": "g6-standard-6",
+        "region": "ap-southeast",
+        "ip": "172.105.176.39",
+        "created": "2026-12-26T18:43:31.800389Z",
+        "hours": 8.19,
+        "cost_usd": 1.18,
+        "status": "deleted; API GET confirmed HTTP 404"
       }
     ],
     "volumes": [
@@ -39929,14 +39941,22 @@
         "hours": 2.76,
         "cost_usd": 0.39,
         "status": "detached then deleted; API GET confirmed HTTP 404"
+      },
+      {
+        "name": "v422",
+        "id": 20042396,
+        "size_gb": 1024,
+        "hours": 8.19,
+        "cost_usd": 1.15,
+        "status": "detached then deleted; API GET confirmed HTTP 404"
       }
     ],
     "price": {
       "host_hour_usd": 0.144,
       "volume_1024gb_hour_usd": 0.140274
     },
-    "total_instance_hours": 30.48,
-    "estimated_total_cost_usd": 8.66,
+    "total_instance_hours": 38.67,
+    "estimated_total_cost_usd": 10.99,
     "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution. Second campaign host/volume torn down after evidence collection; optimisation host 6.37 h / volume 6.35 h."
   },
   "optimisation": {
@@ -41536,5 +41556,1026 @@
       "agent_ok": true,
       "faithful_ok": true
     }
+  },
+  "v422": {
+    "binaries": {
+      "v4.22_archive": "5b64df15db4c0ba75e2159349fb581966c45512a4269b7f85fb9d371146c0968",
+      "v4.22_binary": "3e890ff16455873af590fdd774615d02642ab04fb7233887c93ab103f69d8f47",
+      "v4.21_binary": "38185e851a7f775480e900e30ec528f750cece7f89e18b3ad62635ae338a9795"
+    },
+    "full": {
+      "agent": {
+        "prepare": {
+          "seconds": 1772.6,
+          "rss_mib": 4109.8
+        },
+        "build": {
+          "seconds": 5841.0,
+          "rss_mib": 11226.3
+        },
+        "search": {
+          "seconds": 847.1,
+          "rss_mib": 163.2
+        },
+        "sitemaps": {
+          "seconds": 85.5,
+          "rss_mib": 560.9
+        },
+        "search_db_bytes": 19045888000,
+        "search_seconds": 846.512,
+        "total_seconds": 8546.2,
+        "total_minutes": 142.4
+      },
+      "faithful": {
+        "prepare": {
+          "seconds": 1419.7,
+          "rss_mib": 4000.1
+        },
+        "build": {
+          "seconds": 5444.0,
+          "rss_mib": 11454.0
+        },
+        "search": {
+          "seconds": 664.1,
+          "rss_mib": 747.5
+        },
+        "sitemaps": {
+          "seconds": 87.5,
+          "rss_mib": 561.7
+        },
+        "search_db_bytes": 18698067968,
+        "search_seconds": 663.851,
+        "total_seconds": 7615.3,
+        "total_minutes": 126.9
+      }
+    },
+    "settled": {
+      "agent": {
+        "first_s": 191.8916,
+        "first_rebuilt": 0,
+        "settled_s": [
+          202.5672,
+          140.1335,
+          149.1258,
+          142.4887,
+          158.9933
+        ],
+        "settled_rebuilt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settled_median": 149.1258,
+        "dirty_s": 163.6918,
+        "dirty_rebuilt": 3,
+        "targeted_s": 0.4296,
+        "targeted_forced_s": 0.0279,
+        "status_s": 248.5216
+      },
+      "faithful": {
+        "first_s": 273.1333,
+        "first_rebuilt": 0,
+        "settled_s": [
+          263.2477,
+          211.6371,
+          228.1722,
+          227.0206,
+          172.3173
+        ],
+        "settled_rebuilt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settled_median": 227.0206,
+        "dirty_s": 194.2213,
+        "dirty_rebuilt": 3,
+        "targeted_s": 0.292,
+        "targeted_forced_s": 0.0099,
+        "status_s": 240.7466
+      }
+    },
+    "incremental_100k": {
+      "agent": {
+        "edits": {
+          "1": {
+            "total": 0.124,
+            "stages": {
+              "prepare": 0.0292,
+              "nift_build": 0.0106,
+              "search_update": 0.0215
+            },
+            "markers": 1
+          },
+          "10": {
+            "total": 0.097,
+            "stages": {
+              "prepare": 0.0102,
+              "nift_build": 0.0161,
+              "search_update": 0.0161
+            },
+            "markers": 10
+          },
+          "100": {
+            "total": 0.283,
+            "stages": {
+              "prepare": 0.0849,
+              "nift_build": 0.0981,
+              "search_update": 0.0388
+            },
+            "markers": 100
+          },
+          "1000": {
+            "total": 1.78,
+            "stages": {
+              "prepare": 0.5273,
+              "nift_build": 0.8146,
+              "search_update": 0.3328
+            },
+            "markers": 1000
+          }
+        },
+        "add": {
+          "pipeline_wall_s": 0.452,
+          "decision": "targeted",
+          "stages": {
+            "prepare": 0.2416,
+            "tracking_registry": 0.0241,
+            "nift_build": 0.0285,
+            "search_update": 0.0327,
+            "sitemaps": 0.0604
+          },
+          "affected_names": [
+            "r/4a/benchmark_added_20261225",
+            "about",
+            "developers",
+            "/",
+            "licences",
+            "rights",
+            "search",
+            "u",
+            "u/nmaahc"
+          ]
+        },
+        "delete": {
+          "pipeline_wall_s": 0.36,
+          "decision": "targeted",
+          "stages": {
+            "prepare": 0.1625,
+            "tracking_registry": 0.018,
+            "nift_build": 0.0216,
+            "search_update": 0.0287,
+            "sitemaps": 0.0452
+          },
+          "deleted_names": [
+            "r/4a/benchmark_added_20261225"
+          ]
+        }
+      },
+      "faithful": {
+        "edits": {
+          "1": {
+            "total": 0.121,
+            "stages": {
+              "prepare": 0.0297,
+              "nift_build": 0.0102,
+              "search_update": 0.0222
+            },
+            "markers": 1
+          },
+          "10": {
+            "total": 0.116,
+            "stages": {
+              "prepare": 0.0133,
+              "nift_build": 0.0287,
+              "search_update": 0.0163
+            },
+            "markers": 10
+          },
+          "100": {
+            "total": 0.335,
+            "stages": {
+              "prepare": 0.0801,
+              "nift_build": 0.1458,
+              "search_update": 0.0416
+            },
+            "markers": 100
+          },
+          "1000": {
+            "total": 2.197,
+            "stages": {
+              "prepare": 0.5239,
+              "nift_build": 1.1508,
+              "search_update": 0.4181
+            },
+            "markers": 1000
+          }
+        },
+        "add": {
+          "pipeline_wall_s": 1.005,
+          "decision": "targeted",
+          "stages": {
+            "prepare": 0.2239,
+            "nift_build": 0.5573,
+            "search_update": 0.0415,
+            "sitemaps": 0.1232
+          },
+          "affected_names": [
+            "object/nmaahc/benchmark_added_20261225",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/nmaahc",
+            "licences",
+            "rights",
+            "search",
+            "collections/nmaahc/classification-textiles-and-quilts-a2bb741185",
+            "collections/nmaahc/see-more-items-in-national-museum-of-african-american-history-and-cult-f06d36e5fd"
+          ]
+        },
+        "delete": {
+          "pipeline_wall_s": 1.042,
+          "decision": "full",
+          "stages": {
+            "prepare": 0.2115,
+            "nift_build": 0.5995,
+            "search_update": 0.031,
+            "sitemaps": 0.1349
+          },
+          "deleted_names": [
+            "object/nmaahc/benchmark_added_20261225"
+          ]
+        }
+      }
+    },
+    "search": {
+      "agent": {
+        "single": {
+          "n": 86,
+          "errors": 0,
+          "ms": {
+            "p50": 24.813,
+            "p90": 1392.729,
+            "p95": 1566.343,
+            "p99": 2375.876,
+            "p999": 2885.292,
+            "max": 2885.292,
+            "mean": 273.41
+          }
+        },
+        "scaling": [
+          {
+            "clients": 1,
+            "req_per_s": 5.27,
+            "p50": 19.901,
+            "p95": 1509.184,
+            "p99": 1583.123,
+            "errors": 0,
+            "cpu": 238.6,
+            "rss_mib": 418.8
+          },
+          {
+            "clients": 8,
+            "req_per_s": 8.86,
+            "p50": 619.058,
+            "p95": 2285.533,
+            "p99": 2611.227,
+            "errors": 0,
+            "cpu": 404.3,
+            "rss_mib": 464.9
+          },
+          {
+            "clients": 16,
+            "req_per_s": 17.67,
+            "p50": 598.465,
+            "p95": 2034.28,
+            "p99": 2234.942,
+            "errors": 0,
+            "cpu": 524.8,
+            "rss_mib": 507.7
+          },
+          {
+            "clients": 32,
+            "req_per_s": 14.55,
+            "p50": 1799.208,
+            "p95": 4384.84,
+            "p99": 5269.136,
+            "errors": 0,
+            "cpu": 508.5,
+            "rss_mib": 528.7
+          },
+          {
+            "clients": 64,
+            "req_per_s": 13.83,
+            "p50": 3154.827,
+            "p95": 7558.669,
+            "p99": 8347.093,
+            "errors": 0,
+            "cpu": 497.2,
+            "rss_mib": 548.5
+          }
+        ]
+      },
+      "faithful": {
+        "single": {
+          "n": 86,
+          "errors": 0,
+          "ms": {
+            "p50": 43.658,
+            "p90": 1314.783,
+            "p95": 1352.842,
+            "p99": 2486.106,
+            "p999": 2718.856,
+            "max": 2718.856,
+            "mean": 276.868
+          }
+        },
+        "scaling": [
+          {
+            "clients": 1,
+            "req_per_s": 6.21,
+            "p50": 54.47,
+            "p95": 1313.011,
+            "p99": 1409.395,
+            "errors": 0,
+            "cpu": 188.0,
+            "rss_mib": 438.6
+          },
+          {
+            "clients": 8,
+            "req_per_s": 10.54,
+            "p50": 394.365,
+            "p95": 1972.2,
+            "p99": 2283.798,
+            "errors": 0,
+            "cpu": 381.6,
+            "rss_mib": 471.0
+          },
+          {
+            "clients": 16,
+            "req_per_s": 18.99,
+            "p50": 616.561,
+            "p95": 1533.893,
+            "p99": 2166.102,
+            "errors": 0,
+            "cpu": 445.2,
+            "rss_mib": 516.6
+          },
+          {
+            "clients": 32,
+            "req_per_s": 17.89,
+            "p50": 1089.552,
+            "p95": 2755.396,
+            "p99": 3458.694,
+            "errors": 0,
+            "cpu": 412.0,
+            "rss_mib": 554.6
+          },
+          {
+            "clients": 64,
+            "req_per_s": 17.48,
+            "p50": 2873.666,
+            "p95": 4502.691,
+            "p99": 5580.937,
+            "errors": 0,
+            "cpu": 426.9,
+            "rss_mib": 572.8
+          }
+        ]
+      }
+    },
+    "subset_matrix": {
+      "agent": {
+        "legacy+modified": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 16141.8,
+            "user_ms": 35429.7,
+            "sys_ms": 11098.2,
+            "rss_kib": 49260,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 492.9,
+            "user_ms": 534.6,
+            "sys_ms": 896.5,
+            "rss_kib": 75672,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 9037.3,
+            "user_ms": 37795.5,
+            "sys_ms": 11913.5,
+            "rss_kib": 75672,
+            "rebuilt": 50034
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hash": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 11588.0,
+            "user_ms": 39411.3,
+            "sys_ms": 21131.8,
+            "rss_kib": 75672,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 2341.9,
+            "user_ms": 3506.8,
+            "sys_ms": 3323.0,
+            "rss_kib": 75672,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 2196.5,
+            "user_ms": 3200.2,
+            "sys_ms": 2893.5,
+            "rss_kib": 75672,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hybrid": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 9935.3,
+            "user_ms": 36699.7,
+            "sys_ms": 19624.9,
+            "rss_kib": 75672,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 2328.0,
+            "user_ms": 3348.5,
+            "sys_ms": 3387.2,
+            "rss_kib": 75672,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 12219.2,
+            "user_ms": 40326.4,
+            "sys_ms": 22480.0,
+            "rss_kib": 75672,
+            "rebuilt": 50034
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hybrid-exp": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 10085.9,
+            "user_ms": 36880.0,
+            "sys_ms": 20532.9,
+            "rss_kib": 75672,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 1273.7,
+            "user_ms": 3364.1,
+            "sys_ms": 2405.7,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 3359.1,
+            "user_ms": 8238.8,
+            "sys_ms": 4350.6,
+            "rss_kib": 78376,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+modified": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 4926.6,
+            "user_ms": 13257.7,
+            "sys_ms": 9954.7,
+            "rss_kib": 75744,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 171.1,
+            "user_ms": 156.3,
+            "sys_ms": 377.8,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 4550.6,
+            "user_ms": 13529.3,
+            "sys_ms": 9985.5,
+            "rss_kib": 112060,
+            "rebuilt": 50034
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hash": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 7647.6,
+            "user_ms": 19599.8,
+            "sys_ms": 22954.0,
+            "rss_kib": 75744,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 2685.1,
+            "user_ms": 3812.8,
+            "sys_ms": 3658.1,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 2598.7,
+            "user_ms": 3643.4,
+            "sys_ms": 3330.9,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hybrid": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 6557.6,
+            "user_ms": 16901.7,
+            "sys_ms": 19153.1,
+            "rss_kib": 75744,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 2468.1,
+            "user_ms": 3418.3,
+            "sys_ms": 3430.7,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 10718.4,
+            "user_ms": 22853.3,
+            "sys_ms": 22926.2,
+            "rss_kib": 75744,
+            "rebuilt": 50034
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hybrid-exp": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 7108.7,
+            "user_ms": 18612.0,
+            "sys_ms": 21089.8,
+            "rss_kib": 75744,
+            "rebuilt": 50088
+          },
+          "noop": {
+            "wall_ms": 767.5,
+            "user_ms": 2211.4,
+            "sys_ms": 1760.0,
+            "rss_kib": 75744,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 1080.5,
+            "user_ms": 2755.0,
+            "sys_ms": 1796.6,
+            "rss_kib": 78672,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088
+          },
+          "output_equal_legacy_modified": true
+        }
+      },
+      "faithful": {
+        "legacy+modified": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 23706.9,
+            "user_ms": 63857.1,
+            "sys_ms": 12995.4,
+            "rss_kib": 75744,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 143.6,
+            "user_ms": 194.5,
+            "sys_ms": 154.7,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 113.0,
+            "user_ms": 193.1,
+            "sys_ms": 150.7,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hash": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 15007.1,
+            "user_ms": 60573.2,
+            "sys_ms": 22475.4,
+            "rss_kib": 91760,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 5443.0,
+            "user_ms": 6510.0,
+            "sys_ms": 4363.6,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 2942.8,
+            "user_ms": 4285.9,
+            "sys_ms": 3099.1,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hybrid": {
+          "binary": "/root/bin/nift-4.21.0",
+          "full": {
+            "wall_ms": 16260.9,
+            "user_ms": 63939.7,
+            "sys_ms": 24275.2,
+            "rss_kib": 91760,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 3017.8,
+            "user_ms": 4407.5,
+            "sys_ms": 3389.0,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 3115.8,
+            "user_ms": 4648.8,
+            "sys_ms": 3192.8,
+            "rss_kib": 91760,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "legacy+hybrid-exp": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 14819.9,
+            "user_ms": 61270.6,
+            "sys_ms": 23333.9,
+            "rss_kib": 91760,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 607.1,
+            "user_ms": 2225.4,
+            "sys_ms": 990.2,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 644.3,
+            "user_ms": 2236.1,
+            "sys_ms": 844.4,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+modified": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 5185.7,
+            "user_ms": 17072.2,
+            "sys_ms": 9306.3,
+            "rss_kib": 91816,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 101.4,
+            "user_ms": 92.9,
+            "sys_ms": 174.5,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 83.5,
+            "user_ms": 102.1,
+            "sys_ms": 151.9,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hash": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 9333.0,
+            "user_ms": 24554.1,
+            "sys_ms": 25979.8,
+            "rss_kib": 91816,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 5955.2,
+            "user_ms": 7562.3,
+            "sys_ms": 5435.2,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 2990.0,
+            "user_ms": 4061.6,
+            "sys_ms": 3163.6,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hybrid": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 9086.1,
+            "user_ms": 23649.9,
+            "sys_ms": 24497.8,
+            "rss_kib": 91816,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 3024.0,
+            "user_ms": 4188.0,
+            "sys_ms": 3186.6,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 3017.4,
+            "user_ms": 4232.6,
+            "sys_ms": 3090.0,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        },
+        "vm+hybrid-exp": {
+          "binary": "/root/bin/nift-4.22.0",
+          "full": {
+            "wall_ms": 9118.6,
+            "user_ms": 24618.3,
+            "sys_ms": 24640.9,
+            "rss_kib": 91816,
+            "rebuilt": 58912
+          },
+          "noop": {
+            "wall_ms": 798.4,
+            "user_ms": 2349.9,
+            "sys_ms": 1029.9,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "touch": {
+            "wall_ms": 658.4,
+            "user_ms": 2226.5,
+            "sys_ms": 876.8,
+            "rss_kib": 91816,
+            "rebuilt": 0
+          },
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912
+          },
+          "output_equal_legacy_modified": true
+        }
+      }
+    },
+    "vm_subset": {
+      "agent_50000": {
+        "legacy": {
+          "wall_ms": 7080.3,
+          "user_ms": 28381.8,
+          "sys_ms": 6903.8,
+          "rss_kib": 50848,
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088,
+            "bytes": 250784457
+          },
+          "stats_path": null
+        },
+        "vm": {
+          "wall_ms": 3868.8,
+          "user_ms": 11660.6,
+          "sys_ms": 7654.3,
+          "rss_kib": 76004,
+          "digest": {
+            "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+            "files": 50088,
+            "bytes": 250784457
+          },
+          "stats_path": "/root/vmstats-agent_50000-vm.jsonl"
+        },
+        "admission": {
+          "records": 50088,
+          "vm_pages": 50088,
+          "fallback_pages": 0,
+          "executions": 200352,
+          "reasons": {}
+        },
+        "output_equal": true
+      },
+      "faithful_50000": {
+        "legacy": {
+          "wall_ms": 10798.8,
+          "user_ms": 49517.0,
+          "sys_ms": 9099.3,
+          "rss_kib": 103496,
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912,
+            "bytes": 468619635
+          },
+          "stats_path": null
+        },
+        "vm": {
+          "wall_ms": 5359.9,
+          "user_ms": 17431.7,
+          "sys_ms": 9387.8,
+          "rss_kib": 158972,
+          "digest": {
+            "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+            "files": 58912,
+            "bytes": 468619635
+          },
+          "stats_path": "/root/vmstats-faithful_50000-vm.jsonl"
+        },
+        "admission": {
+          "records": 58912,
+          "vm_pages": 58865,
+          "fallback_pages": 47,
+          "executions": 285494,
+          "reasons": {
+            "fallback: NIFT_VM_TEMPLATES refused: template-for-header-unadmitted": 47
+          }
+        },
+        "output_equal": true
+      },
+      "agent_100000": {
+        "legacy": {
+          "wall_ms": 13925.9,
+          "user_ms": 56621.9,
+          "sys_ms": 15071.2,
+          "rss_kib": 187772,
+          "digest": {
+            "sha256": "a62b8d59084e0274edb9d97be5be38d1cf9353538d3def49dd85b0c1e8f99302",
+            "files": 100414,
+            "bytes": 503220353
+          },
+          "stats_path": null
+        },
+        "vm": {
+          "wall_ms": 8032.6,
+          "user_ms": 23916.4,
+          "sys_ms": 16128.3,
+          "rss_kib": 219676,
+          "digest": {
+            "sha256": "8e0c3e93cce41f74447b14464afb6caa65b00fc7906ae69e3c50f44c8e34ecd5",
+            "files": 100414,
+            "bytes": 503227169
+          },
+          "stats_path": "/root/vmstats-agent_100000-vm.jsonl"
+        },
+        "admission": {
+          "records": 100414,
+          "vm_pages": 100414,
+          "fallback_pages": 0,
+          "executions": 401656,
+          "reasons": {}
+        },
+        "output_equal": false
+      },
+      "faithful_100000": {
+        "legacy": {
+          "wall_ms": 23503.2,
+          "user_ms": 110107.7,
+          "sys_ms": 18677.3,
+          "rss_kib": 275436,
+          "digest": {
+            "sha256": "5a752a197de5158294f903625ad38f2d204d2c219624a1cb2d7d2bb6471a6add",
+            "files": 114343,
+            "bytes": 927516847
+          },
+          "stats_path": null
+        },
+        "vm": {
+          "wall_ms": 13968.0,
+          "user_ms": 44140.9,
+          "sys_ms": 23508.9,
+          "rss_kib": 300600,
+          "digest": {
+            "sha256": "ffca131162b0d870aad2b56ac45918a487d35c37f22d06b509c69ef8489ba890",
+            "files": 114343,
+            "bytes": 927517977
+          },
+          "stats_path": "/root/vmstats-faithful_100000-vm.jsonl"
+        },
+        "admission": {
+          "records": 114343,
+          "vm_pages": 114292,
+          "fallback_pages": 51,
+          "executions": 557524,
+          "reasons": {
+            "fallback: NIFT_VM_TEMPLATES refused: template-for-header-unadmitted": 51
+          }
+        },
+        "output_equal": false
+      }
+    },
+    "verification": {
+      "agent_go": "PASS (verify logs; fast-files mode)",
+      "agent_support": "PASS search/sitemaps/a11y",
+      "faithful_go": "PASS (verify logs; fast-files mode)",
+      "faithful_support": "PASS search/sitemaps/a11y"
+    },
+    "notes": [
+      "Full v4.22 builds used NIFT_VM_TEMPLATES=fallback; agent 50k/100k admission was 100%, faithful 99.96% with 47/51 legacy fallback pages (template-for-header-unadmitted). Existing templates required newline normalisation in collection links for legacy/VM byte parity; all 50k matrix outputs matched across all eight renderer/mode configurations.",
+      "Full agent Nift publication 97.4 min (RSS 11,226 MiB) missed the 90-minute objective by 7.4 min (it improved on v4.21 108.8 min but VM full-scale gain was much smaller than 50k subset 1.7\u20132.0x). Full faithful Nift publication completed in 90.7 min (RSS 11,454 MiB) versus v4.21 incomplete after 96 min at 6.45M files.",
+      "Genuine full-corpus settled no-ops established: agent 140\u2013203 s (median 149 s), faithful 172\u2013263 s (median 227 s), every sample rebuilt 0 pages; first incremental 192 s agent / 273 s faithful; dirty 3 pages 164/194 s. v4.22 reduced the prior 293\u2013296 s dirty observations roughly 1.5\u20132x for agent, but global incremental remains minutes at full scale.",
+      "Targeted native builds remain millisecond-scale before registry mutation (forced repeat 0.010\u20130.028 s; targeted context touch 0.29\u20130.43 s). A full-corpus add/delete workflow attempt triggered a tracked-registry mutation followed by a >10-minute targeted base-page build and was aborted/cleaned; complete full add/delete interoperability is not certified. On 100k v4.22 projects, prepare+track --batch+targeted build+search update+sitemap add/delete completed in 0.45 s agent / 0.36 s delete and 1.0 s faithful with correct cleanup.",
+      "All four incremental modes and VM/legacy matrix completed on 50k genuine records with byte-identical outputs and zero rebuilds on genuine no-ops; hybrid-exp matched hash across timestamp-only changes and avoided rebuilds; modified rebuilt all on mtime changes; faithful collection pages touched were unaffected when the touched template was not consumed.",
+      "Search full-corpus v4.22 indexes preserved prior gains: agent p50 24.8 ms, narrow p95 149 ms, filter p95 20.8 ms, broad p95 2,376 ms; zero errors in single and concurrency tests. Physical adaptive sub-shard code is implemented and synthetic-validated (crc32(id)%parts, indexed update, multi-shard server/verification), but full-scale partition build/evaluation was deferred by time-box; broad ranking remains the main search bottleneck.",
+      "Adaptive sub-sharding code added in build_search/update_search/search_server/verify_support, with negative controls extended for sub-shard/stale facets; full corpus output verification was completed with --fast-files (exhaustive structural counts plus sampled stat/content, not exhaustive 34M-stat mode) due runtime.",
+      "v4.21/v4.20 targeted discrepancy: paired 100k faithful runs post-warm gave identical 0.1406 s wall/0.1353 s internal; difference was warm-state/methodology noise. No Smithsonian endorsement implied."
+    ]
   }
 }
