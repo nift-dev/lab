@@ -3,9 +3,9 @@
     "name": "Smithsonian Open Access",
     "slug": "smithsonian",
     "page": "sites/smithsonian/",
-    "description": "Two independent Nift v4.21.0 migrations of 17,356,747 Smithsonian Open Access metadata records: archival-scale faithful and agent-optimised publication, 3.5-hour full pipelines, sub-second native targeted builds, optimised incremental preparation, search, serving, portability, verification and a candid maintenance opinion.",
+    "description": "Two independent Nift v4.22.0 migrations of 17,356,747 Smithsonian Open Access metadata records: 10 to 28 ms native targeted generation, 90.7 and 97.4 minute full builds on a 16 GiB server, VM templating, full-corpus settled incremental checks, search at scale, verification and candid production pilot limits.",
     "category": "Migration / archival-scale collection study",
-    "status": "Results published",
+    "status": "v4.22 complete publication and results published",
     "upstream_framework": "Smithsonian Open Access EDAN metadata repository (S3 bulk JSONL)",
     "page_count": 17356747,
     "corpus_label": "17,356,747 pages",
@@ -13,7 +13,7 @@
     "upstream_commit": null,
     "experiment_repo": "https://github.com/nift-experiments/smithsonian",
     "agent_repo": "https://github.com/nift-experiments/smithsonian-agent",
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   {
     "name": "Natural History Museum London",
