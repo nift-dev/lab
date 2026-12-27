@@ -402,5 +402,5 @@ rerun (10M tracking is complete). A targeted-build scaling regression was
 observed and recorded for core follow-up; no Nift core code was changed.
 Browser viewport checks passed at 1440/390/320 px for the refreshed pages; the
 unrelated pre-existing LeftToSolve report retains its existing validation
-findings and was not modified.
+findings and was not modified. Published source commit 33e9884 (receipt commit follows); deployment commit 268b16e6f52f0f6c4c1ad4b89550d74884a596ec; live pages and downloaded evidence verified byte/hash exact.
 

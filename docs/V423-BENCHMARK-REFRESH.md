@@ -138,3 +138,17 @@ overlap plot axes and no chart text was clipped outside figure bounds. The
 pre-existing LeftToSolve report (unrelated to this campaign, unchanged in the
 deployment diff) still reports the existing dark/blue validation findings in
 `scripts/validate.py`; it was not modified.
+
+
+## Publication receipt
+
+- Lab source publication commit: `33e9884` on `origin/methodology-2026`
+  (plus this receipt commit).
+- Lab deployment commit: `268b16e6f52f0f6c4c1ad4b89550d74884a596ec` on
+  `origin/main`.
+- Live verification: `/benchmarks/`, `/benchmarks/website-generator/`,
+  `/benchmarks/build-systems/`, `/benchmarks/template-engines/` and
+  `/benchmarks/scripting/` returned HTTP 200 with exact local/deployed byte
+  hashes; v4.23 sections and the new `v423-*` SVG/PNG assets returned HTTP 200;
+  six sampled canonical evidence files and campaign report/teardown returned
+  HTTP 200 from lab-evidence commit `8ecebf824532f1b5735b1fd7f803aa47cd8c76f8`.
