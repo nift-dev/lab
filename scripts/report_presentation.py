@@ -28,7 +28,7 @@ def website(text):
  text=inject(text.replace('<div class="pipeline">',out+'<div class="pipeline">',1),'website-generator')
  import os as _os
  rev=_os.environ.get('NIFT_WEBSITE_PUBLICATION_EVIDENCE_REVISION') or json.loads((R/'content/data/evidence-sources.json').read_text()).get('evidence_commit','')
- new=f'https://github.com/nift-experiments/lab-evidence/blob/{rev}/benchmarks/website-generator/20261227-v4220-allcore/incremental-memory.json'
+ new=f'https://github.com/nift-experiments/lab-evidence/blob/{rev}/benchmarks/website-generator/20261228-v4230-allcore/incremental-memory.json'
  return re.sub(r'https://github\.com/nift-experiments/lab-evidence/(?:blob|tree)/[0-9a-f]{40}/(?:benchmarks/website-generator/[^/\"\s]+/incremental-memory\.json|campaigns/[^/\"\s]+/publication/website-iteration-memory\.json)',new,text)
 if __name__=='__main__':
  p=R/'content/benchmarks/website-generator/index.html';p.write_text(website(p.read_text()))

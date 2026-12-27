@@ -40,13 +40,21 @@ def save_chart(slug,name,draw,width=10.5,height=4.4):
     fig.subplots_adjust(left=.13,right=.97,top=.82,bottom=.19)
     draw(fig,ax)
     ax.spines[['top','right']].set_visible(False)
+    fig.canvas.draw()
+    r=fig.canvas.get_renderer(); fw,fh=fig.canvas.get_width_height()
+    leg=ax.get_legend()
+    if leg is not None:
+        lb=leg.get_window_extent(r); ab=ax.get_window_extent(r)
+        if lb.overlaps(ab): raise RuntimeError(f'legend overlaps plot axes in {slug}/{name}: {lb} vs {ab}')
+        if lb.x0 < -1 or lb.x1 > fw+1 or lb.y1 > fh+1 or lb.y0 < -1:
+            raise RuntimeError(f'legend outside figure in {slug}/{name}: {lb} figure {fw}x{fh}')
     assets=ROOT/f'public/benchmarks/{slug}/assets'; assets.mkdir(parents=True,exist_ok=True)
     for ext in ('svg','png'): fig.savefig(assets/f'{name}.{ext}',dpi=170)
     plt.close(fig)
     return f'public/benchmarks/{slug}/assets/{name}.svg'
 
 def figure(slug,name,title,caption,alt):
-    return f'<figure tabindex="0" role="region" aria-label="{esc(title)} chart"><img src="@path(\'public/benchmarks/{slug}/assets/{name}.svg\')" alt="{esc(alt)}"><figcaption>{esc(caption)} <a href="@path(\'public/benchmarks/{slug}/assets/{name}.svg\')">SVG</a> / <a href="@path(\'public/benchmarks/{slug}/assets/{name}.png\')">PNG</a></figcaption></figure>'
+    return f'<figure tabindex="0" role="region" aria-label="{esc(title)} chart"><div class="plot-scroll chart-scroll" role="region" tabindex="0" aria-label="{esc(title)} chart scroll"><img src="@path(\'public/benchmarks/{slug}/assets/{name}.svg\')" alt="{esc(alt)}"></div><figcaption>{esc(caption)} <a href="@path(\'public/benchmarks/{slug}/assets/{name}.svg\')">SVG</a> / <a href="@path(\'public/benchmarks/{slug}/assets/{name}.png\')">PNG</a></figcaption></figure>'
 
 # ---------------- template VM ----------------
 def render_template_vm():
@@ -113,7 +121,7 @@ def render_template_vm():
             xs=[r['pages'] for r in valid]; ax.plot(xs,[r['legacy_ms'] for r in valid],marker='s',color=PALETTE[1],label='Legacy default',lw=2)
             ax.plot(xs,[r['vm_ms'] for r in valid],marker='o',color=PALETTE[0],label='Opt-in VM',lw=2)
             ax.set_xscale('log'); ax.set_xticks(xs,[f'{x:,}' for x in xs]); ax.set_xlabel('Corpus pages (log scale)'); ax.set_ylabel('Median full-build time (ms)')
-            ax.grid(alpha=.25); ax.legend(loc='upper left',bbox_to_anchor=(0,1.02),ncols=2,frameon=False)
+            ax.grid(alpha=.25); ax.legend(loc='lower left',bbox_to_anchor=(0,1.02),ncols=2,frameon=False)
         draw_ok=save_chart('template-engines','v422-vm-crossover',draw,height=4.1)
         body+='<h3>Where does the VM start to pay off?</h3><p>The crossover is workload-dependent rather than a fixed page count: content-heavy pages compile large page bodies and can be markedly slower; minimal pages can be at parity. A profile without page-body compilation overhead (complex injected context, branches and loops) crossed over within a few hundred pages on this host, with 10–21% gains at 500–50,000 pages and some small-site noise.</p>'
         body+=figure('template-engines','v422-vm-crossover','Repeated-template corpus scaling','One admitted template family with injected context, conditional output and loops. Logarithmic corpus axis, linear millisecond axis; 2–3 samples per point.','Line chart of legacy and VM build time across corpus sizes')

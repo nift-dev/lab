@@ -379,3 +379,28 @@ TanStack integration revision: connected green/coral modules and lavender bounda
 User approved the revised Integrations collection and connected-module report for publication. Release retains all pinned measurements, qualifications and scoped conclusions; removes draft labels only. Canonical evidence is already public at experiment commit c7469b59ba2ccf519ab85ae83485ed3783545a8f. No new raw evidence cohort is required. Source stage precedes deployment main; external announcements and outreach remain unauthorized. See docs/TANSTACK-INTEGRATION-REVIEW.md.
 
 Integration publication verified live: release source3fbc5df, deployment3225ebc, canonical experiment evidencec7469b5. Homepage/collection/report/CSS match local bytes; live navigation, desktop/mobile, ten plots and all15 evidence links pass. Publication receipt is recorded in docs/TANSTACK-INTEGRATION-REVIEW.md; external receipts/screenshots stay outside Labs. No outreach performed.
+
+## Nift v4.23.0 benchmark refresh — 2026-12-28
+
+Refreshed all canonical benchmark pages for the official **v4.23.0** release
+(source `5f36485683ba80ed1f7af64c178b8f87f5e4ab07`, Linux binary SHA-256
+`0cc22a835dc22474f8b38bbfccf24e72a770856741715495fc9756d45088d2a9`) on fresh
+Sydney Linodes. Evidence is pinned in `nift-experiments/lab-evidence` at
+compact commit `8ecebf824532f1b5735b1fd7f803aa47cd8c76f8` (raw commit
+`2e5fd6feca051d97a5b60d09ec5a396d38e61511`). Campaign workspace scripts and
+raw evidence are in `benchmark-v4.23.0/`; see `docs/V423-BENCHMARK-REFRESH.md`
+for hosts, suite revisions, exact limits, reproduction commands and validation
+notes. New sections cover project-level template-engine legacy/VM, merged
+modified/hash/hybrid modes (`hybrid-exp` is an alias), cross-machine cache
+portability, 100k–10M tracking mutations, overlay cliff/explicit compaction and
+large-project global validation. Shell, filesystem, concurrency and task-runner
+reports retain their correctly labelled historical series; scripting was
+refreshed as regression verification. Reported limitations: global-validation
+synthetic fixtures were content-only and stopped at 1M (flat/sharded); 5M flat
+was abandoned for cost, 10M global and 17.36M/25M synthetic cohorts were not
+rerun (10M tracking is complete). A targeted-build scaling regression was
+observed and recorded for core follow-up; no Nift core code was changed.
+Browser viewport checks passed at 1440/390/320 px for the refreshed pages; the
+unrelated pre-existing LeftToSolve report retains its existing validation
+findings and was not modified.
+
