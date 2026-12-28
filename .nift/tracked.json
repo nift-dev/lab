@@ -159,6 +159,11 @@
       "name": "sites/smithsonian/",
       "title": "Smithsonian Open Access migration report",
       "template": "templates/sites/smithsonian/template.html"
+    },
+    {
+      "name": "sites/openlibrary/",
+      "title": "Open Library migration report",
+      "template": "templates/sites/openlibrary/template.html"
     }
   ]
 }
