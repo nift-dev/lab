@@ -140,6 +140,6 @@ retained historical suites.
 
 ## Publication receipt
 
-- Lab source publication commit: pending
-- Lab deployment commit: pending
-- Live verification: pending
+ - Lab source publication commit: `fedcf787f04565520f22300aa07be903af2701f5` on `origin/methodology-2026` (plus this receipt commit).
+- Lab deployment commit: `470cb3805264c2df2b7bf5962cf4d5c03c8fbca2` on `origin/main`.
+- Live verification: `/benchmarks/`, `/benchmarks/website-generator/`, `/benchmarks/template-engines/`, `/benchmarks/build-systems/` and `/benchmarks/scripting/` returned HTTP 200 with exact local/deployed SHA-256 hashes; new `v424-*` SVG/PNG assets returned HTTP 200; sampled raw evidence files and the campaign report returned HTTP 200 from lab-evidence commits `3e80f4d6746e30b337e39d320fecf25322df8900` and `ca0cc08a88cfccdb105c9faf58be8e76ff016786`. Browser checks at 1440/390/320 px found no page-level horizontal overflow and zero failed images/links; chart overlap/clipping assertions passed for every generated chart.
