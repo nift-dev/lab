@@ -404,3 +404,27 @@ Browser viewport checks passed at 1440/390/320 px for the refreshed pages; the
 unrelated pre-existing LeftToSolve report retains its existing validation
 findings and was not modified. Published source commit 33e9884 (receipt commit follows); deployment commit 268b16e6f52f0f6c4c1ad4b89550d74884a596ec; live pages and downloaded evidence verified byte/hash exact.
 
+## Nift v4.24.0 benchmark refresh — 2026-12-29
+
+Refreshed all relevant canonical benchmark pages for the official **v4.24.0**
+release (source `b1c5d875d00fba06e6851f54e579c109468250ec`, Linux binary
+SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`)
+on dedicated-CPU Sydney Linodes. Evidence is pinned in
+`nift-experiments/lab-evidence` at compact commit
+`ca0cc08a88cfccdb105c9faf58be8e76ff016786` (raw commit
+`3e80f4d6746e30b337e39d320fecf25322df8900`). Campaign workspace scripts and
+raw evidence are in `benchmark-v4.24.0/`; see `docs/V424-BENCHMARK-REFRESH.md`
+for hosts, exact limits, reproduction and validation notes. New/updated
+sections cover the v4.22/v4.23/v4.24 targeted-build correction through 10M
+pages, full-build peak memory reductions (100k–10M), global validation,
+tracking overlay/metadata preservation, graceful cancellation and resumable
+recovery at 100k/1M, project-level legacy/VM templating, incremental modes
+with same-host baselines, website production profiles and direct targeted
+comparisons. Build systems, template engines and scripting were refreshed as
+regression verification; shell, filesystem, concurrency and task runners
+retain their correctly attributed historical series. All four campaign Linodes
+and the 1 TiB volume were deleted with HTTP 404 verification; estimated spend
+US$2.03. Limitations include dedicated-CPU host change, content-only synthetic
+large fixtures, historical v4.22 global values, single 10M v4.24 full
+observation, retained v4.23 cross-machine evidence and higher cancellation
+resume memory. No Nift core code was changed.

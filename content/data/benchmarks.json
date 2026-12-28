@@ -13,7 +13,7 @@
     "slug": "website-generator",
     "page": "benchmarks/website-generator/",
     "category": "Build systems / corpus scaling",
-    "description": "Production profiles from minimal to heterogeneous pages, Nift incremental and targeted builds, cgroup-v2 memory accounting, local development/browser feedback, agentic edit-verify workflows, interrupted-build recovery and real-world migration context.",
+    "description": "Production profiles from minimal to heterogeneous pages, Nift incremental and targeted builds, graceful cancellation and resumable recovery, cgroup-v2 memory accounting, local development/browser feedback, agentic edit-verify workflows and real-world migration context.",
     "systems": "Nift, Hugo, Astro, VitePress",
     "workload": "3 corpus sizes"
   },
