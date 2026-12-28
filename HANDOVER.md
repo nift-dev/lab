@@ -427,4 +427,4 @@ and the 1 TiB volume were deleted with HTTP 404 verification; estimated spend
 US$2.03. Limitations include dedicated-CPU host change, content-only synthetic
 large fixtures, historical v4.22 global values, single 10M v4.24 full
 observation, retained v4.23 cross-machine evidence and higher cancellation
-resume memory. No Nift core code was changed.
+resume memory. No Nift core code was changed. Published source commit `fedcf787f04565520f22300aa07be903af2701f5` (receipt commit follows) on `origin/methodology-2026`; deployment commit `470cb3805264c2df2b7bf5962cf4d5c03c8fbca2` on `origin/main`. Live pages, new assets and pinned evidence links verified HTTP 200 with exact local/deployed hashes; 1440/390/320 px browser checks found no page-level horizontal overflow, failed images/links or chart overlap/clipping.
