@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-27",
+    "generated": "2026-12-28",
     "campaign": "Smithsonian Open Access dual migration"
   },
   "snapshot": {
@@ -42629,5 +42629,688 @@
       "Adaptive sub-sharding code added in build_search/update_search/search_server/verify_support; full-corpus output verification used --fast-files (exhaustive structural counts plus sampled stat/content, not exhaustive 34M-stat mode) due runtime. Search negative controls for sub-shards/stale facets remain to be expanded beyond the prior supplementary suite.",
       "v4.21/v4.20 targeted discrepancy: paired 100k faithful runs post-warm gave identical 0.1406 s wall/0.1353 s internal; difference was warm-state/methodology noise. No Smithsonian endorsement implied."
     ]
+  },
+  "v423": {
+    "bin": {
+      "version": "v4.23.0",
+      "archive_sha256": "48bc477cf44857c3d6e801afb22d3f0665c19896a8bedc892df5c52f41b205c2",
+      "binary_sha256": "0cc22a835dc22474f8b38bbfccf24e72a770856741715495fc9756d45088d2a9"
+    },
+    "host": {
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "cpu": "AMD EPYC 7713 64-Core Processor (6 vCPU exposed, 1 thread/core, 2.0 GHz nominal)",
+      "ram_kb": 16376308,
+      "swap_mib": 496,
+      "kernel": "6.8.0-155-generic",
+      "os": "Ubuntu 24.04.5 LTS",
+      "go": "go1.22.2",
+      "python": "3.12.3",
+      "volume_gb": 1024,
+      "inodes": 134217728,
+      "mount": "noatime ext4 -i 8192"
+    },
+    "full": {
+      "faithful": {
+        "prepare": {
+          "seconds": 1882.6,
+          "go_seconds": 1749.1,
+          "duplicate_prepass_seconds": 126.2,
+          "rss_mib": 3786.0
+        },
+        "build": {
+          "seconds": 4743.4,
+          "rss_mib": 13294.0,
+          "user_s": 6440.1,
+          "sys_s": 3838.1
+        },
+        "search": {
+          "seconds": 662.4,
+          "rss_mib": 740.0,
+          "bytes": 18698067968
+        },
+        "sitemaps": {
+          "seconds": 101.9,
+          "rss_mib": 569.0,
+          "urls": 17497981,
+          "files": 385
+        },
+        "complete_seconds": 7389.3,
+        "verify": {
+          "seconds": 1294.6,
+          "rss_mib": 7125.0,
+          "ok": true
+        }
+      },
+      "agent": {
+        "prepare": {
+          "seconds": 2170.9,
+          "rss_mib": 4173.0
+        },
+        "build": {
+          "seconds": 8180.5,
+          "rss_mib": 12355.0,
+          "user_s": 7676.2,
+          "sys_s": 5405.4
+        },
+        "search": {
+          "seconds": 990.4,
+          "rss_mib": 158.0,
+          "bytes": 19045888000
+        },
+        "sitemaps": {
+          "seconds": 155.5,
+          "rss_mib": 497.0,
+          "urls": 17356806,
+          "files": 383
+        },
+        "complete_seconds": 11497.3,
+        "verify": {
+          "seconds": 1790.7,
+          "rss_mib": 6805.0,
+          "ok": true
+        }
+      },
+      "historical_v422": {
+        "faithful": {
+          "build_s": 5444.0,
+          "rss_mib": 11454.0,
+          "prepare_s": 1419.7,
+          "search_s": 663.9,
+          "sitemaps_s": 87.5,
+          "complete_s": 7615.3,
+          "settled_median_s": 227.0,
+          "status_s": 240.7,
+          "first_s": 273.1
+        },
+        "agent": {
+          "build_s": 5839.5,
+          "rss_mib": 11226.0,
+          "prepare_s": 1772.6,
+          "search_s": 847.1,
+          "sitemaps_s": 85.5,
+          "complete_s": 8546.2,
+          "settled_median_s": 149.1,
+          "status_s": 248.5,
+          "first_s": 191.9
+        }
+      }
+    },
+    "incremental": {
+      "faithful": {
+        "first_global_s": 261.4,
+        "noop_warm_s": [
+          140.2,
+          129.1,
+          109.5
+        ],
+        "noop_median_s": 129.1,
+        "noop_rss_mib": 1702.8,
+        "status_s": [
+          95.2,
+          133.0
+        ],
+        "status_median_s": 114.1,
+        "noop_cold_s": 140.5,
+        "noop_cold_rss_mib": 2166.5,
+        "edit_global_1_s": {
+          "edit": 141.3,
+          "revert": 170.7,
+          "settled": 100.1
+        },
+        "edit_targeted_1_s": {
+          "edit": 0.064,
+          "revert": 0.067,
+          "settled": 0.039
+        },
+        "edit_global_10_s": {
+          "edit": 180.0,
+          "revert": 210.7,
+          "settled": 142.4
+        },
+        "edit_targeted_10_s": {
+          "edit": 8.0,
+          "revert": 6.8,
+          "settled": 4.6
+        },
+        "pipeline_edits": {
+          "1": {
+            "update": 8.309,
+            "revert": 4.781
+          },
+          "10": {
+            "update": 4.763,
+            "revert": 4.793
+          },
+          "100": {
+            "update": 10.231,
+            "revert": 5.107
+          },
+          "1000": {
+            "update": 12.411,
+            "revert": 6.294
+          }
+        },
+        "targeted_full": {
+          "root": [
+            6.281,
+            5.081
+          ],
+          "record": [
+            5.141,
+            5.087
+          ],
+          "rss_mib": 3194.0
+        }
+      },
+      "agent": {
+        "first_global_s": 389.7,
+        "noop_warm_s": [
+          142.4,
+          157.7,
+          189.5
+        ],
+        "noop_median_s": 157.7,
+        "noop_rss_mib": 1820.0,
+        "status_s": [
+          166.2,
+          152.8
+        ],
+        "status_median_s": 159.5,
+        "noop_cold_s": 166.0,
+        "noop_cold_rss_mib": 1806.0,
+        "edit_global_1_s": {
+          "edit": 165.4,
+          "revert": 133.7,
+          "settled": 115.5
+        },
+        "edit_targeted_1_s": {
+          "edit": 7.5,
+          "revert": 5.2,
+          "settled": 6.9
+        },
+        "edit_global_10_s": {
+          "edit": 150.6,
+          "revert": 192.3,
+          "settled": 112.3
+        },
+        "edit_targeted_10_s": {
+          "edit": 9.0,
+          "revert": 6.2,
+          "settled": 5.2
+        },
+        "pipeline_edits": {
+          "1": {
+            "update": 10.989,
+            "revert": 7.889
+          },
+          "10": {
+            "update": 8.667,
+            "revert": 6.004
+          },
+          "100": {
+            "update": 11.527,
+            "revert": 6.735
+          },
+          "1000": {
+            "update": 23.847,
+            "revert": 8.414
+          }
+        },
+        "targeted_full": {
+          "root": [
+            5.348,
+            6.805
+          ],
+          "rss_mib": 2799.0
+        }
+      }
+    },
+    "batch": {
+      "faithful": {
+        "add": {
+          "1": {
+            "total": 15.8
+          },
+          "10": {
+            "total": 24.8
+          },
+          "100": {
+            "total": 112.9
+          },
+          "1000": {
+            "total": 117.9,
+            "prepare": 7.3,
+            "tracking": 4.2,
+            "nift": 8.4,
+            "search": 3.0,
+            "sitemaps": 94.8
+          },
+          "10000": {
+            "total": 184.3,
+            "prepare": 19.9,
+            "tracking": 19.8,
+            "nift": 28.5,
+            "search": 24.5,
+            "sitemaps": 90.6
+          }
+        },
+        "deladded": {
+          "1": 18.5,
+          "10": 23.4,
+          "100": 141.3,
+          "1000": 114.5,
+          "10000": 122.0
+        },
+        "delbase": {
+          "1": 13.8,
+          "10": 19.8,
+          "100": 114.6,
+          "1000": 120.8,
+          "10000": 146.8
+        },
+        "restorebase": {
+          "1": 13.6,
+          "10": 19.1,
+          "100": 107.1,
+          "1000": 105.8,
+          "10000": 140.5
+        },
+        "restored": {
+          "100": 98,
+          "1000": 979,
+          "10000": 9797
+        }
+      },
+      "agent": {
+        "add": {
+          "1": 38.6,
+          "10": 31.2,
+          "100": 223.5,
+          "1000": 214.7,
+          "10000": 250.7
+        },
+        "deladded": {
+          "1": 18.2,
+          "10": 26.2,
+          "100": 179.8,
+          "1000": 168.4,
+          "10000": 219.2
+        }
+      }
+    },
+    "compaction": {
+      "overlay_ops": 19594,
+      "overlay_bytes": 1539735,
+      "tracked_before": 1806786062,
+      "tracked_after": 1786417417,
+      "compaction_first": {
+        "seconds": 49.7,
+        "rss_mib": 7095.0
+      },
+      "subsequent_add": {
+        "seconds": 46.6,
+        "rss_mib": 7086.0
+      },
+      "subsequent_remove": {
+        "seconds": 42.1,
+        "rss_mib": 7086.0
+      },
+      "overlay_after_remove": false
+    },
+    "snapshot": {
+      "rows": [
+        [
+          "Unchanged snapshot",
+          "161.7 s / 118 MiB",
+          "205.5 s / 51 MiB, 0 events",
+          "270.0 s (no-op build)",
+          "-",
+          "PASS 0 problems"
+        ],
+        [
+          "Weekly update: 100 updates + 10 adds + 5 deletes",
+          "164.5 s / 108 MiB",
+          "484.3 s / 50 MiB, 115 events",
+          "20.1 s (prepare 5.9, track 0.1, Nift 6.4, search 0.4, sitemaps 7.3)",
+          "18.1 s",
+          "PASS 0 problems; hashes/search/routes/sitemaps restored; facets exact"
+        ],
+        [
+          "Larger update: 1,000 updates + 50 adds + 50 deletes",
+          "159.0 s / 117 MiB",
+          "401.1 s / 50 MiB, 1,100 events",
+          "27.3 s (prepare 7.8, track 0.2, Nift 9.6, search 2.2, sitemaps 7.4)",
+          "20.7 s",
+          "PASS 0 problems; hashes/search/routes/sitemaps restored; facets exact"
+        ]
+      ],
+      "notes": [
+        "Controlled deterministic change sets were built from the pinned corpus by hardlinking 13,568 files and copying only the changed NMAH raw shard; every event was diffed by the real snapshot tool and applied through the migration incremental pipeline on the complete 17,356,747-record project.",
+        "Withdrawals were verified absent from output, route inventory, search records/facets and unit sitemaps, then re-added and verified byte-identical on restore; additions were likewise removed on restore.",
+        "The unchanged-snapshot apply was slow (270 s) because the project had accumulated page-cache delta metadata after mutation/recovery cycles and fell back to full validation; later weekly/large incremental applies used targeted Nift builds (4.9\u201315.8 s).",
+        "Full-corpus interrupted recovery was exercised operationally when an aborted global validation left .unfinished: the subsequent repair attempt exceeded 16 GiB RAM and was OOM-killed, then a controlled validation recovered the tree. Treat large-project repair as requiring >16 GiB RAM or swap and schedule it carefully.",
+        "Repeated update cycles (weekly then larger, each applied and restored) preserved statistics at 17,356,747 records and 141,149 collection names; the net-zero tracking overlay retained 110 operations after both restorations, so explicit compaction remains a scheduled maintenance operation.",
+        "Final global verification after cumulative mutation cycles detected facet-counter drift in the sharded search database: record and FTS counts were exact, but unit/type facet sums were 1,959 below the record total. The bug was in update_search.py: it decremented facet counters from the event payload before confirming the row was present in that shard, so delete/update events for non-indexed rows could undercount totals. The fixed code derives facet deltas from the rows actually stored and only removes counts for existing rows. A fresh full search rebuild (694.9 s / 740 MiB) followed by post-fix weekly (115-event) and larger (1,100-event) snapshot apply/restore cycles preserved exact facet sums and 0 snapshot problems.",
+        "Final post-fix verify_support --all passed on both restored full-corpus projects: faithful 521.2 s / 7.0 GiB RSS and agent 500.6 s / 6.6 GiB RSS, with search, sitemap URL sets and accessibility all clean."
+      ]
+    },
+    "scaling": [
+      {
+        "records": 101122,
+        "routes": 112219,
+        "prepare_s": 20.3,
+        "prepare_rss_mib": 1771.8,
+        "build_s": 14.39,
+        "build_rss_mib": 126.6,
+        "noop_s": [
+          0.203,
+          0.154,
+          0.206
+        ],
+        "noop_median_s": 0.203,
+        "noop_rss_mib": 25.7,
+        "status_s": 0.153,
+        "cold_s": 1.708,
+        "warm_us_per_page": 2.007,
+        "cold_us_per_page": 16.89
+      },
+      {
+        "records": 502625,
+        "routes": 536223,
+        "prepare_s": 44.14,
+        "prepare_rss_mib": 2898.1,
+        "build_s": 71.89,
+        "build_rss_mib": 476.7,
+        "noop_s": [
+          0.871,
+          0.458,
+          0.458
+        ],
+        "noop_median_s": 0.458,
+        "noop_rss_mib": 79.7,
+        "status_s": 0.457,
+        "cold_s": 3.612,
+        "warm_us_per_page": 0.911,
+        "cold_us_per_page": 7.19
+      },
+      {
+        "records": 999955,
+        "routes": 1051200,
+        "prepare_s": 106.45,
+        "prepare_rss_mib": 2921.8,
+        "build_s": 271.23,
+        "build_rss_mib": 917.1,
+        "noop_s": [
+          3.916,
+          1.025,
+          1.168
+        ],
+        "noop_median_s": 1.168,
+        "noop_rss_mib": 145.7,
+        "status_s": 0.97,
+        "cold_s": 8.659,
+        "warm_us_per_page": 1.168,
+        "cold_us_per_page": 8.66
+      },
+      {
+        "records": 5002663,
+        "routes": 5248525,
+        "prepare_s": 642.16,
+        "prepare_rss_mib": 3431.0,
+        "build_s": 2498.6,
+        "build_rss_mib": 4335.0,
+        "noop_s": [
+          26.5,
+          4.9,
+          4.74
+        ],
+        "noop_median_s": 4.896,
+        "noop_rss_mib": 657.0,
+        "status_s": 4.69,
+        "cold_s": 53.788,
+        "warm_us_per_page": 0.979,
+        "cold_us_per_page": 10.75
+      },
+      {
+        "records": 10011859,
+        "routes": 10515600,
+        "prepare_s": 1369.6,
+        "prepare_rss_mib": 3804.0,
+        "build_s": 4433.2,
+        "build_rss_mib": 8462.0,
+        "noop_s": [
+          79.7,
+          75.8,
+          77.2
+        ],
+        "noop_median_s": 77.204,
+        "noop_rss_mib": 1282.0,
+        "status_s": 81.01,
+        "cold_s": 84.562,
+        "warm_us_per_page": 7.71,
+        "cold_us_per_page": 8.45
+      },
+      {
+        "records": 17356747,
+        "routes": 17497981,
+        "prepare_s": 1882.6,
+        "build_s": 4743.4,
+        "noop_median_s": 129.1,
+        "noop_rss_mib": 1610.0,
+        "status_s": 114.1,
+        "cold_s": 140.5,
+        "warm_us_per_page": 7.38,
+        "cold_us_per_page": 8.03
+      }
+    ],
+    "threads": {
+      "host_vcpus": 6,
+      "rows": [
+        {
+          "threads": 1,
+          "build_s": 196.43,
+          "rss_mib": 177.4,
+          "noop_s": 1.214
+        },
+        {
+          "threads": 2,
+          "build_s": 34.67,
+          "rss_mib": 145.3,
+          "noop_s": 0.71
+        },
+        {
+          "threads": 4,
+          "build_s": 20.42,
+          "rss_mib": 131.8,
+          "noop_s": 0.455
+        },
+        {
+          "threads": 6,
+          "build_s": 14.1,
+          "rss_mib": 137.1,
+          "noop_s": 0.306
+        },
+        {
+          "threads": 8,
+          "build_s": 13.74,
+          "rss_mib": 140.1,
+          "noop_s": 0.355
+        },
+        {
+          "threads": 16,
+          "build_s": 15.94,
+          "rss_mib": 137.9,
+          "noop_s": 0.308
+        },
+        {
+          "threads": 32,
+          "build_s": 15.35,
+          "rss_mib": 136.3,
+          "noop_s": 0.322
+        }
+      ]
+    },
+    "subset": {
+      "faithful": {
+        "records": 101122,
+        "legacy_build_s": 34.875,
+        "legacy_rss_mib": 137.2,
+        "vm_build_s": 20.91,
+        "vm_rss_mib": 146.4,
+        "parity": true,
+        "v423_noop_s": 0.357,
+        "v423_noop_rss_mib": 35.1,
+        "v423_status_s": 0.306,
+        "v422_build_s": 21.933,
+        "v422_noop_s": 0.405,
+        "v422_status_s": 0.406,
+        "v423_edit_global_s": 0.459,
+        "v423_edit_targeted_s": {
+          "edit": 0.064,
+          "rss_mib": 36.4
+        },
+        "v422_edit_global_s": 0.42,
+        "v422_edit_targeted_s": {
+          "edit": 0.02,
+          "rss_mib": 10.0
+        },
+        "modes": {
+          "modified": {
+            "noop": 0.253
+          },
+          "hash": {
+            "noop": 7.875
+          },
+          "hybrid": {
+            "noop": 1.658
+          }
+        }
+      },
+      "agent": {
+        "records": 101122,
+        "legacy_build_s": 26.331,
+        "legacy_rss_mib": 111.4,
+        "vm_build_s": 13.428,
+        "vm_rss_mib": 108.3,
+        "parity": true,
+        "v423_noop_s": 0.205,
+        "v423_noop_rss_mib": 29.1,
+        "v423_status_s": 0.208,
+        "v422_build_s": 16.791,
+        "v422_noop_s": 0.563,
+        "v422_status_s": 0.46,
+        "v423_edit_global_s": 0.371,
+        "v423_edit_targeted_s": 0.033,
+        "v422_edit_global_s": 0.588,
+        "v422_edit_targeted_s": 0.017,
+        "modes": {
+          "modified": {
+            "noop": 0.234
+          },
+          "hash": {
+            "noop": 5.763
+          },
+          "hybrid": {
+            "noop": 1.659
+          }
+        }
+      }
+    },
+    "targeted_regression": {
+      "full_v422_s": 0.034,
+      "full_v422_rss_mib": 10.8,
+      "full_v423_s": 5.17,
+      "full_v423_rss_mib": 3194.0,
+      "subset_v422_s": 0.02,
+      "subset_v423_s": 0.064
+    },
+    "index_optimisation": {
+      "old_s": 394.9,
+      "old_rss_mib": 5472.0,
+      "opt_s": 150.2,
+      "opt_rss_mib": 108.6,
+      "records": 17356747,
+      "skipped": 0,
+      "bytes": 2158817280,
+      "speedup": 2.63,
+      "rss_reduction": 50.4
+    },
+    "plan_limits": "Attempts to create g6-standard-8, g6-dedicated-8, g7-highmem-4, g8-dedicated-32-16, g8-dedicated-64-32 and larger plans returned Linode account plan limits; au-mel returned a regional creation restriction. Only 6 shared vCPU / 16 GiB standard-6 was deployable.",
+    "lifecycle": {
+      "hosts": [
+        {
+          "name": "hostA",
+          "id": 115000212,
+          "plan": "g6-standard-6",
+          "region": "ap-southeast",
+          "created": "2026-12-27 18:56 UTC",
+          "hours": 0.88,
+          "cost_usd": 0.13,
+          "status": "deleted; API HTTP 404"
+        },
+        {
+          "name": "hostB",
+          "id": 115004535,
+          "plan": "g6-standard-6",
+          "region": "ap-southeast",
+          "created": "2026-12-27 20:01 UTC",
+          "hours": 10.16,
+          "cost_usd": 1.46,
+          "status": "deleted; API HTTP 404"
+        },
+        {
+          "name": "hostC",
+          "id": 115013892,
+          "plan": "g6-standard-6",
+          "region": "ap-southeast",
+          "created": "2026-12-27 22:32 UTC",
+          "hours": 7.63,
+          "cost_usd": 1.1,
+          "status": "deleted; API HTTP 404"
+        },
+        {
+          "name": "hostE",
+          "id": 115023517,
+          "plan": "g6-standard-6",
+          "region": "ap-southeast",
+          "created": "2026-12-28 01:05 UTC",
+          "hours": 5.1,
+          "cost_usd": 0.73,
+          "status": "deleted; API HTTP 404"
+        }
+      ],
+      "volumes": [
+        {
+          "name": "faithful data (hostA/hostB)",
+          "id": 20062126,
+          "size_gb": 1024,
+          "created": "2026-12-27 18:56 UTC",
+          "hours": 11.24,
+          "cost_usd": 1.58,
+          "status": "deleted; API HTTP 404"
+        },
+        {
+          "name": "hostC data",
+          "id": 20064817,
+          "size_gb": 1024,
+          "created": "2026-12-27 22:33 UTC",
+          "hours": 7.63,
+          "cost_usd": 1.07,
+          "status": "deleted; API HTTP 404"
+        },
+        {
+          "name": "hostE data",
+          "id": 20066757,
+          "size_gb": 1024,
+          "created": "2026-12-28 01:05 UTC",
+          "hours": 5.1,
+          "cost_usd": 0.72,
+          "status": "deleted; API HTTP 404"
+        }
+      ],
+      "estimated_total_cost_usd": 6.79,
+      "note": "Estimated from recorded state deletion timestamps at g6-standard-6 US$0.144/h and 1 TiB volume US$0.14027/h; all four Linodes and three volumes deleted with API HTTP404 responses; billing-rounded invoice may differ."
+    }
   }
 }
