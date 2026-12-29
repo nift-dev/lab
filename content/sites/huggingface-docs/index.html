@@ -1,4 +1,4 @@
-<header class="mast"><div class="wrap"><a class="brand" href="@path('sites/huggingface-docs/')"><i aria-hidden="true"></i><span>Nift Labs · Hugging Face docs</span></a><nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#corpus">Corpus</a><a href="#architecture">Architecture</a><a href="#upstream">Upstream</a><a href="#builds">Full builds</a><a href="#incremental">Incremental</a><a href="#targeted">Targeted</a><a href="#verify">Correctness</a><a href="#serving">Search &amp; serving</a><a href="#portability">Portability</a><a href="#production">Production</a><a href="#opinion">Opinion</a><a href="#limits">Limits</a><a href="#evidence">Evidence</a><a href="#round-one">Round One</a></nav><a class="back" href="@path('sites/')">← All experiments</a></div></header>
+<header class="mast"><div class="wrap"><a class="brand" href="@path('sites/huggingface-docs/')"><i aria-hidden="true"></i><span>Nift Labs<span class="brand-long"> · Hugging Face docs</span></span></a><nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#corpus">Corpus</a><a href="#architecture">Architecture</a><a href="#upstream">Upstream</a><a href="#builds">Full builds</a><a href="#incremental">Incremental</a><a href="#targeted">Targeted</a><a href="#verify">Correctness</a><a href="#serving">Search &amp; serving</a><a href="#portability">Portability</a><a href="#production">Production</a><a href="#opinion">Opinion</a><a href="#limits">Limits</a><a href="#evidence">Evidence</a><a href="#round-one">Round One</a></nav><a class="back" href="@path('sites/')">← All experiments</a></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Documentation migrations · Hugging Face × Nift v4.24.0 · Round Two verified 29 December 2026</p>
@@ -12,30 +12,31 @@
 </div>
 <div class="callout"><strong>Round Two headline results.</strong> Measured complete cold publication is <strong>~6.0× faster than upstream doc-builder</strong> (99.5 s faithful / 98.8 s agent vs 593.5 s upstream cold) and ~2.76× faster than our Round One migration. Nift-only rendering is sub-second at <strong>0.48 s</strong>, and complete no-change publication is <strong>0.40 s</strong>. One-guide edits complete in 2.67 s, Python docstring edits in 2.57 s, API-symbol edits in 2.47 s, and page add/delete in 2.32/1.92 s. Sharded gzip search totals 6.32 MB, API v2 indexes are ~1.2 MB for Transformers plus per-page symbol payloads, and incremental output is byte-identical to clean builds on both architectures (4,663 non-asset files, 0 diff).</div>
 <p class="hero-note">Independent Nift Labs experiment. Not affiliated with, authorised by or endorsed by Hugging Face. Official documentation remains at huggingface.co/docs.</p>
-</div><figure class="plate"><figure class="plate">
-<svg viewBox="0 0 620 430" role="img" aria-label="Retained doc-builder MDX and autodoc extraction feeding deterministic HTML preparation and Nift publication">
-<defs><linearGradient id="hf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset="1" stop-color="#ff8a5b"/></linearGradient></defs>
-<rect width="620" height="430" rx="16" fill="#15120e"/>
-<text x="34" y="44" font-family="ui-monospace,monospace" font-size="11" fill="#a99c87" letter-spacing="1.5">HUGGING FACE DOCS · FIVE PINNED COLLECTIONS</text>
-<text x="34" y="86" font-family="Georgia,serif" font-size="34" fill="#f4ead9">1,750 pages · 11,510 symbols</text>
-<text x="34" y="110" font-family="ui-monospace,monospace" font-size="11" fill="#a99c87">TRANSFORMERS · HUB · HUGGINGFACE_HUB · DIFFUSERS · DATASETS</text>
-<rect x="34" y="138" width="252" height="104" rx="10" fill="#1b1712" stroke="#b6e37f" stroke-width="1.4"/>
-<text x="50" y="164" font-family="ui-monospace,monospace" font-size="10" fill="#b6e37f">RETAINED UPSTREAM PREPARATION</text>
-<text x="50" y="190" font-family="Georgia,serif" font-size="22" fill="#f4ead9">Markdown + docstrings</text>
-<text x="50" y="212" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">doc-builder MDX / autodoc / anchors</text>
-<text x="50" y="229" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">frozen external objects.inv maps</text>
-<rect x="334" y="138" width="252" height="104" rx="10" fill="#1b1712" stroke="#ff8a5b" stroke-width="1.4"/>
-<text x="350" y="164" font-family="ui-monospace,monospace" font-size="10" fill="#ff8a5b">REPLACED HTML STAGE</text>
-<text x="350" y="190" font-family="Georgia,serif" font-size="22" fill="#f4ead9">Nift v4.24.0</text>
-<text x="350" y="212" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">one shared template · hybrid incremental</text>
-<text x="350" y="229" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">targeted builds · search · API JSON</text>
-<path d="M286 190 H334" stroke="url(#hf-g)" stroke-width="2"/><circle cx="310" cy="190" r="4" fill="#f5c542"/>
-<rect x="34" y="286" width="552" height="82" rx="10" fill="#1b1712" stroke="#3b3024"/>
-<text x="50" y="316" font-family="ui-monospace,monospace" font-size="10" fill="#f5c542">TWO ARCHITECTURES · SAME ROUTES AND SYMBOLS</text>
-<text x="50" y="340" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">faithful: upstream-style layout, TOC, original assets, search + llms + API JSON</text>
-<text x="50" y="357" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">agent: compact shared HTML/CSS, minified bodies, predictable files for agents</text>
-<text x="34" y="410" font-family="ui-monospace,monospace" font-size="9" fill="#a99c87">FIG. 1 — DOC-BUILDER MDX/AUTODOC RETAINED · SVELTEKIT/VITE REPLACED BY NIFT</text>
-</svg><figcaption><span>Fig. 1 · Retained upstream preparation feeding deterministic Nift publication</span><span>Official Nift v4.24.0 · Linux x86_64</span></figcaption></figure></figure></div></section>
+</div><figure class="plate hero-diagram" aria-label="Retained upstream Markdown and Python docstrings feed deterministic Nift publication">
+<div class="hd-flow">
+<div class="hd-node upstream">
+<p class="hd-kicker">Retained upstream preparation</p>
+<p class="hd-title">Markdown +<br>Python docstrings</p>
+<p class="hd-meta">doc-builder MDX · autodoc</p>
+<p class="hd-meta">anchors · frozen link inventories</p>
+</div>
+<div class="hd-arrow" aria-hidden="true">→</div>
+<div class="hd-node replaced">
+<p class="hd-kicker">Replaced HTML stage</p>
+<p class="hd-title">Nift v4.24.0</p>
+<p class="hd-meta">shared templates · hybrid incremental</p>
+<p class="hd-meta">targeted builds · search · API v2</p>
+</div>
+</div>
+<div class="hd-summary">
+<p class="hd-summary-title">Two migrations · same routes and symbols</p>
+<div class="hd-choices">
+<div class="hd-choice"><strong>Faithful</strong>upstream-style layout · original assets</div>
+<div class="hd-choice"><strong>Agent</strong>compact HTML/CSS · machine-readable exports</div>
+</div>
+</div>
+<figcaption><span>Fig. 1 · Retained upstream preparation feeding deterministic Nift publication</span><span>Nift v4.24.0 · 1,751 routes</span></figcaption>
+</figure></figure></div></section>
 <nav class="section-nav wrap" aria-label="Contents"><a href="#summary">01 Summary</a><a href="#corpus">02 Corpus</a><a href="#architecture">03 Architecture</a><a href="#upstream">04 Upstream baseline</a><a href="#builds">05 Full builds</a><a href="#incremental">06 Incremental</a><a href="#targeted">07 Targeted &amp; templates</a><a href="#verify">08 Correctness</a><a href="#serving">09 Search &amp; serving</a><a href="#portability">10 Portability</a><a href="#production">11 Production</a><a href="#opinion">12 Opinion</a><a href="#limits">13 Limits</a><a href="#evidence">14 Evidence</a><a href="#round-one">15 Round One archive</a></nav>
 
 <section class="chapter wrap" id="summary"><p class="eyebrow">01 · Executive summary</p><h2>Keep the Python documentation machinery. Replace the expensive HTML render.</h2>
