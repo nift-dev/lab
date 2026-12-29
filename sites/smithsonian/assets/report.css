@@ -15,10 +15,11 @@ a:hover{color:var(--rust)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#17130c;padding:8px 14px;z-index:50;font-weight:700}
 .skip:focus{left:10px;top:10px}
-.wrap{width:min(1200px,calc(100% - 44px));margin-inline:auto}
+.wrap{width:min(1200px,calc(100% - 44px));margin-inline:auto;overflow-x:clip}
 .mast{position:sticky;top:0;z-index:20;background:rgba(12,11,9,.93);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
 .mast .wrap{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream);font-family:var(--serif);font-size:18px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream);font-family:var(--serif);font-size:18px;white-space:nowrap;max-width:100%}
+@media (max-width:420px){.brand{white-space:normal;line-height:1.2}}
 .brand i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 30deg,var(--gold) 0 25%,var(--moss) 0 50%,var(--rust) 0 75%,var(--gold) 0);box-shadow:inset 0 0 0 4px var(--bg)}
 .mast nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
 .mast nav a{text-decoration:none;color:var(--ink2);font-size:12px;padding:5px 7px;border-radius:2px;white-space:nowrap}
@@ -76,12 +77,12 @@ th{font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:v
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:rgba(214,161,74,.035)}
-.mono{font-family:var(--mono);font-size:12.5px}
+.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere;word-break:break-word}
 .tag{display:inline-block;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line2);padding:2px 6px;border-radius:2px;color:var(--muted);white-space:nowrap}
 .tag.gold{color:#17130c;background:var(--gold);border-color:var(--gold)}
 .tag.moss{color:#11150e;background:var(--moss);border-color:var(--moss)}
 .tag.rust{color:#1a100b;background:var(--rust);border-color:var(--rust)}
-.figure{background:var(--panel);border:1px solid var(--line);padding:16px;margin:18px 0;border-radius:2px}
+.figure{background:var(--panel);border:1px solid var(--line);padding:16px;margin:18px 0;border-radius:2px;overflow-x:auto}
 .figure figcaption{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 .figure svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-title{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
@@ -127,7 +128,8 @@ details[open] summary{margin-bottom:8px}
   .wrap{width:min(100% - 26px,1200px)}
   .hero{padding:38px 0 30px}
   .chapter-head{grid-template-columns:1fr;gap:8px}
-  .grid2,.grid3,.grid4,.score-grid{grid-template-columns:1fr}
+  .grid2,.grid3,.grid4,.score-grid{grid-template-columns:minmax(0,1fr)}
+  .grid2>*,.grid3>*,.grid4>*,.score-grid>*{min-width:0}
   .bar-row{grid-template-columns:1fr;gap:3px}
   .kv{grid-template-columns:1fr}
   table{font-size:12.5px}
