@@ -175,6 +175,22 @@
     "corpus_label": "5,153 pages"
   },
   {
+    "name": "Zernio API documentation",
+    "slug": "zernio-docs",
+    "page": "sites/zernio-docs/",
+    "description": "Two independent Nift v4.24.0 migrations of a licensed Zernio documentation corpus: 4,115 verified pages and 3,848 API operations from MIT/Apache-2.0 OpenAPI specs, platform specs, SDKs, CLI and API skill docs; dependency-aware OpenAPI generation, VM-strict full renders, incremental publication, targeted workflows, sharded search, recovery, negative controls and a permission-aware production pilot.",
+    "category": "Migration / developer documentation and OpenAPI study",
+    "status": "Results published",
+    "upstream_framework": "Next.js App Router / Fumadocs / Orama portal (source unavailable); licensed OpenAPI and Markdown snapshots",
+    "page_count": 4115,
+    "corpus_label": "4,115 pages",
+    "upstream_repo": "https://github.com/zernio-dev",
+    "upstream_commit": null,
+    "experiment_repo": "https://github.com/nift-experiments/zernio-docs",
+    "agent_repo": "https://github.com/nift-experiments/zernio-docs-agent",
+    "date": "2026-12-29"
+  },
+  {
     "name": "Docker Docs",
     "slug": "docker",
     "page": "sites/docker/",

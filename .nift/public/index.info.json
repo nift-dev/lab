@@ -68,7 +68,8 @@
     "public/sites/spacex/index.html",
     "public/sites/tanstack/index.html",
     "public/sites/temporal/index.html",
-    "public/sites/transformers-ci/index.html"
+    "public/sites/transformers-ci/index.html",
+    "public/sites/zernio-docs/index.html"
   ],
   "dependency-hashes": {
   },
