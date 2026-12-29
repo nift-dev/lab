@@ -211,7 +211,7 @@
     "name": "Operation 1.80 — Formula One",
     "slug": "formula-one",
     "page": "sites/formula-one/",
-    "description": "Consolidated Operation 1.80 report across four Formula One community projects (Monaco, F1 Dash, F1DB, FastF1) and eight faithful/agent migrations. Round three: F1DB faithful complete cold 987.6 ms (5/5 under 1 s), agent 999.5 ms; race-weekend update 0.766 s; F1 Dash faithful 0.809 s with initial JS 402 KB raw / 138 KB gzip; FastF1 agent axe-zero and 30 inherited fragments corrected locally; nginx serving verified.",
+    "description": "Consolidated Operation 1.80 report across four Formula One community projects (Monaco, F1 Dash, F1DB, FastF1) and eight faithful/agent migrations. Round three: F1DB faithful complete cold 987.6 ms (5/5 under 1 s), agent 999.5 ms; race-weekend update 0.766 s; F1 Dash faithful 0.809 s with initial-route JS 402 KB raw / 138 KB gzip (82.6% raw reduction from 2.31 MB; total emitted JS incl. workers 2.37 MB); FastF1 agent axe-zero and 30 inherited fragments corrected locally; nginx serving verified.",
     "category": "Consolidated research report / four projects",
     "status": "Round-three results published",
     "upstream_framework": "Next.js / React / Rust / Sphinx / F1DB JSON",
