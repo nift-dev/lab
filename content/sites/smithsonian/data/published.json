@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-28",
+    "generated": "2026-12-29",
     "campaign": "Smithsonian Open Access dual migration"
   },
   "snapshot": {
@@ -43311,6 +43311,2960 @@
       ],
       "estimated_total_cost_usd": 6.79,
       "note": "Estimated from recorded state deletion timestamps at g6-standard-6 US$0.144/h and 1 TiB volume US$0.14027/h; all four Linodes and three volumes deleted with API HTTP404 responses; billing-rounded invoice may differ."
+    }
+  },
+  "v424": {
+    "bin": {
+      "version": "v4.24.0",
+      "archive_sha256": "704d397fd8b7c1a41c6f0eb39b211e19b94f6b0acac6b208bacb10f297f2e642",
+      "binary_sha256": "43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92"
+    },
+    "host": {
+      "plan": "g8-dedicated-32-8",
+      "region": "us-sea",
+      "cpu": "AMD EPYC 9845 160-Core Processor (8 vCPU exposed, 1 thread/core)",
+      "ram_kb": 32865076,
+      "swap_mib": 496,
+      "kernel": "6.8.0-155-generic",
+      "os": "Ubuntu 24.04.5 LTS",
+      "go": "go1.22.2",
+      "python": "3.12.3",
+      "volume_gb": 1024,
+      "inodes": 134217728,
+      "mount": "ext4 -i 4096 noatime"
+    },
+    "full": {
+      "faithful": {
+        "prepare": {
+          "seconds": 685.8904,
+          "rss_mib": 4750.7,
+          "records": 17359996,
+          "routes": 17501234,
+          "collection_pages": 141179,
+          "workers": 8
+        },
+        "build": {
+          "seconds": 4465.4924,
+          "rss_mib": 15184.7,
+          "user_s": 5178.14,
+          "sys_s": 2460.56,
+          "cpu_s": 7638.7,
+          "major_faults": 27613,
+          "minor_faults": 8907860,
+          "fs_inputs": 210021424,
+          "fs_outputs": 407510624,
+          "sampled_peak_tree_rss_mib": 15646.3,
+          "cgroup_peak_bytes": 25495093248,
+          "cgroup_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "disk_delta": {
+            "sda.reads": 8282,
+            "sda.read_sectors": 464240,
+            "sda.writes": 7311,
+            "sda.write_sectors": 137784,
+            "sda.io_ms": 13733,
+            "sdc.reads": 35749,
+            "sdc.read_sectors": 870968,
+            "sdc.writes": 5296,
+            "sdc.write_sectors": 1033456,
+            "sdc.io_ms": 18935,
+            "sdb.reads": 18214584,
+            "sdb.read_sectors": 216984008,
+            "sdb.writes": 1639021,
+            "sdb.write_sectors": 504416288,
+            "sdb.io_ms": 4184499
+          },
+          "vm_delta": {
+            "pgmajfault": 29809,
+            "pgfault": 9955247,
+            "pgsteal_kswapd": 80506190,
+            "pgsteal_direct": 1392382,
+            "pgscan_kswapd": 81505962,
+            "pgscan_direct": 1517459,
+            "workingset_refault_file": 948556,
+            "workingset_refault_anon": 1268,
+            "workingset_activate_file": 846647,
+            "workingset_activate_anon": 74
+          },
+          "stdout_tail": "\ud83d\udce6 17501234 files built successfully\ntime taken: 4464.752457 seconds\n"
+        },
+        "search": {
+          "seconds": 439.4175,
+          "rss_mib": 740.8,
+          "bytes": 18703626240,
+          "records": 17359996,
+          "shards": 52,
+          "shard_seconds_max": 393.263
+        },
+        "sitemaps": {
+          "seconds": 143.9056,
+          "rss_mib": 1222.4,
+          "urls": 17501234,
+          "files": 451,
+          "bytes": 67566344
+        },
+        "complete_seconds": 5734.7,
+        "verify": {
+          "seconds": 1197.6653,
+          "rss_mib": 7127.4,
+          "ok": true,
+          "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": {\n    \"search\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"sitemaps\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"a11y\": {\n      \"ok\": true,\n      \"problems\": []\n    }\n  }\n}\nverify summary: go_rc=0 support_rc=0\n",
+          "stderr_tail": "raw scan: 17364719 records, 17359996 unique, 4723 dup, 0 invalid in 113.1s\ntracked: 17359996 record entries, 141238 pages, missing=0 extra=0 dup=0 in 42.5s\nfiles(fast): shard counts checked ctx=17359996 missing=0 extra=0; out=17359996 missing=0 extra=0 in 457.0s\nroutes: lines=17359996 seen=17359996 missing=0 extra=0 dup=0 badurl=0 pages=141238 page_extra=0 in 69.0s\nverify: ok=true failures=[]\n"
+        },
+        "metrics": {
+          "mode": "faithful",
+          "project": "/data/projects/faithful",
+          "generated": "2026-12-28T19:53:44Z",
+          "sizes": {
+            "raw_metadata": {
+              "bytes": 48803123483,
+              "files": 13568,
+              "path": "/data/raw/metadata/edan"
+            },
+            "contexts": {
+              "bytes": 60093576742,
+              "files": 17501234,
+              "path": "/data/projects/faithful/generated/data/routes"
+            },
+            "search_source": {
+              "bytes": 6403829707,
+              "files": 52,
+              "path": "/data/projects/faithful/generated/search"
+            },
+            "routes": {
+              "bytes": 2956623195,
+              "files": 54,
+              "path": "/data/projects/faithful/generated/routes"
+            },
+            "public": {
+              "bytes": 152908275635,
+              "files": 17501688,
+              "path": "/data/projects/faithful/public"
+            },
+            "nift_state": {
+              "bytes": 7895470189,
+              "files": 3,
+              "path": "/data/projects/faithful/.nift"
+            },
+            "search_database": {
+              "bytes": 18703644045,
+              "files": 0,
+              "path": "/data/projects/faithful/generated/search-shards"
+            },
+            "tracked_json": {
+              "bytes": 1804268912,
+              "files": 1,
+              "path": "/data/projects/faithful/.nift/tracked.json"
+            },
+            "stats_json": {
+              "bytes": 114588122,
+              "files": 1,
+              "path": "/data/projects/faithful/generated/stats.json"
+            }
+          },
+          "nift_files": [
+            {
+              "path": ".nift/.lock",
+              "bytes": 99
+            },
+            {
+              "path": ".nift/config.json",
+              "bytes": 301
+            },
+            {
+              "path": ".nift/public/authoritative-fast.bin",
+              "bytes": 136
+            },
+            {
+              "path": ".nift/public/authoritative-metadata",
+              "bytes": 31
+            },
+            {
+              "path": ".nift/public/dir-snapshot.bin",
+              "bytes": 4365
+            },
+            {
+              "path": ".nift/public/page-cache-validation.bin",
+              "bytes": 112
+            },
+            {
+              "path": ".nift/public/page-cache.bin",
+              "bytes": 4827348232
+            },
+            {
+              "path": ".nift/public/sidecar-cache.bin",
+              "bytes": 4433
+            },
+            {
+              "path": ".nift/public/tracked-cache.bin",
+              "bytes": 1261655816
+            },
+            {
+              "path": ".nift/public/tracking-index.bin",
+              "bytes": 2187752
+            },
+            {
+              "path": ".nift/tracked.json",
+              "bytes": 1804268912
+            }
+          ],
+          "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb        991G  341G  600G  37% /data",
+          "df_i": "Filesystem        Inodes    IUsed    IFree IUse% Mounted on\n/dev/sdb       134217728 35018075 99199653   27% /data",
+          "host": {
+            "uname": "Linux smith-v424-big 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+            "nproc": "8",
+            "meminfo_head": "total        used        free      shared  buff/cache   available\nMem:           32094        2133         318           0       30101       29960\nSwap:            495          25         470"
+          },
+          "prepare-report": {
+            "collection_pages": 141179,
+            "collections_indexed": 141153,
+            "engine": "go",
+            "limit": 0,
+            "mode": "faithful",
+            "raw": "/data/raw/metadata/edan",
+            "records": 17359996,
+            "routes": 17501234,
+            "seconds": 685.676,
+            "skipped_duplicates": 4723,
+            "skipped_invalid": 0,
+            "types": {
+              "ead_collection": 26869,
+              "ead_component": 2800963,
+              "edanmdm": 14532164
+            },
+            "units": 52,
+            "version": "v4.21.0",
+            "workers": 8
+          },
+          "search-build-report": {
+            "database": "/data/projects/faithful/generated/search-shards",
+            "bytes": 18703626240,
+            "records": 17359996,
+            "units": 52,
+            "shards": 52,
+            "seconds": 439.327,
+            "max_records": 0,
+            "schema": "adaptive sharded unit FTS5: per-unit or sub-sharded records + contentless records_fts + shard facets + central facets.sqlite",
+            "shard_seconds_max": 393.263,
+            "shard_records_max": 4587725,
+            "files": {
+              "AAA": 502549,
+              "AAG": 59410,
+              "ACAH": 667937,
+              "ACM": 248,
+              "ACMA": 17339,
+              "CFCHFOLKLIFE": 90287,
+              "CHNDM": 58207,
+              "CHSDM": 445,
+              "EEPA": 59777,
+              "FBR": 1517,
+              "FSA": 30069,
+              "FSG": 4719,
+              "HAC": 430,
+              "HMSG": 449,
+              "HSFA": 8481,
+              "NAA": 243291,
+              "NASM": 1012,
+              "NASMAC": 247763,
+              "NMAA": 1,
+              "NMAAHC": 40118,
+              "NMAFA": 113,
+              "NMAH": 1318803,
+              "NMAI": 237750,
+              "NMAIA": 33695,
+              "NMNHANTHRO": 529665,
+              "NMNHBIRDS": 635483,
+              "NMNHBOTANY": 4587725,
+              "NMNHEDUCATION": 7076,
+              "NMNHENTO": 879240,
+              "NMNHFISHES": 504407,
+              "NMNHHERPS": 633618,
+              "NMNHINV": 2037749,
+              "NMNHMAMMALS": 626238,
+              "NMNHMINSCI": 466807,
+              "NMNHPALEO": 746712,
+              "NPG": 16273,
+              "NPGCAP": 2,
+              "NPM": 11688,
+              "NPMA": 1812,
+              "NZP": 1061,
+              "OCIO_DPO3D": 116,
+              "OFEO-SG": 23696,
+              "SAAM": 14758,
+              "SAAMPAIK": 410,
+              "SC": 141,
+              "SI": 110,
+              "SIA": 869068,
+              "SIL": 938754,
+              "SILAF": 64559,
+              "SILNMAHTL": 34666,
+              "SILSRO": 605,
+              "SLA_SRO": 103147
+            }
+          },
+          "sitemap-report": {
+            "base": "https://smithsonian.lab.nift.dev",
+            "mode": "full",
+            "delta": false,
+            "events": 0,
+            "units": [],
+            "pages": false,
+            "urls_written": 17501234,
+            "affected_shards": 0,
+            "total_urls": 17501234,
+            "sitemap_files": 451,
+            "index_bytes": 41740,
+            "total_bytes": 67566344,
+            "seconds": 143.83
+          }
+        }
+      },
+      "agent": {
+        "prepare": {
+          "seconds": 916.746,
+          "rss_mib": 5298.7,
+          "records": 17359996,
+          "routes": 17360055,
+          "collection_pages": 0,
+          "workers": 8
+        },
+        "build": {
+          "seconds": 4669.3374,
+          "rss_mib": 13608.5,
+          "user_s": 4309.76,
+          "sys_s": 2450.46,
+          "cpu_s": 6760.22,
+          "major_faults": 42536,
+          "minor_faults": 8060525,
+          "fs_inputs": 192048496,
+          "fs_outputs": 285175344,
+          "sampled_peak_tree_rss_mib": 13977.1,
+          "cgroup_peak_bytes": 16027201536,
+          "cgroup_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "disk_delta": {
+            "sda.reads": 4262,
+            "sda.read_sectors": 214096,
+            "sda.writes": 3045,
+            "sda.write_sectors": 32552,
+            "sda.io_ms": 14691,
+            "sdc.reads": 52305,
+            "sdc.read_sectors": 1876056,
+            "sdc.writes": 23048,
+            "sdc.write_sectors": 2786720,
+            "sdc.io_ms": 24603,
+            "sdb.reads": 18287250,
+            "sdb.read_sectors": 190140856,
+            "sdb.writes": 8161968,
+            "sdb.write_sectors": 530139800,
+            "sdb.io_ms": 4359939
+          },
+          "vm_delta": {
+            "pgmajfault": 40239,
+            "pgfault": 8287059,
+            "pgsteal_kswapd": 60686189,
+            "pgsteal_direct": 621881,
+            "pgscan_kswapd": 64026329,
+            "pgscan_direct": 831069,
+            "workingset_refault_file": 1247483,
+            "workingset_refault_anon": 22976,
+            "workingset_activate_file": 1109984,
+            "workingset_activate_anon": 19135
+          },
+          "stdout_tail": "\ud83d\udce6 17360055 files built successfully\ntime taken: 4664.790139 seconds\n"
+        },
+        "search": {
+          "seconds": 427.6025,
+          "rss_mib": 157.5,
+          "bytes": 19054235648,
+          "records": 17359996,
+          "shards": 52,
+          "shard_seconds_max": 403.529
+        },
+        "sitemaps": {
+          "seconds": 125.9528,
+          "rss_mib": 1210.9,
+          "urls": 17360055,
+          "files": 448,
+          "bytes": 93684569
+        },
+        "complete_seconds": 6139.6,
+        "verify": {
+          "seconds": 607.4502,
+          "rss_mib": 6824.1,
+          "ok": true,
+          "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": {\n    \"search\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"sitemaps\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"a11y\": {\n      \"ok\": true,\n      \"problems\": []\n    }\n  }\n}\nverify summary: go_rc=0 support_rc=0\n",
+          "stderr_tail": "raw scan: 17364719 records, 17359996 unique, 4723 dup, 0 invalid in 113.8s\ntracked: 17359996 record entries, 59 pages, missing=0 extra=0 dup=0 in 34.7s\nfiles: ctx checked=17359996 missing=0; out checked=0 missing=0 in 47.5s\nroutes: lines=17359996 seen=17359996 missing=0 extra=0 dup=0 badurl=0 pages=59 page_extra=0 in 56.5s\nverify: ok=true failures=[]\n"
+        },
+        "metrics": {
+          "mode": "agent",
+          "project": "/data/projects/agent",
+          "generated": "2026-12-28T22:15:12Z",
+          "sizes": {
+            "raw_metadata": {
+              "bytes": 48803123483,
+              "files": 13568,
+              "path": "/data/raw/metadata/edan"
+            },
+            "contexts": {
+              "bytes": 56531007242,
+              "files": 17360055,
+              "path": "/data/projects/agent/generated/data/routes"
+            },
+            "search_source": {
+              "bytes": 6688823906,
+              "files": 52,
+              "path": "/data/projects/agent/generated/search"
+            },
+            "routes": {
+              "bytes": 2558227401,
+              "files": 54,
+              "path": "/data/projects/agent/generated/routes"
+            },
+            "public": {
+              "bytes": 87130974885,
+              "files": 17360506,
+              "path": "/data/projects/agent/public"
+            },
+            "nift_state": {
+              "bytes": 6604182283,
+              "files": 3,
+              "path": "/data/projects/agent/.nift"
+            },
+            "search_database": {
+              "bytes": 19054253447,
+              "files": 0,
+              "path": "/data/projects/agent/generated/search-shards"
+            },
+            "tracked_json": {
+              "bytes": 1458845487,
+              "files": 1,
+              "path": "/data/projects/agent/.nift/tracked.json"
+            },
+            "stats_json": {
+              "bytes": 114588122,
+              "files": 1,
+              "path": "/data/projects/agent/generated/stats.json"
+            }
+          },
+          "nift_files": [
+            {
+              "path": ".nift/.lock",
+              "bytes": 99
+            },
+            {
+              "path": ".nift/config.json",
+              "bytes": 301
+            },
+            {
+              "path": ".nift/public/authoritative-fast.bin",
+              "bytes": 136
+            },
+            {
+              "path": ".nift/public/authoritative-metadata",
+              "bytes": 31
+            },
+            {
+              "path": ".nift/public/dir-snapshot.bin",
+              "bytes": 8041
+            },
+            {
+              "path": ".nift/public/page-cache-validation.bin",
+              "bytes": 112
+            },
+            {
+              "path": ".nift/public/page-cache.bin",
+              "bytes": 4081415408
+            },
+            {
+              "path": ".nift/public/sidecar-cache.bin",
+              "bytes": 8264
+            },
+            {
+              "path": ".nift/public/tracked-cache.bin",
+              "bytes": 1061734300
+            },
+            {
+              "path": ".nift/public/tracking-index.bin",
+              "bytes": 2170104
+            },
+            {
+              "path": ".nift/tracked.json",
+              "bytes": 1458845487
+            }
+          ],
+          "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb        991G  571G  370G  61% /data",
+          "df_i": "Filesystem        Inodes    IUsed    IFree IUse% Mounted on\n/dev/sdb       134217728 69739355 64478373   52% /data",
+          "host": {
+            "uname": "Linux smith-v424-big 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+            "nproc": "8",
+            "meminfo_head": "total        used        free      shared  buff/cache   available\nMem:           32094        2056         382           0       30114       30037\nSwap:            495          37         458"
+          },
+          "prepare-report": {
+            "collection_pages": 0,
+            "collections_indexed": 141153,
+            "engine": "go",
+            "limit": 0,
+            "mode": "agent",
+            "raw": "/data/raw/metadata/edan",
+            "records": 17359996,
+            "routes": 17360055,
+            "seconds": 915.85,
+            "skipped_duplicates": 4723,
+            "skipped_invalid": 0,
+            "types": {
+              "ead_collection": 26869,
+              "ead_component": 2800963,
+              "edanmdm": 14532164
+            },
+            "units": 52,
+            "version": "v4.21.0",
+            "workers": 8
+          },
+          "search-build-report": {
+            "database": "/data/projects/agent/generated/search-shards",
+            "bytes": 19054235648,
+            "records": 17359996,
+            "units": 52,
+            "shards": 52,
+            "seconds": 427.501,
+            "max_records": 0,
+            "schema": "adaptive sharded unit FTS5: per-unit or sub-sharded records + contentless records_fts + shard facets + central facets.sqlite",
+            "shard_seconds_max": 403.529,
+            "shard_records_max": 4587725,
+            "files": {
+              "AAA": 502549,
+              "AAG": 59410,
+              "ACAH": 667937,
+              "ACM": 248,
+              "ACMA": 17339,
+              "CFCHFOLKLIFE": 90287,
+              "CHNDM": 58207,
+              "CHSDM": 445,
+              "EEPA": 59777,
+              "FBR": 1517,
+              "FSA": 30069,
+              "FSG": 4719,
+              "HAC": 430,
+              "HMSG": 449,
+              "HSFA": 8481,
+              "NAA": 243291,
+              "NASM": 1012,
+              "NASMAC": 247763,
+              "NMAA": 1,
+              "NMAAHC": 40118,
+              "NMAFA": 113,
+              "NMAH": 1318803,
+              "NMAI": 237750,
+              "NMAIA": 33695,
+              "NMNHANTHRO": 529665,
+              "NMNHBIRDS": 635483,
+              "NMNHBOTANY": 4587725,
+              "NMNHEDUCATION": 7076,
+              "NMNHENTO": 879240,
+              "NMNHFISHES": 504407,
+              "NMNHHERPS": 633618,
+              "NMNHINV": 2037749,
+              "NMNHMAMMALS": 626238,
+              "NMNHMINSCI": 466807,
+              "NMNHPALEO": 746712,
+              "NPG": 16273,
+              "NPGCAP": 2,
+              "NPM": 11688,
+              "NPMA": 1812,
+              "NZP": 1061,
+              "OCIO_DPO3D": 116,
+              "OFEO-SG": 23696,
+              "SAAM": 14758,
+              "SAAMPAIK": 410,
+              "SC": 141,
+              "SI": 110,
+              "SIA": 869068,
+              "SIL": 938754,
+              "SILAF": 64559,
+              "SILNMAHTL": 34666,
+              "SILSRO": 605,
+              "SLA_SRO": 103147
+            }
+          },
+          "sitemap-report": {
+            "base": "https://smithsonian-agent.lab.nift.dev",
+            "mode": "full",
+            "delta": false,
+            "events": 0,
+            "units": [],
+            "pages": false,
+            "urls_written": 17360055,
+            "affected_shards": 0,
+            "total_urls": 17360055,
+            "sitemap_files": 448,
+            "index_bytes": 44164,
+            "total_bytes": 93684569,
+            "seconds": 125.884
+          }
+        }
+      },
+      "historical_v423": {
+        "faithful": {
+          "prepare": {
+            "seconds": 1882.6,
+            "go_seconds": 1749.1,
+            "duplicate_prepass_seconds": 126.2,
+            "rss_mib": 3786.0
+          },
+          "build": {
+            "seconds": 4743.4,
+            "rss_mib": 13294.0,
+            "user_s": 6440.1,
+            "sys_s": 3838.1
+          },
+          "search": {
+            "seconds": 662.4,
+            "rss_mib": 740.0,
+            "bytes": 18698067968
+          },
+          "sitemaps": {
+            "seconds": 101.9,
+            "rss_mib": 569.0,
+            "urls": 17497981,
+            "files": 385
+          },
+          "complete_seconds": 7389.3,
+          "verify": {
+            "seconds": 1294.6,
+            "rss_mib": 7125.0,
+            "ok": true
+          },
+          "settled_median_s": 129.1,
+          "status_s": 114.1
+        },
+        "agent": {
+          "prepare": {
+            "seconds": 2170.9,
+            "rss_mib": 4173.0
+          },
+          "build": {
+            "seconds": 8180.5,
+            "rss_mib": 12355.0,
+            "user_s": 7676.2,
+            "sys_s": 5405.4
+          },
+          "search": {
+            "seconds": 990.4,
+            "rss_mib": 158.0,
+            "bytes": 19045888000
+          },
+          "sitemaps": {
+            "seconds": 155.5,
+            "rss_mib": 497.0,
+            "urls": 17356806,
+            "files": 383
+          },
+          "complete_seconds": 11497.3,
+          "verify": {
+            "seconds": 1790.7,
+            "rss_mib": 6805.0,
+            "ok": true
+          },
+          "settled_median_s": 157.7,
+          "status_s": 159.5
+        },
+        "historical_v422": {
+          "faithful": {
+            "build_s": 5444.0,
+            "rss_mib": 11454.0,
+            "prepare_s": 1419.7,
+            "search_s": 663.9,
+            "sitemaps_s": 87.5,
+            "complete_s": 7615.3,
+            "settled_median_s": 227.0,
+            "status_s": 240.7,
+            "first_s": 273.1
+          },
+          "agent": {
+            "build_s": 5839.5,
+            "rss_mib": 11226.0,
+            "prepare_s": 1772.6,
+            "search_s": 847.1,
+            "sitemaps_s": 85.5,
+            "complete_s": 8546.2,
+            "settled_median_s": 149.1,
+            "status_s": 248.5,
+            "first_s": 191.9
+          }
+        }
+      },
+      "historical_v422": {
+        "faithful": {
+          "build_s": 5444.0,
+          "rss_mib": 11454.0,
+          "prepare_s": 1419.7,
+          "search_s": 663.9,
+          "sitemaps_s": 87.5,
+          "complete_s": 7615.3,
+          "settled_median_s": 227.0,
+          "status_s": 240.7,
+          "first_s": 273.1
+        },
+        "agent": {
+          "build_s": 5839.5,
+          "rss_mib": 11226.0,
+          "prepare_s": 1772.6,
+          "search_s": 847.1,
+          "sitemaps_s": 85.5,
+          "complete_s": 8546.2,
+          "settled_median_s": 149.1,
+          "status_s": 248.5,
+          "first_s": 191.9
+        }
+      }
+    },
+    "targeted": {
+      "faithful": {
+        "generated": "2026-12-29T00:54:42Z",
+        "targets": {
+          "root": "/",
+          "record": "object/aaa/AAA.dickelea_ref65",
+          "collection": "collections/aaa/see-more-items-in-21st-century-voices-oral-history-project-interviews--55c31a81ef",
+          "unit_page": "institutions/aaa",
+          "sample_records": [
+            "object/aaa/AAA.dickelea_ref65",
+            "object/aaa/AAA.smithass_ref253",
+            "object/aaa/AAA.richedga_ref923",
+            "object/aaa/AAA.browmilt_ref420",
+            "object/aaa/AAA.richedga_ref467",
+            "object/aaa/AAA.browmilt_ref616",
+            "object/aaa/AAA.browmilt_ref508",
+            "object/aaa/AAA.hadzdimi_ref146",
+            "object/aaa/AAA.chrialbe_ref615",
+            "object/aaa/AAA.chrialbe_ref617",
+            "object/aaa/AAA.chrialbe_ref30",
+            "object/aaa/AAA.artfcoop_ref26",
+            "object/aaa/AAA.saffdona_ref866",
+            "object/aaa/AAA.saffdona_ref875",
+            "object/aaa/AAA.saffdona_ref833",
+            "object/aaa/AAA.saffdona_ref930",
+            "object/aaa/AAA.prowjule_ref219",
+            "object/aaa/AAA.lundbill_ref97",
+            "object/aaa/AAA.marilock_ref10",
+            "object/aaa/AAA.wieggall_ref31",
+            "object/aaa/AAA.richedga_ref1207",
+            "object/aaa/AAA.miscphot_ref70",
+            "object/aaa/AAA.newmarno_ref52",
+            "object/aaa/AAA.everphil_ref214",
+            "object/aaa/AAA.garvfran_ref593",
+            "object/aaa/AAA.allaston_ref83",
+            "object/aaa/AAA.isaaregi_ref500",
+            "object/aaa/AAA.schagall_ref88",
+            "object/aaa/AAA.richfloa_ref272",
+            "object/aaa/AAA.ameracar_ref946",
+            "object/aaa/AAA.hobbmorr_ref52",
+            "object/aaa/AAA.jlhuds_ref55",
+            "object/aaa/AAA.carlgall_ref539",
+            "object/aaa/AAA.archanna_ref261",
+            "object/aaa/AAA.deemgeor_ref1565",
+            "object/aaa/AAA.chalgall_ref152",
+            "object/aaa/AAA.charscrs_ref349",
+            "object/aaa/AAA.covehele_ref6",
+            "object/aaa/AAA.fleimart_ref88",
+            "object/aaa/AAA.martgiov_ref25",
+            "object/aaa/AAA.mendnora_ref95",
+            "object/aaa/AAA.bobbob_ref256",
+            "object/aaa/AAA.goinralp2_ref30",
+            "object/aaa/AAA.esmabett_ref7",
+            "object/aaa/AAA.archmhunt_ref449",
+            "object/aaa/AAA.colesylv_ref331",
+            "object/aaa/AAA.cancluis_ref47",
+            "object/aaa/AAA.helwharo_ref55",
+            "object/aaa/AAA.sarccosm_ref848",
+            "object/aaa/AAA.acprojec_ref267",
+            "object/aaa/AAA.acprojec_ref61",
+            "object/aaa/AAA.carrcaro_ref9",
+            "object/aaa/AAA.wilsjudi_ref134",
+            "object/aaa/AAA.wilsjudi_ref87",
+            "object/aaa/AAA.cajochar_ref669",
+            "object/aaa/AAA.stepgall_ref988",
+            "object/aaa/AAA.stepgall_ref992",
+            "object/aaa/AAA.segurjoe_ref158",
+            "object/aaa/AAA.segurjoe_ref546",
+            "object/aaa/AAA.finejud_ref237",
+            "object/aaa/AAA.madslore_ref95",
+            "object/aaa/AAA.macrelme_ref138",
+            "object/aaa/AAA.aachherb_ref38",
+            "object/aaa/AAA.leigdoug_ref185",
+            "object/aaa/AAA.kellhenr_ref50",
+            "object/aaa/AAA.haasrich_ref97",
+            "object/aaa/AAA.inverobe_ref29",
+            "object/aaa/AAA.haasrich_ref42",
+            "object/aaa/AAA.kronjoan_ref81",
+            "object/aaa/AAA.downthom_ref11",
+            "object/aaa/AAA.pincrobe_ref261",
+            "object/aaa/AAA.rammjohn_ref352",
+            "object/aaa/AAA.rammjohn_ref251",
+            "object/aaa/AAA.fabrralp_ref336",
+            "object/aaa/AAA.fabrralp_ref63",
+            "object/aaa/AAA.andewalt_ref35",
+            "object/aaa/AAA.greebalc2_ref54",
+            "object/aaa/AAA.starnina_ref548",
+            "object/aaa/AAA.lipmhowa_ref799",
+            "object/aaa/AAA.coxrenee_ref26",
+            "object/aaa/AAA.rosenan_ref232",
+            "object/aaa/AAA.browhenr_ref34",
+            "object/aaa/AAA.deemgeor_ref1384",
+            "object/aaa/AAA.garvfran_ref21",
+            "object/aaa/AAA.halefami_ref71",
+            "object/aaa/AAA.isaaregi_ref214",
+            "object/aaa/AAA.sifurobe_ref113",
+            "object/aaa/AAA.bobbob_ref229",
+            "object/aaa/AAA.goluleon_ref425",
+            "object/aaa/AAA.goluleon_ref316",
+            "object/aaa/AAA.ameracar_ref1376",
+            "object/aaa/AAA.sarccosm_ref157",
+            "object/aaa/AAA.jamecoha_ref156",
+            "object/aaa/AAA.kihnwlan_ref226",
+            "object/aaa/AAA.pfribern_ref91",
+            "object/aaa/AAA.hedgjimm_ref205",
+            "object/aaa/AAA.hornian_ref29",
+            "object/aaa/AAA.langbern_ref291",
+            "object/aaa/AAA.stewjack_ref322",
+            "object/aaa/AAA.stewjack_ref92"
+          ]
+        },
+        "runs": {
+          "warmup_record": {
+            "ms": 152.2,
+            "wall_s": 0.1522,
+            "max_rss_mib": 10.0,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target": {
+            "ms": 101.7,
+            "wall_s": 0.1017,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target_repeat": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 10.38,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "record_target_current": {
+            "ms": 51.1,
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "record_target_current_repeat": {
+            "ms": 51.1,
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "collection_target": {
+            "ms": 101.7,
+            "wall_s": 0.1017,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "collection_target_repeat": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "unit_page_target": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 9.0,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "ten_targets": {
+            "ms": 152.5,
+            "wall_s": 0.1525,
+            "max_rss_mib": 11.25,
+            "built": 10,
+            "built_kind": "specified"
+          },
+          "hundred_targets": {
+            "ms": 1016.6,
+            "wall_s": 1.0166,
+            "max_rss_mib": 11.47,
+            "built": 100,
+            "built_kind": "specified"
+          },
+          "record_target_edit": {
+            "ms": 51.4,
+            "wall_s": 0.0514,
+            "max_rss_mib": 10.5,
+            "built": 1,
+            "built_kind": "specified",
+            "marker_in_output": true
+          },
+          "record_target_restore": {
+            "ms": 51.2,
+            "wall_s": 0.0512,
+            "max_rss_mib": 10.38,
+            "built": 1,
+            "built_kind": "specified",
+            "restored_hash": true
+          },
+          "global_settled_before": {
+            "ms": 103837.8,
+            "wall_s": 103.8378,
+            "max_rss_mib": 2754.46,
+            "built": 0,
+            "built_kind": "up-to-date"
+          },
+          "record_target_after_global_validation": {
+            "ms": 152.7,
+            "wall_s": 0.1527,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "track_add": {
+            "wall_s": 0.1016,
+            "max_rss_mib": 10.27
+          },
+          "track_remove": {
+            "wall_s": 0.051,
+            "max_rss_mib": 10.4
+          },
+          "record_target_after_tracking_mutation": {
+            "ms": 51.2,
+            "wall_s": 0.0512,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target_after_tracking_mutation": {
+            "ms": 51.1,
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.62,
+            "built": 1,
+            "built_kind": "specified"
+          }
+        }
+      },
+      "agent": {
+        "generated": "2026-12-29T00:56:31Z",
+        "targets": {
+          "root": "/",
+          "record": "r/0d/AAA.dickelea_ref65",
+          "collection": null,
+          "unit_page": null,
+          "sample_records": [
+            "r/0d/AAA.dickelea_ref65",
+            "r/5c/AAA.smithass_ref253",
+            "r/6b/AAA.richedga_ref923",
+            "r/98/AAA.browmilt_ref420",
+            "r/d0/AAA.richedga_ref467",
+            "r/4b/AAA.browmilt_ref616",
+            "r/8d/AAA.browmilt_ref508",
+            "r/37/AAA.hadzdimi_ref146",
+            "r/40/AAA.chrialbe_ref615",
+            "r/66/AAA.chrialbe_ref617",
+            "r/2f/AAA.chrialbe_ref30",
+            "r/6a/AAA.artfcoop_ref26",
+            "r/e6/AAA.saffdona_ref866",
+            "r/b6/AAA.saffdona_ref875",
+            "r/18/AAA.saffdona_ref833",
+            "r/2e/AAA.saffdona_ref930",
+            "r/b8/AAA.prowjule_ref219",
+            "r/1e/AAA.lundbill_ref97",
+            "r/f3/AAA.marilock_ref10",
+            "r/52/AAA.wieggall_ref31",
+            "r/13/AAA.richedga_ref1207",
+            "r/82/AAA.miscphot_ref70",
+            "r/a0/AAA.newmarno_ref52",
+            "r/3e/AAA.everphil_ref214",
+            "r/80/AAA.garvfran_ref593",
+            "r/87/AAA.allaston_ref83",
+            "r/b4/AAA.isaaregi_ref500",
+            "r/bf/AAA.schagall_ref88",
+            "r/c1/AAA.richfloa_ref272",
+            "r/25/AAA.ameracar_ref946",
+            "r/20/AAA.hobbmorr_ref52",
+            "r/54/AAA.jlhuds_ref55",
+            "r/37/AAA.carlgall_ref539",
+            "r/53/AAA.archanna_ref261",
+            "r/1d/AAA.deemgeor_ref1565",
+            "r/f8/AAA.chalgall_ref152",
+            "r/6b/AAA.charscrs_ref349",
+            "r/f5/AAA.covehele_ref6",
+            "r/96/AAA.fleimart_ref88",
+            "r/96/AAA.martgiov_ref25",
+            "r/ba/AAA.mendnora_ref95",
+            "r/01/AAA.bobbob_ref256",
+            "r/87/AAA.goinralp2_ref30",
+            "r/de/AAA.esmabett_ref7",
+            "r/1f/AAA.archmhunt_ref449",
+            "r/f6/AAA.colesylv_ref331",
+            "r/7b/AAA.cancluis_ref47",
+            "r/8e/AAA.helwharo_ref55",
+            "r/a9/AAA.sarccosm_ref848",
+            "r/4a/AAA.acprojec_ref267",
+            "r/48/AAA.acprojec_ref61",
+            "r/d8/AAA.carrcaro_ref9",
+            "r/8b/AAA.wilsjudi_ref134",
+            "r/70/AAA.wilsjudi_ref87",
+            "r/14/AAA.cajochar_ref669",
+            "r/7f/AAA.stepgall_ref988",
+            "r/e8/AAA.stepgall_ref992",
+            "r/60/AAA.segurjoe_ref158",
+            "r/0b/AAA.segurjoe_ref546",
+            "r/5b/AAA.finejud_ref237",
+            "r/03/AAA.madslore_ref95",
+            "r/16/AAA.macrelme_ref138",
+            "r/c7/AAA.aachherb_ref38",
+            "r/80/AAA.leigdoug_ref185",
+            "r/d4/AAA.kellhenr_ref50",
+            "r/df/AAA.haasrich_ref97",
+            "r/87/AAA.inverobe_ref29",
+            "r/19/AAA.haasrich_ref42",
+            "r/25/AAA.kronjoan_ref81",
+            "r/54/AAA.downthom_ref11",
+            "r/63/AAA.pincrobe_ref261",
+            "r/96/AAA.rammjohn_ref352",
+            "r/2c/AAA.rammjohn_ref251",
+            "r/6a/AAA.fabrralp_ref336",
+            "r/c5/AAA.fabrralp_ref63",
+            "r/06/AAA.andewalt_ref35",
+            "r/6c/AAA.greebalc2_ref54",
+            "r/31/AAA.starnina_ref548",
+            "r/72/AAA.lipmhowa_ref799",
+            "r/03/AAA.coxrenee_ref26",
+            "r/d5/AAA.rosenan_ref232",
+            "r/64/AAA.browhenr_ref34",
+            "r/36/AAA.deemgeor_ref1384",
+            "r/04/AAA.garvfran_ref21",
+            "r/b1/AAA.halefami_ref71",
+            "r/4c/AAA.isaaregi_ref214",
+            "r/ac/AAA.sifurobe_ref113",
+            "r/43/AAA.bobbob_ref229",
+            "r/66/AAA.goluleon_ref425",
+            "r/99/AAA.goluleon_ref316",
+            "r/d5/AAA.ameracar_ref1376",
+            "r/d6/AAA.sarccosm_ref157",
+            "r/9c/AAA.jamecoha_ref156",
+            "r/ca/AAA.kihnwlan_ref226",
+            "r/ca/AAA.pfribern_ref91",
+            "r/4c/AAA.hedgjimm_ref205",
+            "r/58/AAA.hornian_ref29",
+            "r/71/AAA.langbern_ref291",
+            "r/fb/AAA.stewjack_ref322",
+            "r/41/AAA.stewjack_ref92"
+          ]
+        },
+        "runs": {
+          "warmup_record": {
+            "ms": 153.0,
+            "wall_s": 0.153,
+            "max_rss_mib": 10.5,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target_repeat": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "record_target_current": {
+            "ms": 51.2,
+            "wall_s": 0.0512,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "record_target_current_repeat": {
+            "ms": 51.2,
+            "wall_s": 0.0512,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "ten_targets": {
+            "ms": 152.3,
+            "wall_s": 0.1523,
+            "max_rss_mib": 10.38,
+            "built": 8,
+            "built_kind": "specified"
+          },
+          "hundred_targets": {
+            "ms": 1677.4,
+            "wall_s": 1.6774,
+            "max_rss_mib": 10.5,
+            "built": 98,
+            "built_kind": "specified"
+          },
+          "record_target_edit": {
+            "ms": 51.1,
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.38,
+            "built": 1,
+            "built_kind": "specified",
+            "marker_in_output": true
+          },
+          "record_target_restore": {
+            "ms": 51.1,
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.5,
+            "built": 1,
+            "built_kind": "specified",
+            "restored_hash": true
+          },
+          "global_settled_before": {
+            "ms": 95264.5,
+            "wall_s": 95.2645,
+            "max_rss_mib": 1562.19,
+            "built": 0,
+            "built_kind": "up-to-date"
+          },
+          "record_target_after_global_validation": {
+            "ms": 152.5,
+            "wall_s": 0.1525,
+            "max_rss_mib": 10.5,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "track_add": {
+            "wall_s": 0.1023,
+            "max_rss_mib": 10.25
+          },
+          "track_remove": {
+            "wall_s": 0.0511,
+            "max_rss_mib": 10.26
+          },
+          "record_target_after_tracking_mutation": {
+            "ms": 51.2,
+            "wall_s": 0.0512,
+            "max_rss_mib": 10.25,
+            "built": 1,
+            "built_kind": "specified"
+          },
+          "root_target_after_tracking_mutation": {
+            "ms": 51.0,
+            "wall_s": 0.051,
+            "max_rss_mib": 10.38,
+            "built": 1,
+            "built_kind": "specified"
+          }
+        }
+      }
+    },
+    "targeted_regression": {
+      "full_v424_s": 0.0511,
+      "full_v424_ms": 51.1,
+      "full_v424_rss_mib": 10.25,
+      "full_v424_root_ms": 101.7,
+      "full_v424_ten_ms": 152.5,
+      "full_v424_hundred_ms": 1016.6,
+      "full_v424_collection_ms": 101.7,
+      "full_v424_after_global_ms": 152.7,
+      "full_v423_s": null,
+      "full_v423_rss_mib": null,
+      "full_v423_samples_s": [],
+      "full_v422_s": 0.034,
+      "full_v422_rss_mib": 10.8,
+      "note": "v4.24 measured on both complete projects; v4.23 same-project samples measured before the incompatible v4.22 binary was stopped; historical v4.22 values from v4.23 campaign."
+    },
+    "incremental": {
+      "faithful": {
+        "noop_warm_s": [
+          103.8378
+        ],
+        "noop_median_s": 103.8378,
+        "noop_rss_mib": 2754.46,
+        "source": "targeted_suite global_settled_before (clean)"
+      },
+      "agent": {
+        "noop_warm_s": [
+          95.2645
+        ],
+        "noop_median_s": 95.2645,
+        "noop_rss_mib": 1562.19,
+        "source": "targeted_suite global_settled_before (clean)",
+        "overlay_state_samples_s": [
+          32.6685
+        ],
+        "overlay_state_rss_mib": [
+          6466.9
+        ],
+        "status_s": [
+          95.0019
+        ],
+        "raw": {
+          "mode": "agent",
+          "project": "/data/projects/agent",
+          "nift": "/root/bin/nift-v4.24.0",
+          "tag": "agent",
+          "generated": "2026-12-29T01:32:51Z",
+          "warm": [
+            {
+              "wall_s": 32.6685,
+              "user_s": 38.69,
+              "sys_s": 147.52,
+              "cpu_s": 186.21,
+              "max_rss_kib": 6622140,
+              "major_faults": 14,
+              "minor_faults": 1769644,
+              "fs_inputs": 8001048,
+              "fs_outputs": 24,
+              "sampled_peak_tree_rss_kib": 6623672,
+              "vm_delta": {
+                "pgmajfault": 23,
+                "pgfault": 1777146,
+                "pgsteal_kswapd": 505522,
+                "pgsteal_direct": 144590,
+                "pgscan_kswapd": 505702,
+                "pgscan_direct": 145606,
+                "workingset_refault_file": 0,
+                "workingset_refault_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_activate_anon": 0
+              },
+              "disk_delta": {
+                "sda.reads": 50,
+                "sda.read_sectors": 3568,
+                "sda.writes": 209,
+                "sda.write_sectors": 2336,
+                "sda.io_ms": 6,
+                "sdc.writes": 3,
+                "sdc.write_sectors": 56,
+                "sdc.io_ms": 1446,
+                "sdb.reads": 56688,
+                "sdb.read_sectors": 7999000,
+                "sdb.writes": 9,
+                "sdb.write_sectors": 120,
+                "sdb.io_ms": 20065
+              },
+              "cgroup": {
+                "peak_bytes": 19299819520,
+                "sampled_peak_bytes": 19299033088,
+                "sampled_peak_anon_kib": 5322480,
+                "sampled_peak_file_kib": 3984556,
+                "events": {
+                  "low": 0,
+                  "high": 0,
+                  "max": 0,
+                  "oom": 0,
+                  "oom_kill": 0,
+                  "oom_group_kill": 0
+                },
+                "stat_final": {
+                  "anon": 0,
+                  "file": 4080308224,
+                  "kernel": 11418890240,
+                  "slab": 11418822760,
+                  "pagetables": 0,
+                  "pgmajfault": 15,
+                  "pgfault": 1769737,
+                  "workingset_refault_file": 0,
+                  "workingset_refault_anon": 0,
+                  "file_dirty": 0,
+                  "file_writeback": 0
+                }
+              },
+              "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 32.597581 seconds\n",
+              "label": "agent-warm-1",
+              "cmd": [
+                "/root/bin/nift-v4.24.0",
+                "build"
+              ],
+              "cold_cache": false
+            }
+          ],
+          "cold": [
+            {
+              "wall_s": 73.4349,
+              "user_s": 40.71,
+              "sys_s": 222.15,
+              "cpu_s": 262.86,
+              "max_rss_kib": 6622364,
+              "major_faults": 377,
+              "minor_faults": 1784131,
+              "fs_inputs": 20458880,
+              "fs_outputs": 8,
+              "sampled_peak_tree_rss_kib": 6624004,
+              "vm_delta": {
+                "pgmajfault": 411,
+                "pgfault": 1786336,
+                "pgsteal_kswapd": 148377,
+                "pgsteal_direct": 113636,
+                "pgscan_kswapd": 148377,
+                "pgscan_direct": 113773,
+                "workingset_refault_file": 155,
+                "workingset_refault_anon": 33,
+                "workingset_activate_file": 155,
+                "workingset_activate_anon": 30
+              },
+              "disk_delta": {
+                "sda.reads": 225,
+                "sda.read_sectors": 20096,
+                "sda.writes": 133,
+                "sda.write_sectors": 1352,
+                "sda.io_ms": 36,
+                "sdc.reads": 26,
+                "sdc.read_sectors": 264,
+                "sdc.io_ms": 3,
+                "sdb.reads": 320270,
+                "sdb.read_sectors": 20445992,
+                "sdb.writes": 8,
+                "sdb.write_sectors": 104,
+                "sdb.io_ms": 64849
+              },
+              "cgroup": {
+                "peak_bytes": 31830994944,
+                "sampled_peak_bytes": 31827587072,
+                "sampled_peak_anon_kib": 5322488,
+                "sampled_peak_file_kib": 9362256,
+                "events": {
+                  "low": 0,
+                  "high": 0,
+                  "max": 0,
+                  "oom": 0,
+                  "oom_kill": 0,
+                  "oom_group_kill": 0
+                },
+                "stat_final": {
+                  "anon": 0,
+                  "file": 9408778240,
+                  "kernel": 17305673728,
+                  "slab": 17305652016,
+                  "pagetables": 0,
+                  "pgmajfault": 378,
+                  "pgfault": 1784589,
+                  "workingset_refault_file": 155,
+                  "workingset_refault_anon": 0,
+                  "file_dirty": 0,
+                  "file_writeback": 0
+                }
+              },
+              "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 73.301552 seconds\n",
+              "label": "agent-cold-1",
+              "cmd": [
+                "/root/bin/nift-v4.24.0",
+                "build"
+              ],
+              "cold_cache": true
+            }
+          ],
+          "status": [
+            {
+              "wall_s": 95.0019,
+              "user_s": 49.0,
+              "sys_s": 166.48,
+              "cpu_s": 215.48,
+              "max_rss_kib": 6810168,
+              "major_faults": 1056,
+              "minor_faults": 1814281,
+              "fs_inputs": 10060648,
+              "fs_outputs": 0,
+              "sampled_peak_tree_rss_kib": 6812464,
+              "vm_delta": {
+                "pgmajfault": 1197,
+                "pgfault": 1832958,
+                "pgsteal_kswapd": 1369788,
+                "pgsteal_direct": 7552,
+                "pgscan_kswapd": 1652554,
+                "pgscan_direct": 8370,
+                "workingset_refault_file": 21099,
+                "workingset_refault_anon": 5,
+                "workingset_activate_file": 17393,
+                "workingset_activate_anon": 5
+              },
+              "disk_delta": {
+                "sda.reads": 891,
+                "sda.read_sectors": 46552,
+                "sda.writes": 222,
+                "sda.write_sectors": 2248,
+                "sda.io_ms": 123,
+                "sdc.reads": 8,
+                "sdc.read_sectors": 128,
+                "sdc.writes": 12,
+                "sdc.write_sectors": 2144,
+                "sdc.io_ms": 775,
+                "sdb.reads": 340295,
+                "sdb.read_sectors": 10056656,
+                "sdb.writes": 25,
+                "sdb.write_sectors": 384,
+                "sdb.io_ms": 77970
+              },
+              "cgroup": {
+                "peak_bytes": 15417122816,
+                "sampled_peak_bytes": 15416860672,
+                "sampled_peak_anon_kib": 5322488,
+                "sampled_peak_file_kib": 3750124,
+                "events": {
+                  "low": 0,
+                  "high": 0,
+                  "max": 0,
+                  "oom": 0,
+                  "oom_kill": 0,
+                  "oom_group_kill": 0
+                },
+                "stat_final": {
+                  "anon": 0,
+                  "file": 3840266240,
+                  "kernel": 7770820608,
+                  "slab": 7770777616,
+                  "pagetables": 0,
+                  "pgmajfault": 1048,
+                  "pgfault": 1815416,
+                  "workingset_refault_file": 20788,
+                  "workingset_refault_anon": 0,
+                  "file_dirty": 0,
+                  "file_writeback": 0
+                }
+              },
+              "stdout_tail": "Nift status\n\u2713 all 17360055 tracked files are up to date\n",
+              "label": "agent-status",
+              "cmd": [
+                "/root/bin/nift-v4.24.0",
+                "status"
+              ],
+              "cold_cache": false
+            }
+          ],
+          "warm_after_cold": [
+            {
+              "wall_s": 45.8743,
+              "user_s": 39.08,
+              "sys_s": 190.63,
+              "cpu_s": 229.71,
+              "max_rss_kib": 5822864,
+              "major_faults": 446,
+              "minor_faults": 1758043,
+              "fs_inputs": 9410328,
+              "fs_outputs": 8,
+              "sampled_peak_tree_rss_kib": 5824624,
+              "vm_delta": {
+                "pgmajfault": 564,
+                "pgfault": 1774562,
+                "pgsteal_kswapd": 2334120,
+                "pgsteal_direct": 42305,
+                "pgscan_kswapd": 2451686,
+                "pgscan_direct": 42626,
+                "workingset_refault_file": 259302,
+                "workingset_refault_anon": 0,
+                "workingset_activate_file": 80,
+                "workingset_activate_anon": 0
+              },
+              "disk_delta": {
+                "sda.reads": 855,
+                "sda.read_sectors": 52384,
+                "sda.writes": 116,
+                "sda.write_sectors": 1280,
+                "sda.io_ms": 128,
+                "sdc.writes": 7,
+                "sdc.write_sectors": 816,
+                "sdc.io_ms": 1860,
+                "sdb.reads": 107977,
+                "sdb.read_sectors": 9401288,
+                "sdb.writes": 25,
+                "sdb.write_sectors": 416,
+                "sdb.io_ms": 28896
+              },
+              "cgroup": {
+                "peak_bytes": 18748669952,
+                "sampled_peak_bytes": 18748145664,
+                "sampled_peak_anon_kib": 5322480,
+                "sampled_peak_file_kib": 3830980,
+                "events": {
+                  "low": 0,
+                  "high": 0,
+                  "max": 0,
+                  "oom": 0,
+                  "oom_kill": 0,
+                  "oom_group_kill": 0
+                },
+                "stat_final": {
+                  "anon": 0,
+                  "file": 3922923520,
+                  "kernel": 11027345408,
+                  "slab": 11027321720,
+                  "pagetables": 0,
+                  "pgmajfault": 447,
+                  "pgfault": 1758569,
+                  "workingset_refault_file": 259302,
+                  "workingset_refault_anon": 0,
+                  "file_dirty": 0,
+                  "file_writeback": 0
+                }
+              },
+              "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 45.749711 seconds\n",
+              "label": "agent-warmaftercold-1",
+              "cmd": [
+                "/root/bin/nift-v4.24.0",
+                "build"
+              ],
+              "cold_cache": false
+            },
+            {
+              "wall_s": 68.2032,
+              "user_s": 38.05,
+              "sys_s": 85.69,
+              "cpu_s": 123.74,
+              "max_rss_kib": 6545492,
+              "major_faults": 291,
+              "minor_faults": 1762221,
+              "fs_inputs": 11729592,
+              "fs_outputs": 8,
+              "sampled_peak_tree_rss_kib": 6546780,
+              "vm_delta": {
+                "pgmajfault": 442,
+                "pgfault": 1779335,
+                "pgsteal_kswapd": 1229254,
+                "pgsteal_direct": 105982,
+                "pgscan_kswapd": 1246658,
+                "pgscan_direct": 106679,
+                "workingset_refault_file": 219235,
+                "workingset_refault_anon": 1,
+                "workingset_activate_file": 180,
+                "workingset_activate_anon": 0
+              },
+              "disk_delta": {
+                "sda.reads": 1048,
+                "sda.read_sectors": 60248,
+                "sda.writes": 149,
+                "sda.write_sectors": 1576,
+                "sda.io_ms": 132,
+                "sdc.reads": 1,
+                "sdc.read_sectors": 8,
+                "sdc.writes": 16,
+                "sdc.write_sectors": 13672,
+                "sdc.io_ms": 21080,
+                "sdb.reads": 249070,
+                "sdb.read_sectors": 11717760,
+                "sdb.writes": 27,
+                "sdb.write_sectors": 448,
+                "sdb.io_ms": 62282
+              },
+              "cgroup": {
+                "peak_bytes": 10056798208,
+                "sampled_peak_bytes": 10056310784,
+                "sampled_peak_anon_kib": 5322484,
+                "sampled_peak_file_kib": 4959908,
+                "events": {
+                  "low": 0,
+                  "high": 0,
+                  "max": 0,
+                  "oom": 0,
+                  "oom_kill": 0,
+                  "oom_group_kill": 0
+                },
+                "stat_final": {
+                  "anon": 0,
+                  "file": 5078982656,
+                  "kernel": 1179607040,
+                  "slab": 1179578424,
+                  "pagetables": 0,
+                  "pgmajfault": 292,
+                  "pgfault": 1762592,
+                  "workingset_refault_file": 218883,
+                  "workingset_refault_anon": 0,
+                  "file_dirty": 0,
+                  "file_writeback": 0
+                }
+              },
+              "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 68.059523 seconds\n",
+              "label": "agent-warmaftercold-2",
+              "cmd": [
+                "/root/bin/nift-v4.24.0",
+                "build"
+              ],
+              "cold_cache": false
+            }
+          ]
+        }
+      }
+    },
+    "threads": {
+      "host_vcpus": 8,
+      "notes": [
+        "1-thread values use the warmed repeat; first-run cold-cache observations kept in raw threads-*.json."
+      ],
+      "rows": {
+        "faithful": [
+          {
+            "threads": 1,
+            "build_s": 23.5577,
+            "build_rss_mib": 177.0,
+            "build_cpu_s": 23.67,
+            "noop_s": 0.3561,
+            "noop_rss_mib": 31.4
+          },
+          {
+            "threads": 2,
+            "build_s": 13.3215,
+            "build_rss_mib": 145.5,
+            "build_cpu_s": 25.39,
+            "noop_s": 0.2536,
+            "noop_rss_mib": 32.1
+          },
+          {
+            "threads": 4,
+            "build_s": 7.4995,
+            "build_rss_mib": 148.4,
+            "build_cpu_s": 26.23,
+            "noop_s": 0.203,
+            "noop_rss_mib": 33.4
+          },
+          {
+            "threads": 8,
+            "build_s": 5.7345,
+            "build_rss_mib": 129.3,
+            "build_cpu_s": 36.15,
+            "noop_s": 0.1523,
+            "noop_rss_mib": 36.7
+          },
+          {
+            "threads": 12,
+            "build_s": 5.8803,
+            "build_rss_mib": 124.7,
+            "build_cpu_s": 37.12,
+            "noop_s": 0.1529,
+            "noop_rss_mib": 39.1
+          },
+          {
+            "threads": 16,
+            "build_s": 5.8882,
+            "build_rss_mib": 123.2,
+            "build_cpu_s": 36.71,
+            "noop_s": 0.1524,
+            "noop_rss_mib": 43.3
+          },
+          {
+            "threads": 24,
+            "build_s": 5.9489,
+            "build_rss_mib": 119.8,
+            "build_cpu_s": 37.0,
+            "noop_s": 0.1536,
+            "noop_rss_mib": 49.0
+          },
+          {
+            "threads": 32,
+            "build_s": 5.8892,
+            "build_rss_mib": 122.3,
+            "build_cpu_s": 37.06,
+            "noop_s": 0.1539,
+            "noop_rss_mib": 54.2
+          }
+        ],
+        "agent": [
+          {
+            "threads": 1,
+            "build_s": 48.587,
+            "build_rss_mib": 136.3,
+            "build_cpu_s": 22.16,
+            "noop_s": 0.3037,
+            "noop_rss_mib": 24.4
+          },
+          {
+            "threads": 2,
+            "build_s": 9.3559,
+            "build_rss_mib": 113.7,
+            "build_cpu_s": 17.71,
+            "noop_s": 0.2023,
+            "noop_rss_mib": 25.2
+          },
+          {
+            "threads": 4,
+            "build_s": 5.5762,
+            "build_rss_mib": 105.3,
+            "build_cpu_s": 19.02,
+            "noop_s": 0.1523,
+            "noop_rss_mib": 27.2
+          },
+          {
+            "threads": 8,
+            "build_s": 4.3067,
+            "build_rss_mib": 102.3,
+            "build_cpu_s": 26.83,
+            "noop_s": 0.1523,
+            "noop_rss_mib": 31.5
+          },
+          {
+            "threads": 12,
+            "build_s": 4.3104,
+            "build_rss_mib": 99.0,
+            "build_cpu_s": 26.45,
+            "noop_s": 0.1526,
+            "noop_rss_mib": 34.5
+          },
+          {
+            "threads": 16,
+            "build_s": 4.2622,
+            "build_rss_mib": 99.1,
+            "build_cpu_s": 26.18,
+            "noop_s": 0.1536,
+            "noop_rss_mib": 39.5
+          },
+          {
+            "threads": 24,
+            "build_s": 4.0046,
+            "build_rss_mib": 99.5,
+            "build_cpu_s": 24.54,
+            "noop_s": 0.1519,
+            "noop_rss_mib": 46.8
+          },
+          {
+            "threads": 32,
+            "build_s": 4.1624,
+            "build_rss_mib": 100.4,
+            "build_cpu_s": 25.35,
+            "noop_s": 0.1533,
+            "noop_rss_mib": 54.5
+          }
+        ]
+      }
+    },
+    "vm": {
+      "faithful": {
+        "legacy_build_s": 12.626,
+        "legacy_rss_mib": 127.1,
+        "vm_threads": {
+          "1": {
+            "build_s": 23.571,
+            "rss_mib": 177.2,
+            "cpu_s": 23.64,
+            "user_s": 18.95,
+            "sys_s": 4.69
+          },
+          "2": {
+            "build_s": 12.5093,
+            "rss_mib": 145.2,
+            "cpu_s": 24.03,
+            "user_s": 19.06,
+            "sys_s": 4.97
+          },
+          "4": {
+            "build_s": 7.3516,
+            "rss_mib": 129.8,
+            "cpu_s": 25.91,
+            "user_s": 19.72,
+            "sys_s": 6.19
+          },
+          "8": {
+            "build_s": 5.7663,
+            "rss_mib": 129.1,
+            "cpu_s": 36.47,
+            "user_s": 26.69,
+            "sys_s": 9.78
+          }
+        },
+        "vm_build_s": 5.6809,
+        "vm_rss_mib": 129.4,
+        "parity": {
+          "legacy_files": 112232,
+          "vm_files": 112232,
+          "identical": true,
+          "mismatches": 0,
+          "samples": []
+        },
+        "noop_s": 0.1525,
+        "targeted_s": 0.0513,
+        "edit_marker": true,
+        "restore_hash": true
+      },
+      "agent": {
+        "legacy_build_s": 13.9928,
+        "legacy_rss_mib": 101.6,
+        "vm_threads": {
+          "1": {
+            "build_s": 17.6091,
+            "rss_mib": 136.5,
+            "cpu_s": 17.62,
+            "user_s": 13.59,
+            "sys_s": 4.03
+          },
+          "2": {
+            "build_s": 9.3372,
+            "rss_mib": 113.7,
+            "cpu_s": 17.67,
+            "user_s": 13.44,
+            "sys_s": 4.23
+          },
+          "4": {
+            "build_s": 5.4735,
+            "rss_mib": 105.5,
+            "cpu_s": 19.0,
+            "user_s": 14.07,
+            "sys_s": 4.93
+          },
+          "8": {
+            "build_s": 4.4111,
+            "rss_mib": 102.5,
+            "cpu_s": 27.39,
+            "user_s": 20.02,
+            "sys_s": 7.37
+          }
+        },
+        "vm_build_s": 4.5721,
+        "vm_rss_mib": 105.8,
+        "parity": {
+          "legacy_files": 101169,
+          "vm_files": 101169,
+          "identical": true,
+          "mismatches": 0,
+          "samples": []
+        },
+        "noop_s": 0.1525,
+        "targeted_s": 0.0511,
+        "edit_marker": true,
+        "restore_hash": true
+      }
+    },
+    "modes": {
+      "faithful": {
+        "modified": {
+          "mode_init_wall_s": 0.25,
+          "noop_median_s": 0.092,
+          "edits": {
+            "1": {
+              "update": 0.075,
+              "revert": 0.066,
+              "markers": 1,
+              "restored": 0
+            },
+            "10": {
+              "update": 0.08,
+              "revert": 0.082,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.242,
+              "revert": 0.192,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 1.316,
+              "revert": 1.249,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        },
+        "hash": {
+          "mode_init_wall_s": 21.778,
+          "noop_median_s": 5.156,
+          "edits": {
+            "1": {
+              "update": 0.096,
+              "revert": 0.078,
+              "markers": 1,
+              "restored": 1
+            },
+            "10": {
+              "update": 0.095,
+              "revert": 0.088,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.245,
+              "revert": 0.234,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 1.656,
+              "revert": 1.591,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        },
+        "hybrid": {
+          "mode_init_wall_s": 30.837,
+          "noop_median_s": 0.63,
+          "edits": {
+            "1": {
+              "update": 0.091,
+              "revert": 0.088,
+              "markers": 1,
+              "restored": 1
+            },
+            "10": {
+              "update": 0.097,
+              "revert": 0.096,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.37,
+              "revert": 0.249,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 2.723,
+              "revert": 1.644,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        }
+      },
+      "agent": {
+        "modified": {
+          "mode_init_wall_s": 13.659,
+          "noop_median_s": 0.13,
+          "edits": {
+            "1": {
+              "update": 0.199,
+              "revert": 0.068,
+              "markers": 1,
+              "restored": 1
+            },
+            "10": {
+              "update": 0.091,
+              "revert": 0.078,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.233,
+              "revert": 0.172,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 1.109,
+              "revert": 1.075,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        },
+        "hash": {
+          "mode_init_wall_s": 15.927,
+          "noop_median_s": 3.782,
+          "edits": {
+            "1": {
+              "update": 0.077,
+              "revert": 0.071,
+              "markers": 1,
+              "restored": 1
+            },
+            "10": {
+              "update": 0.082,
+              "revert": 0.083,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.257,
+              "revert": 0.238,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 1.502,
+              "revert": 1.477,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        },
+        "hybrid": {
+          "mode_init_wall_s": 26.216,
+          "noop_median_s": 0.541,
+          "edits": {
+            "1": {
+              "update": 0.078,
+              "revert": 0.069,
+              "markers": 1,
+              "restored": 1
+            },
+            "10": {
+              "update": 0.085,
+              "revert": 0.087,
+              "markers": 10,
+              "restored": 10
+            },
+            "100": {
+              "update": 0.259,
+              "revert": 0.26,
+              "markers": 100,
+              "restored": 100
+            },
+            "1000": {
+              "update": 1.522,
+              "revert": 1.474,
+              "markers": 1000,
+              "restored": 1000
+            }
+          }
+        }
+      }
+    },
+    "portability": {
+      "faithful": {
+        "modified": {
+          "warm_noop_s": 0.094,
+          "relocated_noop_s": 0.076,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 1.749,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.099,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.083,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/public/institutions/nmnhinv.info.json",
+            "rc": 0,
+            "seconds": 0.084,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 1.589,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        },
+        "hash": {
+          "warm_noop_s": 0.576,
+          "relocated_noop_s": 0.558,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 0.558,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.556,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.561,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/templates/institutions.html.hash",
+            "rc": 0,
+            "seconds": 0.552,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 0.554,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        },
+        "hybrid": {
+          "warm_noop_s": 0.124,
+          "relocated_noop_s": 0.103,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 0.218,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.163,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.215,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/templates/institutions.html.hash",
+            "rc": 0,
+            "seconds": 0.152,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 0.162,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        }
+      },
+      "agent": {
+        "modified": {
+          "warm_noop_s": 0.122,
+          "relocated_noop_s": 0.115,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 1.239,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.142,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.126,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/public/u/nmnhinv.info.json",
+            "rc": 0,
+            "seconds": 0.131,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 1.109,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        },
+        "hash": {
+          "warm_noop_s": 0.496,
+          "relocated_noop_s": 0.472,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 0.485,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.485,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.486,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/templates/institutions.html.hash",
+            "rc": 0,
+            "seconds": 0.477,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 0.475,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        },
+        "hybrid": {
+          "warm_noop_s": 0.127,
+          "relocated_noop_s": 0.121,
+          "relocated_hash_match": true,
+          "changed_mtimes_s": 0.203,
+          "changed_mtimes_hashes_match": true,
+          "missing_outputs_s": 0.161,
+          "missing_outputs_restored": true,
+          "missing_cache_s": 0.202,
+          "missing_cache_target_ok": true,
+          "corrupted": {
+            "file": ".nift/templates/institutions.html.hash",
+            "rc": 0,
+            "seconds": 0.155,
+            "recovered": true,
+            "stderr_tail": ""
+          },
+          "interrupted_recovery_s": 0.164,
+          "interrupted_recovery_ok": true,
+          "incremental_recovery": {
+            "marker_ok": true,
+            "restore_ok": true,
+            "update_rc": 0,
+            "revert_rc": 0
+          }
+        }
+      }
+    },
+    "cancel": {
+      "faithful": {
+        "baseline_wall_s": 11.907,
+        "baseline_rss_mib": 129.2,
+        "routes": 112230,
+        "points": {
+          "10%": {
+            "cancel_wall_s": 0.911,
+            "signal_to_exit_ms": 125.4,
+            "cancel_rss_mib": 89.8,
+            "preserved_pages": 11528,
+            "remaining_pages": 100702,
+            "metadata_after_cancel": 34714570,
+            "resume_wall_s": 5.294,
+            "resume_rss_mib": 203.5,
+            "rebuilt_pages": 100702,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 6.205,
+            "noop_s": 0.153,
+            "targeted_ms": 51.0
+          },
+          "50%": {
+            "cancel_wall_s": 2.913,
+            "signal_to_exit_ms": 263.6,
+            "cancel_rss_mib": 101.0,
+            "preserved_pages": 56530,
+            "remaining_pages": 55700,
+            "metadata_after_cancel": 42210850,
+            "resume_wall_s": 3.214,
+            "resume_rss_mib": 153.2,
+            "rebuilt_pages": 55700,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 6.127,
+            "noop_s": 0.153,
+            "targeted_ms": 51.0
+          },
+          "90%": {
+            "cancel_wall_s": 4.957,
+            "signal_to_exit_ms": 367.6,
+            "cancel_rss_mib": 126.3,
+            "preserved_pages": 101818,
+            "remaining_pages": 10412,
+            "metadata_after_cancel": 50409466,
+            "resume_wall_s": 1.157,
+            "resume_rss_mib": 124.2,
+            "rebuilt_pages": 10412,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 6.114,
+            "noop_s": 0.152,
+            "targeted_ms": 51.0
+          }
+        }
+      },
+      "agent": {
+        "baseline_wall_s": 6.329,
+        "baseline_rss_mib": 102.3,
+        "routes": 101167,
+        "points": {
+          "10%": {
+            "cancel_wall_s": 0.774,
+            "signal_to_exit_ms": 119.4,
+            "cancel_rss_mib": 68.9,
+            "preserved_pages": 10487,
+            "remaining_pages": 90680,
+            "metadata_after_cancel": 25883502,
+            "resume_wall_s": 4.065,
+            "resume_rss_mib": 155.2,
+            "rebuilt_pages": 90680,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 4.839,
+            "noop_s": 0.101,
+            "targeted_ms": 50.0
+          },
+          "50%": {
+            "cancel_wall_s": 4.689,
+            "signal_to_exit_ms": 230.3,
+            "cancel_rss_mib": 83.7,
+            "preserved_pages": 51031,
+            "remaining_pages": 50136,
+            "metadata_after_cancel": 31276254,
+            "resume_wall_s": 7.471,
+            "resume_rss_mib": 118.4,
+            "rebuilt_pages": 50136,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 12.16,
+            "noop_s": 0.152,
+            "targeted_ms": 51.0
+          },
+          "90%": {
+            "cancel_wall_s": 3.73,
+            "signal_to_exit_ms": 369.0,
+            "cancel_rss_mib": 105.0,
+            "preserved_pages": 92411,
+            "remaining_pages": 8756,
+            "metadata_after_cancel": 37834102,
+            "resume_wall_s": 1.054,
+            "resume_rss_mib": 103.0,
+            "rebuilt_pages": 8756,
+            "unnecessary_rebuilt": 0,
+            "combined_s": 4.784,
+            "noop_s": 0.152,
+            "targeted_ms": 51.0
+          }
+        }
+      }
+    },
+    "plan_limits_probe": null,
+    "plan_limits_sydney": null,
+    "compaction": {
+      "project": "/data/projects/agent",
+      "mode": "agent",
+      "op": "compact",
+      "count": 1,
+      "generated": "2026-12-29T01:31:03Z",
+      "overlay_before": {
+        "overlay_exists": true,
+        "tracked_json_bytes": 1458845577,
+        "overlay_bytes": 144,
+        "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+        "overlay_version": 3,
+        "base_count": 17360055,
+        "final_count": 17360055,
+        "op_count": 0,
+        "payload_size": 0
+      },
+      "compact_add": {
+        "cmd": [
+          "/usr/bin/python3",
+          "/data/scripts/measure_run.py",
+          "--cwd",
+          "/data/projects/agent",
+          "--out",
+          "/data/projects/agent/generated/compact-1798507863-add.json",
+          "--env",
+          "NIFT_TRACKING_OVERLAY_MAX_OPS=0",
+          "--env",
+          "NIFT_TRACKING_OVERLAY_MAX_BYTES=0",
+          "--",
+          "/root/bin/nift-v4.24.0",
+          "track",
+          "--batch",
+          "/data/projects/agent/generated/compact-1798507863-add.jsonl"
+        ],
+        "rc": 0,
+        "wall_s": 0.192,
+        "stdout_tail": "{\"label\": \"\", \"rc\": 0, \"wall_s\": 0.1527, \"user_s\": 0.0, \"sys_s\": 0.0, \"cpu_s\": 0.0, \"max_rss_kib\": 10376, \"major_faults\": 46, \"minor_faults\": 2328, \"fs_inputs\": 17568, \"fs_outputs\": 24}\n",
+        "stderr_tail": "",
+        "measure": {
+          "label": "",
+          "cmd": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/agent/generated/compact-1798507863-add.jsonl"
+          ],
+          "cwd": "/data/projects/agent",
+          "env": {
+            "NIFT_TRACKING_OVERLAY_MAX_OPS": "0",
+            "NIFT_TRACKING_OVERLAY_MAX_BYTES": "0"
+          },
+          "rc": 0,
+          "wall_s": 0.1527,
+          "user_s": 0.0,
+          "sys_s": 0.0,
+          "max_rss_kib": 10376,
+          "major_faults": 46,
+          "minor_faults": 2328,
+          "fs_inputs": 17568,
+          "fs_outputs": 24,
+          "voluntary_ctx": 111,
+          "involuntary_ctx": 0,
+          "swaps": 0,
+          "cpu_s": 0.0,
+          "sampled_peak_tree_rss_kib": 11936,
+          "samples": 3,
+          "stdout_tail": "",
+          "stderr_tail": "",
+          "cgroup": {
+            "peak_bytes": 14315520,
+            "sampled_peak_bytes": 14057472,
+            "sampled_peak_anon_kib": 4692,
+            "sampled_peak_file_kib": 8308,
+            "events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "stat_final": {
+              "anon": 0,
+              "file": 9199616,
+              "kernel": 110592,
+              "slab": 95568,
+              "pagetables": 0,
+              "pgmajfault": 47,
+              "pgfault": 2455,
+              "workingset_refault_file": 0,
+              "workingset_refault_anon": 0,
+              "file_dirty": 8192,
+              "file_writeback": 0
+            }
+          },
+          "vm_delta": {
+            "pgmajfault": 47,
+            "pgfault": 2599,
+            "pgsteal_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_direct": 0,
+            "workingset_refault_file": 0,
+            "workingset_refault_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_activate_anon": 0
+          },
+          "disk_delta": {
+            "sda.reads": 71,
+            "sda.read_sectors": 13096,
+            "sda.writes": 1,
+            "sda.write_sectors": 8,
+            "sda.io_ms": 15,
+            "sdb.reads": 53,
+            "sdb.read_sectors": 4816,
+            "sdb.writes": 11,
+            "sdb.write_sectors": 336,
+            "sdb.io_ms": 67
+          },
+          "meminfo_final": {
+            "MemTotal": 32865076,
+            "MemAvailable": 31271812,
+            "Cached": 59840,
+            "SwapCached": 360,
+            "Dirty": 412,
+            "Writeback": 0
+          }
+        }
+      },
+      "overlay_after_add": {
+        "overlay_exists": true,
+        "tracked_json_bytes": 1458845667,
+        "overlay_bytes": 229,
+        "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+        "overlay_version": 3,
+        "base_count": 17360055,
+        "final_count": 17360056,
+        "op_count": 1,
+        "payload_size": 85
+      },
+      "compact_remove": {
+        "cmd": [
+          "/usr/bin/python3",
+          "/data/scripts/measure_run.py",
+          "--cwd",
+          "/data/projects/agent",
+          "--out",
+          "/data/projects/agent/generated/compact-1798507863-remove.json",
+          "--env",
+          "NIFT_TRACKING_OVERLAY_MAX_OPS=0",
+          "--env",
+          "NIFT_TRACKING_OVERLAY_MAX_BYTES=0",
+          "--",
+          "/root/bin/nift-v4.24.0",
+          "track",
+          "--batch",
+          "/data/projects/agent/generated/compact-1798507863-remove.jsonl"
+        ],
+        "rc": 0,
+        "wall_s": 0.094,
+        "stdout_tail": "{\"label\": \"\", \"rc\": 0, \"wall_s\": 0.0511, \"user_s\": 0.0, \"sys_s\": 0.0, \"cpu_s\": 0.0, \"max_rss_kib\": 10372, \"major_faults\": 0, \"minor_faults\": 2350, \"fs_inputs\": 0, \"fs_outputs\": 24}\n",
+        "stderr_tail": "",
+        "measure": {
+          "label": "",
+          "cmd": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/agent/generated/compact-1798507863-remove.jsonl"
+          ],
+          "cwd": "/data/projects/agent",
+          "env": {
+            "NIFT_TRACKING_OVERLAY_MAX_OPS": "0",
+            "NIFT_TRACKING_OVERLAY_MAX_BYTES": "0"
+          },
+          "rc": 0,
+          "wall_s": 0.0511,
+          "user_s": 0.0,
+          "sys_s": 0.0,
+          "max_rss_kib": 10372,
+          "major_faults": 0,
+          "minor_faults": 2350,
+          "fs_inputs": 0,
+          "fs_outputs": 24,
+          "voluntary_ctx": 8,
+          "involuntary_ctx": 0,
+          "swaps": 0,
+          "cpu_s": 0.0,
+          "sampled_peak_tree_rss_kib": 156,
+          "samples": 1,
+          "stdout_tail": "",
+          "stderr_tail": "",
+          "cgroup": {
+            "peak_bytes": 5627904,
+            "sampled_peak_bytes": 0,
+            "sampled_peak_anon_kib": 0,
+            "sampled_peak_file_kib": 0,
+            "events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "stat_final": {
+              "anon": 0,
+              "file": 24576,
+              "kernel": 16384,
+              "slab": 7560,
+              "pagetables": 0,
+              "pgmajfault": 0,
+              "pgfault": 2428,
+              "workingset_refault_file": 0,
+              "workingset_refault_anon": 0,
+              "file_dirty": 0,
+              "file_writeback": 0
+            }
+          },
+          "vm_delta": {
+            "pgmajfault": 0,
+            "pgfault": 2572,
+            "pgsteal_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_direct": 0,
+            "workingset_refault_file": 0,
+            "workingset_refault_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_activate_anon": 0
+          },
+          "disk_delta": {
+            "sda.reads": 1,
+            "sda.read_sectors": 8,
+            "sda.writes": 1,
+            "sda.write_sectors": 8,
+            "sdb.writes": 11,
+            "sdb.write_sectors": 360,
+            "sdb.io_ms": 10
+          },
+          "meminfo_final": {
+            "MemTotal": 32865076,
+            "MemAvailable": 31281524,
+            "Cached": 59852,
+            "SwapCached": 360,
+            "Dirty": 436,
+            "Writeback": 0
+          }
+        }
+      },
+      "overlay_after_remove": {
+        "overlay_exists": true,
+        "tracked_json_bytes": 1458845667,
+        "overlay_bytes": 144,
+        "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+        "overlay_version": 3,
+        "base_count": 17360055,
+        "final_count": 17360055,
+        "op_count": 0,
+        "payload_size": 0
+      }
+    },
+    "lifecycle": {
+      "hosts": [
+        {
+          "name": "big",
+          "id": 115100765,
+          "plan": "g8-dedicated-32-8",
+          "region": "us-sea",
+          "created": "2026-12-28 17:53 UTC",
+          "hours": 10.34,
+          "cost_usd": 4.34,
+          "status": "deleted; API HTTP404 confirmed"
+        }
+      ],
+      "volumes": [
+        {
+          "name": "big data",
+          "id": 20080900,
+          "size_gb": 1024,
+          "region": "us-sea",
+          "hours": 10.34,
+          "cost_usd": 1.45,
+          "status": "deleted; API HTTP404 confirmed"
+        }
+      ],
+      "estimated_total_cost_usd": 5.79,
+      "note": "Estimated from recorded state deletion timestamps at g8-dedicated-32-8 US$0.42/h and 1 TiB volume US$0.14027/h; billing-rounded invoice may differ. Rejected plan probes created no billable instances. All campaign instances and volumes were deleted and verified HTTP 404."
+    },
+    "generated": "2026-12-29T04:18:37Z",
+    "updates": {
+      "agent": {
+        "updates": {
+          "1": {
+            "wall_s": 2.7473,
+            "prepare_s": 0.0425,
+            "nift_s": 0.0813,
+            "search_s": 2.5249,
+            "nift_rss_mib": 18.0,
+            "search_rss_mib": null,
+            "marked": 1,
+            "hashes_before": 1,
+            "restored_hashes": 1,
+            "hash_total": 1,
+            "restore_wall_s": 0.1017,
+            "restore_stages": {
+              "prepare": 0.0029,
+              "nift_build": 0.0088,
+              "search_update": 0.0266
+            },
+            "decision": "targeted",
+            "restore_decision": "targeted",
+            "scope": "complete"
+          },
+          "10": {
+            "wall_s": 5.6353,
+            "prepare_s": 0.0611,
+            "nift_s": 0.1678,
+            "search_s": 5.3371,
+            "nift_rss_mib": 18.25,
+            "search_rss_mib": null,
+            "marked": 10,
+            "hashes_before": 10,
+            "restored_hashes": 10,
+            "hash_total": 10,
+            "restore_wall_s": 0.2534,
+            "restore_stages": {
+              "prepare": 0.0082,
+              "nift_build": 0.0161,
+              "search_update": 0.1602
+            },
+            "decision": "targeted",
+            "restore_decision": "targeted",
+            "scope": "complete"
+          },
+          "100": {
+            "wall_s": 64.2048,
+            "prepare_s": 3.4769,
+            "nift_s": 1.2112,
+            "search_s": 59.42,
+            "nift_rss_mib": 19.617,
+            "search_rss_mib": null,
+            "marked": 100,
+            "hashes_before": 100,
+            "restored_hashes": 98,
+            "hash_total": 100,
+            "restore_wall_s": 0.86,
+            "restore_stages": {
+              "prepare": 0.0466,
+              "nift_build": 0.0454,
+              "search_update": 0.6755
+            },
+            "decision": "targeted",
+            "restore_decision": "targeted",
+            "scope": "complete"
+          },
+          "1000": {
+            "wall_s": 12.0616,
+            "prepare_s": 4.5837,
+            "nift_s": 5.1107,
+            "search_s": 2.2419,
+            "nift_rss_mib": 35.062,
+            "search_rss_mib": null,
+            "marked": 1000,
+            "hashes_before": 1000,
+            "restored_hashes": 981,
+            "hash_total": 1000,
+            "restore_wall_s": 1.9219,
+            "restore_stages": {
+              "prepare": 0.437,
+              "nift_build": 0.3928,
+              "search_update": 0.9637
+            },
+            "decision": "targeted",
+            "restore_decision": "targeted",
+            "scope": "complete"
+          },
+          "10000": {
+            "wall_s": 51.2218,
+            "prepare_s": 17.9032,
+            "nift_s": 22.4276,
+            "search_s": 10.4161,
+            "nift_rss_mib": 192.465,
+            "search_rss_mib": null,
+            "marked": 10000,
+            "hashes_before": 10000,
+            "restored_hashes": 9818,
+            "hash_total": 10000,
+            "restore_wall_s": 12.144,
+            "restore_stages": {
+              "prepare": 3.9516,
+              "nift_build": 4.2675,
+              "search_update": 3.4217
+            },
+            "decision": "targeted",
+            "restore_decision": "targeted",
+            "scope": "complete"
+          }
+        }
+      }
+    },
+    "batch": {
+      "faithful": {
+        "add": {
+          "1": {
+            "wall_s": 36.034,
+            "prepare_s": 0.1438,
+            "tracking_s": 0.05,
+            "nift_s": 35.471,
+            "search_s": 0.0893,
+            "sitemaps_s": 0.2147,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10": {
+            "wall_s": 0.931,
+            "prepare_s": 0.1088,
+            "tracking_s": 0.0171,
+            "nift_s": 0.1123,
+            "search_s": 0.426,
+            "sitemaps_s": 0.2247,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "100": {
+            "wall_s": 2.236,
+            "prepare_s": 0.1603,
+            "tracking_s": 0.0285,
+            "nift_s": 0.1625,
+            "search_s": 1.604,
+            "sitemaps_s": 0.2328,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "1000": {
+            "wall_s": 3.403,
+            "prepare_s": 0.3726,
+            "tracking_s": 0.0847,
+            "nift_s": 0.336,
+            "search_s": 2.264,
+            "sitemaps_s": 0.2665,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10000": {
+            "wall_s": 10.076,
+            "prepare_s": 2.4661,
+            "tracking_s": 0.575,
+            "nift_s": 1.9089,
+            "search_s": 3.9068,
+            "sitemaps_s": 0.7898,
+            "verified": true,
+            "scope": "100k subset"
+          }
+        },
+        "deladded": {
+          "1": {
+            "wall_s": 0.52,
+            "prepare_s": 0.0846,
+            "tracking_s": 0.0439,
+            "nift_s": 0.1058,
+            "search_s": 0.0299,
+            "sitemaps_s": 0.2127,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10": {
+            "wall_s": 0.686,
+            "prepare_s": 0.1085,
+            "tracking_s": 0.0161,
+            "nift_s": 0.115,
+            "search_s": 0.1728,
+            "sitemaps_s": 0.231,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "100": {
+            "wall_s": 1.252,
+            "prepare_s": 0.2419,
+            "tracking_s": 0.034,
+            "nift_s": 0.1143,
+            "search_s": 0.5873,
+            "sitemaps_s": 0.2315,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "1000": {
+            "wall_s": 1.732,
+            "prepare_s": 0.2955,
+            "tracking_s": 0.0505,
+            "nift_s": 0.1726,
+            "search_s": 0.9304,
+            "sitemaps_s": 0.2383,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10000": {
+            "wall_s": 4.591,
+            "prepare_s": 1.4818,
+            "tracking_s": 0.215,
+            "nift_s": 0.463,
+            "search_s": 2.0632,
+            "sitemaps_s": 0.3054,
+            "verified": true,
+            "scope": "100k subset"
+          }
+        }
+      },
+      "agent": {
+        "add": {
+          "1": {
+            "wall_s": 35.57,
+            "prepare_s": 0.1489,
+            "tracking_s": 0.0525,
+            "nift_s": 35.1745,
+            "search_s": 0.0702,
+            "sitemaps_s": 0.057,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10": {
+            "wall_s": 0.595,
+            "prepare_s": 0.1025,
+            "tracking_s": 0.021,
+            "nift_s": 0.0938,
+            "search_s": 0.2692,
+            "sitemaps_s": 0.0665,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "100": {
+            "wall_s": 1.705,
+            "prepare_s": 0.1394,
+            "tracking_s": 0.0374,
+            "nift_s": 0.1303,
+            "search_s": 1.2767,
+            "sitemaps_s": 0.0747,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "1000": {
+            "wall_s": 2.068,
+            "prepare_s": 0.2948,
+            "tracking_s": 0.0823,
+            "nift_s": 0.2346,
+            "search_s": 1.2644,
+            "sitemaps_s": 0.1143,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10000": {
+            "wall_s": 7.318,
+            "prepare_s": 2.0154,
+            "tracking_s": 0.5396,
+            "nift_s": 1.1627,
+            "search_s": 2.5213,
+            "sitemaps_s": 0.6522,
+            "verified": true,
+            "scope": "100k subset"
+          }
+        },
+        "deladded": {
+          "1": {
+            "wall_s": 0.333,
+            "prepare_s": 0.0827,
+            "tracking_s": 0.0242,
+            "nift_s": 0.0906,
+            "search_s": 0.0351,
+            "sitemaps_s": 0.0568,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10": {
+            "wall_s": 0.495,
+            "prepare_s": 0.1086,
+            "tracking_s": 0.0173,
+            "nift_s": 0.0923,
+            "search_s": 0.168,
+            "sitemaps_s": 0.0673,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "100": {
+            "wall_s": 1.06,
+            "prepare_s": 0.248,
+            "tracking_s": 0.0244,
+            "nift_s": 0.0859,
+            "search_s": 0.5857,
+            "sitemaps_s": 0.073,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "1000": {
+            "wall_s": 1.186,
+            "prepare_s": 0.2133,
+            "tracking_s": 0.0446,
+            "nift_s": 0.0882,
+            "search_s": 0.7125,
+            "sitemaps_s": 0.0838,
+            "verified": true,
+            "scope": "100k subset"
+          },
+          "10000": {
+            "wall_s": 3.227,
+            "prepare_s": 0.9693,
+            "tracking_s": 0.1886,
+            "nift_s": 0.1279,
+            "search_s": 1.708,
+            "sitemaps_s": 0.1745,
+            "verified": true,
+            "scope": "100k subset"
+          }
+        }
+      }
+    },
+    "snapshot": {
+      "rows": [
+        [
+          "faithful 100k subset: 100 updates + 10 adds + 5 deletes",
+          "0.409 s / 0.4617 s",
+          "0.3544 s / 115 events",
+          "0.6608 s (prepare 0.1328, tracking_registry 0.0350, nift_build 0.0579, search_update 0.1118, sitemaps 0.2598)",
+          "0.657 s",
+          "PASS 0 problems; routes/search/facets/output hashes/sitemaps restored"
+        ],
+        [
+          "agent 100k subset: 100 updates + 10 adds + 5 deletes",
+          "0.4074 s / 0.4587 s",
+          "0.3565 s / 115 events",
+          "0.5069 s (prepare 0.1303, tracking_registry 0.0267, nift_build 0.0531, search_update 0.0901, sitemaps 0.1034)",
+          "0.4548 s",
+          "PASS 0 problems; routes/search/facets/output hashes/sitemaps restored"
+        ]
+      ],
+      "notes": [
+        "v4.24 snapshot cycles were executed on 100k real-data subsets (both modes), covering 100 updates, 10 additions and 5 withdrawals with full apply and restore and zero problems; the complete-corpus 115- and 1,100-event cycles from v4.23 remain historical evidence and were not rerun on the 32 GiB host."
+      ]
+    },
+    "sitemap_optimisation": {
+      "rows": [
+        {
+          "label": "Full sitemap generation (17.36M URLs)",
+          "old_s": 143.85,
+          "new_s": null,
+          "volume": "17,501,234 URLs / 451 files",
+          "result": "v4.24 stable-hash shard build is implemented; complete refit not rerun because existing sitemap set was preserved"
+        },
+        {
+          "label": "10,000 additions (100k subset)",
+          "old_s": null,
+          "new_s": 0.7898,
+          "volume": "10,000 add events",
+          "result": "Incremental shard update touched only affected base/delta shards; sitemaps complete and verified"
+        },
+        {
+          "label": "10,000 deletions of added records (100k subset)",
+          "old_s": null,
+          "new_s": 0.3054,
+          "volume": "10,000 delete events",
+          "result": "Delta shards rewritten/removed; URL sets verified"
+        }
+      ],
+      "note": "The new build_sitemaps.py assigns base URLs by stable hash and writes additions to per-unit delta shards so incremental add/delete rewrites only affected shards. In v4.23, full-corpus 10,000-record addition spent 90.6 s in sitemap regeneration (about half the pipeline); the new approach cuts sitemap time to sub-second on the 100k subset (0.79 s sitemap stage for 10,000 additions faithful; 0.6522 s agent; 0.31 s / 0.1745 s for deletions). A complete-corpus 10,000-event sitemap timing was not isolated because v4.24 full-corpus batch deletion was not rerun; complete-projects sitemap URL sets remain verified in v4.23 and by the v4.24 full verification."
     }
   }
 }
