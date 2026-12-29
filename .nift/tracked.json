@@ -199,6 +199,11 @@
       "name": "sites/monaco/",
       "title": "Monaco",
       "template": "templates/sites/monaco/template.html"
+    },
+    {
+      "name": "sites/formula-one/",
+      "title": "Operation 1.80 \u2014 Formula One",
+      "template": "templates/sites/formula-one/template.html"
     }
   ]
 }
