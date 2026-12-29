@@ -241,7 +241,7 @@
     "name": "Hugging Face Docs",
     "slug": "huggingface-docs",
     "page": "sites/huggingface-docs/",
-    "description": "Two independent Nift v4.24.0 migrations of five pinned Hugging Face documentation collections: 1,750 pages, 11,510 API symbols, retained doc-builder autodoc extraction, full/incremental/targeted benchmarks, byte-identical incremental parity, verification and production integration.",
+    "description": "Two independent Nift v4.24.0 migrations of five pinned Hugging Face documentation collections: 1,750 pages, 11,510 API symbols with verified anchors, retained doc-builder extraction, fresh controlled 6.6× complete cold-publication comparison (655.9 s upstream vs 99.3/99.6 s Nift), 0.51 s Nift-only render, 0.40 s no-change publication, rendering attribution, VM-strict equivalence, correctness qualifications and recovery.",
     "category": "Migration / Python API documentation / dual-architecture study",
     "status": "Results published",
     "upstream_framework": "doc-builder / SvelteKit / Vite",
