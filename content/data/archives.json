@@ -1,0 +1,24 @@
+{
+  "histories": [
+    {
+      "slug": "f1db",
+      "published": "https://lab.nift.dev/sites/f1db/",
+      "consolidated": "formula-one"
+    },
+    {
+      "slug": "fastf1-docs",
+      "published": "https://lab.nift.dev/sites/fastf1-docs/",
+      "consolidated": "formula-one"
+    },
+    {
+      "slug": "f1-dash",
+      "published": "https://lab.nift.dev/sites/f1-dash/",
+      "consolidated": "formula-one"
+    },
+    {
+      "slug": "monaco",
+      "published": "https://lab.nift.dev/sites/monaco/",
+      "consolidated": "formula-one"
+    }
+  ]
+}

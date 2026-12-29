@@ -35,6 +35,17 @@ def load_and_validate(path: Path = SITES, stats_path: Path = STATS) -> tuple[lis
     slugs = [e["slug"] for e in entries]
     if len(slugs) != len(set(slugs)):
         raise ValueError("duplicate migration slug in inventory")
+    archives_path = ROOT / "content/data/archives.json"
+    if archives_path.exists():
+        archives = json.loads(archives_path.read_text(encoding="utf-8")).get("histories", [])
+        archived_slugs = {a["slug"] for a in archives}
+        overlap = sorted(archived_slugs & set(slugs))
+        if overlap:
+            raise ValueError(f"historical report pages double-counted in inventory: {overlap}")
+        consolidated = {a.get("consolidated") for a in archives if a.get("consolidated")}
+        missing = sorted(consolidated - set(slugs))
+        if missing:
+            raise ValueError(f"consolidated report missing from inventory: {missing}")
     ordered = sorted(entries, key=lambda e: (-e["page_count"], e["slug"]))
     if entries != ordered:
         raise ValueError("migration inventory must be sorted by numeric page_count descending")
