@@ -70,3 +70,6 @@ figcaption{font-size:.76rem;color:var(--muted);margin-top:.45rem}
 footer.foot{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-size:.8rem;color:var(--muted)}
 footer.foot a{color:var(--accent)}
 @media(max-width:780px){.hero-grid,.arch{grid-template-columns:1fr}.section-nav{top:52px}.bar-row{grid-template-columns:120px 1fr 70px}}
+@media(max-width:860px){.mast nav{display:none}.mast .wrap{gap:.5rem .8rem}.mast .back{margin-left:auto}}
+.section-nav{top:55px}
+@media(max-width:860px){.mast nav{display:none}.mast .wrap{gap:.5rem .8rem}.mast .back{margin-left:auto}.section-nav{top:55px}}
