@@ -164,6 +164,11 @@
       "name": "sites/openlibrary/",
       "title": "Open Library migration report",
       "template": "templates/sites/openlibrary/template.html"
+    },
+    {
+      "name": "sites/huggingface-docs/",
+      "title": "Hugging Face documentation migrations with Nift v4.24.0 \u2014 Nift Labs",
+      "template": "templates/sites/huggingface-docs/template.html"
     }
   ]
 }

@@ -222,6 +222,22 @@
     "corpus_label": "2,003 pages"
   },
   {
+    "name": "Hugging Face Docs",
+    "slug": "huggingface-docs",
+    "page": "sites/huggingface-docs/",
+    "description": "Two independent Nift v4.24.0 migrations of five pinned Hugging Face documentation collections: 1,750 pages, 11,510 API symbols, retained doc-builder autodoc extraction, full/incremental/targeted benchmarks, byte-identical incremental parity, verification and production integration.",
+    "category": "Migration / Python API documentation / dual-architecture study",
+    "status": "Results published",
+    "upstream_framework": "doc-builder / SvelteKit / Vite",
+    "page_count": 1750,
+    "corpus_label": "1,750 pages",
+    "upstream_repo": "https://github.com/huggingface/transformers",
+    "upstream_commit": "4c65d3e7283797846c02152f6fcec1d8bc86823c",
+    "experiment_repo": "https://github.com/nift-experiments/huggingface-docs",
+    "agent_repo": "https://github.com/nift-experiments/huggingface-docs-agent",
+    "date": "2026-12-29"
+  },
+  {
     "name": "AI SDK docs",
     "slug": "ai-sdk",
     "page": "sites/ai-sdk/",
