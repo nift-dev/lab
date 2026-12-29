@@ -19,17 +19,17 @@
     "name": "Natural History Museum London",
     "slug": "naturalhistorymuseum",
     "page": "sites/naturalhistorymuseum/",
-    "description": "Two independent Nift v4.22.0 migrations of 7,204,791 Natural History Museum London collection records: template-VM full builds of 21.9 and 27.7 minutes, 74 and 85 ms complete single-record publication, 0.196/0.227 s additions, 6.14/9.94 s deletions, native targeted builds, all four incremental modes, cross-machine portability, full verification and candid production-pilot limits.",
+    "description": "Two independent Nift v4.24.0 migrations of 7,204,791 Natural History Museum London collection records (7,204,807 generated pages), with millisecond targeted builds, sub-second single-record publication, reduced full-build memory consumption, graceful cancellation and resumable recovery, hardware scaling and full-corpus verification.",
     "category": "Migration / scientific collection scale study",
-    "status": "v4.22 complete publication and results published",
+    "status": "v4.24 results published",
     "upstream_framework": "CKAN 2.9.9.3 / MongoDB + Elasticsearch (versioned datastore)",
-    "page_count": 7204791,
-    "corpus_label": "7,204,791 pages",
+    "page_count": 7204807,
+    "corpus_label": "7,204,807 pages",
     "upstream_repo": "https://github.com/NaturalHistoryMuseum/ckanext-nhm",
     "upstream_commit": "151962a41d3895c36e70c2cd2eb87bdf0e1d4482",
     "experiment_repo": "https://github.com/nift-experiments/naturalhistorymuseum",
     "agent_repo": "https://github.com/nift-experiments/naturalhistorymuseum-agent",
-    "date": "2026-12-27"
+    "date": "2026-12-29"
   },
   {
     "name": "Museums Victoria Collections",
