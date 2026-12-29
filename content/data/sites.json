@@ -208,6 +208,22 @@
     "corpus_label": "3,901 pages"
   },
   {
+    "name": "Operation 1.80 — Formula One",
+    "slug": "formula-one",
+    "page": "sites/formula-one/",
+    "description": "Consolidated Operation 1.80 report across four Formula One community projects (Monaco, F1 Dash, F1DB, FastF1) and eight faithful/agent migrations. Round two pushes F1DB to 1.747 s complete cold for 3,090 pages, F1 Dash faithful to 0.856 s with retained React, and Monaco to 1.239 s with axe-zero accessibility; all Nift-only renders are far below the 1.80 s pit-stop target.",
+    "category": "Consolidated research report / four projects",
+    "status": "Round-two results published",
+    "upstream_framework": "Next.js / React / Rust / Sphinx / F1DB JSON",
+    "page_count": 3270,
+    "corpus_label": "3,270 pages",
+    "upstream_repo": "https://github.com/f1db/f1db",
+    "upstream_commit": "1d456ade96225c8b2a104e5c026169a2ffbee0a2",
+    "experiment_repo": "https://github.com/nift-experiments/f1db-catalogue",
+    "agent_repo": "https://github.com/nift-experiments/f1db-catalogue-agent",
+    "date": "2026-12-30"
+  },
+  {
     "name": "F1DB Historical Catalogue",
     "slug": "f1db",
     "page": "sites/f1db/",
@@ -427,21 +443,5 @@
     "agent_repo": "https://github.com/nift-experiments/monaco-agent",
     "date": "2026-12-29",
     "corpus_label": "1 pages"
-  },
-  {
-    "name": "Operation 1.80 — Formula One",
-    "slug": "formula-one",
-    "page": "sites/formula-one/",
-    "description": "Consolidated Operation 1.80 report across four Formula One community projects (Monaco, F1 Dash, F1DB, FastF1) and eight faithful/agent migrations. Round two pushes F1DB to 1.747 s complete cold for 3,090 pages, F1 Dash faithful to 0.856 s with retained React, and Monaco to 1.239 s with axe-zero accessibility; all Nift-only renders are far below the 1.80 s pit-stop target.",
-    "category": "Consolidated research report / four projects",
-    "status": "Round-two results published",
-    "upstream_framework": "Next.js / React / Rust / Sphinx / F1DB JSON",
-    "page_count": 3270,
-    "corpus_label": "3,270 pages",
-    "upstream_repo": "https://github.com/f1db/f1db",
-    "upstream_commit": "1d456ade96225c8b2a104e5c026169a2ffbee0a2",
-    "experiment_repo": "https://github.com/nift-experiments/f1db-catalogue",
-    "agent_repo": "https://github.com/nift-experiments/f1db-catalogue-agent",
-    "date": "2026-12-30"
   }
 ]
