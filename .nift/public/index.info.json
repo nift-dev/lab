@@ -67,7 +67,8 @@
     "public/sites/smithsonian/index.html",
     "public/sites/spacex/index.html",
     "public/sites/tanstack/index.html",
-    "public/sites/temporal/index.html"
+    "public/sites/temporal/index.html",
+    "public/sites/transformers-ci/index.html"
   ],
   "dependency-hashes": {
   },

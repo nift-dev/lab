@@ -1,0 +1,100 @@
+<header class="mast"><div class="wrap"><a class="brand" href="@path('sites/transformers-ci/')"><i aria-hidden="true"></i><span>Nift Labs · Transformers CI</span></a><nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#setup">Setup</a><a href="#benchmarks">Benchmarks</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#evidence">Evidence</a></nav><a class="back" href="@path('sites/')">← All experiments</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">Task-runner experiment · Hugging Face Transformers CI × Nift v4.24.0 · 29 December 2026</p>
+<h1>Transformers CI.<br><em>What a named Nift task does — and does not — solve.</em></h1>
+<p class="lede">A time-boxed independent experiment wrapping real Hugging Face Transformers CI work in Nift v4.24.0 named tasks (<code>nift run &lt;task&gt;</code>). Two parallel experiment repositories — <a href="https://github.com/nift-experiments/transformers-ci">transformers-ci</a> (faithful, direct task outputs) and <a href="https://github.com/nift-experiments/transformers-ci-agent">transformers-ci-agent</a> (JSON-enveloped agent tasks) — exercise the pinned Transformers test fetcher, the repository checker cache and a 24-edit agent sequence on a CPU-only host.</p>
+<div class="stats">
+<div class="stat amber"><span class="num">27 ms</span><span class="lbl">median Nift named-task invocation overhead</span></div>
+<div class="stat"><span class="num">1,219</span><span class="lbl">tests selected for a modelling-code edit, matching direct CI output</span></div>
+<div class="stat coral"><span class="num">0</span><span class="lbl">tests selected for a docs-only edit</span></div>
+<div class="stat"><span class="num">24</span><span class="lbl">agent edits run through Nift tasks in ~10.7 s total</span></div>
+</div>
+<div class="callout"><strong>Headline result.</strong> Nift v4.24.0's named tasks are a clean, low-overhead shell-command dispatcher with recursion protection and argument forwarding. They do <strong>not</strong> provide task-result caching, input/output declarations, task dependency graphs or structured run reports. Every useful cache and dependency calculation in this experiment came from Transformers' own tooling, not from Nift.</div>
+<p class="hero-note">Independent Nift Labs experiment. Not affiliated with, authorised by, sponsored by or endorsed by Hugging Face. Transformers is Apache-2.0; no upstream source is vendored here.</p>
+</div><figure class="plate"><svg viewBox="0 0 620 430" role="img" aria-label="Nift named tasks dispatching to Transformers CI scripts with no built-in result cache or DAG">
+<defs><linearGradient id="tc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset="1" stop-color="#ff8a5b"/></linearGradient></defs>
+<rect width="620" height="430" rx="16" fill="#15120e"/>
+<text x="34" y="44" font-family="ui-monospace,monospace" font-size="11" fill="#a99c87" letter-spacing="1.5">TRANSFORMERS CI · NIFT v4.24.0 NAMED TASKS</text>
+<text x="34" y="84" font-family="Georgia,serif" font-size="32" fill="#f4ead9">Thin dispatch, not a cache.</text>
+<rect x="34" y="128" width="160" height="86" rx="10" fill="#1b1712" stroke="#b6e37f" stroke-width="1.4"/>
+<text x="50" y="154" font-family="ui-monospace,monospace" font-size="10" fill="#b6e37f">NIFT TASK</text>
+<text x="50" y="180" font-family="Georgia,serif" font-size="22" fill="#f4ead9">nift run</text>
+<text x="50" y="198" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">ci:fetch-tests</text>
+<rect x="230" y="128" width="160" height="86" rx="10" fill="#1b1712" stroke="#ff8a5b" stroke-width="1.4"/>
+<text x="246" y="154" font-family="ui-monospace,monospace" font-size="10" fill="#ff8a5b">WRAPPER</text>
+<text x="246" y="180" font-family="Georgia,serif" font-size="20" fill="#f4ead9">ci_task.py</text>
+<text x="246" y="198" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">parses JSON + output</text>
+<rect x="426" y="128" width="160" height="86" rx="10" fill="#1b1712" stroke="#b6e37f" stroke-width="1.4"/>
+<text x="442" y="154" font-family="ui-monospace,monospace" font-size="10" fill="#b6e37f">UPSTREAM CI</text>
+<text x="442" y="180" font-family="Georgia,serif" font-size="17" fill="#f4ead9">tests_fetcher.py</text>
+<text x="442" y="198" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">checkers.py · doc cache</text>
+<path d="M194 171 H230" stroke="url(#tc-g)" stroke-width="2"/><path d="M390 171 H426" stroke="url(#tc-g)" stroke-width="2"/>
+<rect x="34" y="270" width="552" height="92" rx="10" fill="#1b1712" stroke="#3b3024"/>
+<text x="50" y="300" font-family="ui-monospace,monospace" font-size="10" fill="#f5c542">ABSENT FROM NIFT TASKS · v4.24.0</text>
+<text x="50" y="326" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">no input/output declarations · no content-addressed result cache · no DAG/parallel needs</text>
+<text x="50" y="346" font-family="ui-monospace,monospace" font-size="10" fill="#a99c87">no structured JSON run report · cache hits live in Transformers checkers.py</text>
+<text x="34" y="410" font-family="ui-monospace,monospace" font-size="9" fill="#a99c87">FIG. 1 — TASKS ARE A SHELL DISPATCHER; MEASURED OVERHEAD ~27 ms PER RUN</text>
+</svg><figcaption><span>Fig. 1 · Named tasks dispatch to wrappers and upstream CI tools</span><span>Pinned Transformers @ 4c65d3e7</span></figcaption></figure></div></section>
+
+<section class="chapter wrap" id="summary"><p class="eyebrow">01 · Executive summary</p><h2>Useful as a project task entry point; insufficient as a CI task engine.</h2>
+<p class="intro">The experiment asked whether Nift's built-in named-task runner can replace a small slice of Transformers CI orchestration for human and agent workflows without changing Transformers. We tested two task layouts: minimal direct tasks (<code>transformers-ci</code>) and JSON-envelope agent wrappers (<code>transformers-ci-agent</code>). Both ran against a pinned clean worktree of <code>huggingface/transformers@4c65d3e7</code>, using the upstream <code>utils/tests_fetcher.py</code> and <code>utils/checkers.py</code>.</p>
+<div class="grid2">
+<div class="card"><h3>What works</h3><ul><li><code>nift run &lt;task&gt;</code> discovers <code>.nift/config.json</code> from a subdirectory, validates task names/commands, prevents recursive calls through <code>NIFT_TASK_STACK</code>, forwards arguments, and exits with the child status.</li><li>Median invocation overhead was <strong>27.1 ms</strong> on both variants — negligible beside the wrapped CI tools (0.26–0.45 s for doc checks, ~28 s for dependency selection).</li><li>Wrapping upstream CI scripts is enough to expose them as project tasks; both variants selected the exact same test lists as direct invocations.</li></ul></div>
+<div class="card"><h3>What is missing</h3><ul><li>No declared task inputs/outputs, no content-addressed task-result cache, and no skip logic: every <code>nift run</code> launches a fresh shell process.</li><li>No <code>needs</code>/DAG graph, parallel scheduler, or task-level environment/cwd contract; orchestration is left to wrapper scripts.</li><li>No structured JSON task report, duration, artifact or cache metadata; the agent variant had to define its own JSON envelope.</li><li>No changed-files/task-selection integration; dependency selection remains entirely in <code>tests_fetcher.py</code>.</li></ul></div>
+</div>
+</section>
+
+<section class="chapter wrap" id="setup"><p class="eyebrow">02 · Setup and task surface</p><h2>Real CI commands behind a small Nift task table.</h2>
+<p>The experiment repositories contain a tasks-only <code>.nift/config.json</code> and a wrapper adapter. Each task runs from the experiment repo root and targets a disposable sparse worktree of the pinned Transformers commit via environment variables (<code>TRANSFORMERS_REPO</code>, <code>TRANSFORMERS_PYTHON</code>, <code>CI_OUT</code>).</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Nift task</th><th scope="col">Delegates to</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th><code>ci:noop</code></th><td><code>ci_task.py noop</code></td><td>Measure invocation overhead and JSON/exit envelope</td></tr>
+<tr><th><code>ci:fetch-tests</code></th><td><code>utils/tests_fetcher.py --diff_with_last_commit</code></td><td>Dependency-selected test list (<code>### TEST TO RUN ###</code>)</td></tr>
+<tr><th><code>ci:check-doc-toc</code></th><td><code>utils/checkers.py doc_toc</code></td><td>Documentation TOC check with upstream checker disk cache</td></tr>
+<tr><th><code>ci:test-selected</code></th><td><code>pytest</code> on parsed test list</td><td>Task wiring for selected tests (not run in CPU-only docs env; pytest/torch absent)</td></tr>
+<tr><th><code>ci:verify</code></th><td>orchestration stub / combined wrapper</td><td>Shows that composition has to live inside shell/Python, not Nift</td></tr>
+</tbody></table><caption>The agent variant uses the same task commands with a JSON envelope <code>{ok, task, seconds, data}</code> instead of faithful flat JSON. Transformers pinned commit: <code>4c65d3e7283797846c02152f6fcec1d8bc86823c</code>; Nift v4.24.0, SHA-256 <code>43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92</code>.</caption></div>
+<div class="callout warn"><strong>Scope boundary.</strong> This experiment tests CPU-only CI orchestration around test selection and doc checks; it does not run Transformers' GPU/model test matrix. This is a time-boxed task-runner evaluation, not a full CI migration.</div>
+</section>
+
+<section class="chapter wrap" id="benchmarks"><p class="eyebrow">03 · Benchmarks and correctness</p><h2>Fast dispatch, delegated caches, exact selection parity.</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Measurement</th><th scope="col" class="num">Faithful</th><th scope="col" class="num">Agent</th><th scope="col">Interpretation</th></tr></thead><tbody>
+<tr><th>Nift task overhead (median)</th><td class="num">27.15 ms</td><td class="num">27.10 ms</td><td>12 runs of <code>ci:noop</code> through <code>nift run</code></td></tr>
+<tr><th>Doc TOC checker cold</th><td class="num">0.443 s</td><td class="num">0.447 s</td><td>First run; checker cache miss</td></tr>
+<tr><th>Doc TOC checker warm</th><td class="num">0.255 s</td><td class="num">0.255 s</td><td>Same inputs; upstream <code>checkers.py</code> cache hit (Nift does not cache)</td></tr>
+<tr><th>After doc edit</th><td class="num">0.446 s</td><td class="num">0.448 s</td><td>Cache invalidated and checker re-ran</td></tr>
+<tr><th>After reverting doc</th><td class="num">0.445 s</td><td class="num">0.450 s</td><td>Single-entry cache retained only latest; still rerun</td></tr>
+<tr><th>Docs-only edit test selection</th><td class="num">0 tests</td><td class="num">0 tests</td><td>Nift result == direct <code>tests_fetcher.py</code> output (hash match)</td></tr>
+<tr><th>Modelling-code edit test selection</th><td class="num">1,219 tests</td><td class="num">1,219 tests</td><td>Nift result == direct output (hash match); ~28 s per fetch</td></tr>
+<tr><th>24-edit agent sequence total</th><td class="num">10.73 s</td><td class="num">10.74 s</td><td>Median 0.446 / 0.447 s per edit+check through Nift</td></tr>
+</tbody></table><caption>Measured on the campaign Linode G8 (8 dedicated vCPU / 32 GiB, Ubuntu 24.04) with Python 3.12. Results are in <code>results/results.json</code> in each repository; <code>verification/verify_experiment.py</code> passes both.</caption></div>
+<p>The dependency test deliberately contrasted a docs-only edit (0 selected tests) with a modelling-code edit to <code>src/transformers/models/bert/modeling_bert.py</code> (1,219 selected tests). Both variants matched direct upstream invocation byte-for-byte in selected-test content. The 24-edit sequence alternated documentation and source edits against <code>ci:check-doc-toc</code>; every edit succeeded. Because each documentation edit changed checker inputs and the upstream checker cache keeps a single result, each task ran the check (~0.446 s median) rather than serving a task-level cache hit.</p>
+</section>
+
+<section class="chapter wrap" id="findings"><p class="eyebrow">04 · Task-runner findings and requested enhancements</p><h2>Keep Nift tasks as the friendly entry point; add a real task engine underneath.</h2>
+<ul>
+<li><strong>Declared task contracts.</strong> Add <code>inputs</code>, <code>outputs</code>, <code>env</code>, <code>cwd</code>, <code>needs</code>, and cache policy to task definitions so Nift can skip unchanged work and invalidate precisely.</li>
+<li><strong>Content-addressed result cache.</strong> Key task results by command + declared inputs + environment + tool versions, with explicit <code>--no-cache</code> / <code>--force</code> semantics and cache-hit reporting.</li>
+<li><strong>DAG and parallelism.</strong> Execute independent checks/tests concurrently with dependency ordering, cancellation and fail-fast/keep-going policies; today the only recursion guard is <code>NIFT_TASK_STACK</code>.</li>
+<li><strong>Structured run reports.</strong> Emit JSON records (task id, command, cwd, env digest, exit, duration, inputs/outputs, cache status) for agents and CI dashboards instead of scraping stdout.</li>
+<li><strong>Changed-file helpers.</strong> Expose changed paths/commit range as task variables so selection wrappers do not need bespoke glue.</li>
+<li><strong>Long-lived Python workers.</strong> Optional persistent task worker for import-heavy tools (this experiment paid ~28 s per <code>tests_fetcher</code> invocation and ~0.25–0.45 s per checker invocation, separate from Nift's 27 ms dispatch).</li>
+</ul>
+<p>In its current form, Nift named tasks are best treated as a portable project command table. They add little cost and make commands discoverable, but they should not be described as a caching CI task runner.</p>
+</section>
+
+<section class="chapter wrap" id="limits"><p class="eyebrow">05 · Limits</p><h2>What this experiment does not claim.</h2>
+<ul><li>CPU-only host; no GPU model test execution and no pytest run of the 1,219 selected tests because the pinned docs environment lacks pytest/torch. The task <code>ci:test-selected</code> is wired but not exercised against model tests.</li><li>Pinned Transformers commit only; task selection is heuristic and belongs to Transformers CI, not Nift.</li><li>Single clean worktree per variant, one repeat series for dependency selection; cache timings are three/four-run semantics checks, not a statistical throughput study.</li><li>Not a comparison against GitHub Actions, CircleCI, Make, Taskfile or other task runners; no claim that Nift replaces them.</li></ul>
+</section>
+
+<section class="chapter wrap" id="evidence"><p class="eyebrow">06 · Repositories and evidence</p><h2>Reproduce the dispatch overhead and cache boundaries.</h2>
+<p><a class="button" href="https://github.com/nift-experiments/transformers-ci">transformers-ci ↗</a> <a class="button alt" href="https://github.com/nift-experiments/transformers-ci-agent">transformers-ci-agent ↗</a> <a class="button alt" href="https://github.com/huggingface/transformers/tree/4c65d3e7283797846c02152f6fcec1d8bc86823c">Pinned Transformers ↗</a></p>
+<ul>
+<li>Task config: <code>.nift/config.json</code>; adapter: <code>scripts/ci_task.py</code>; benchmark: <code>scripts/benchmark.py</code>; verifier: <code>verification/verify_experiment.py</code>; findings: <code>docs/FINDINGS.md</code>.</li>
+<li>Measured JSON: <code>results/results.json</code> in each repository.</li>
+<li>Experimental design and limitations: README, <code>docs/FINDINGS.md</code>, and this report.</li>
+</ul>
+<p class="fine">Infrastructure reused the campaign's temporary Linode G8 host; no additional instance was created for this time-boxed experiment.</p>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><p>Independent Nift Labs experiment · Nift v4.24.0 · Transformers @ 4c65d3e7</p><p><a href="@path('sites/')">All experiments</a> · <a href="@path('benchmarks/')">Benchmarks</a></p></div></footer>

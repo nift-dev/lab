@@ -331,5 +331,21 @@
     "experiment_repo": "https://github.com/nift-experiments/spacex",
     "agent_repo": "https://github.com/nift-experiments/spacex-agent",
     "corpus_label": "829 pages"
+  },
+  {
+    "name": "Transformers CI task runner",
+    "slug": "transformers-ci",
+    "page": "sites/transformers-ci/",
+    "description": "Time-boxed Nift v4.24.0 named-task experiment around Hugging Face Transformers CI: dispatch overhead (~27 ms), delegated checker cache semantics, exact dependency-selected test list parity (0 docs tests, 1,219 modelling tests) and a 24-edit agent sequence, plus Nift task-runner gaps.",
+    "category": "Task runner / CI workflow study",
+    "status": "Results published",
+    "upstream_framework": "Transformers CI scripts (tests_fetcher.py / checkers.py)",
+    "page_count": 820,
+    "corpus_label": "820 pages",
+    "upstream_repo": "https://github.com/huggingface/transformers",
+    "upstream_commit": "4c65d3e7283797846c02152f6fcec1d8bc86823c",
+    "experiment_repo": "https://github.com/nift-experiments/transformers-ci",
+    "agent_repo": "https://github.com/nift-experiments/transformers-ci-agent",
+    "date": "2026-12-29"
   }
 ]
