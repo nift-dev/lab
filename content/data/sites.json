@@ -208,6 +208,22 @@
     "corpus_label": "3,901 pages"
   },
   {
+    "name": "F1DB Historical Catalogue",
+    "slug": "f1db",
+    "page": "sites/f1db/",
+    "description": "Original historical Formula One catalogue built from the authentic F1DB v2026.23.0 release: 3,090 routes, faithful rich contexts and compact agent records, verified race-weekend incremental publication, targeted builds and exact restoration.",
+    "category": "Data catalogue / original implementation",
+    "status": "Results published",
+    "upstream_framework": "F1DB dataset (no upstream website)",
+    "page_count": 3090,
+    "upstream_repo": "https://github.com/f1db/f1db",
+    "upstream_commit": "1d456ade96225c8b2a104e5c026169a2ffbee0a2",
+    "experiment_repo": "https://github.com/nift-experiments/f1db-catalogue",
+    "agent_repo": "https://github.com/nift-experiments/f1db-catalogue-agent",
+    "date": "2026-12-29",
+    "corpus_label": "3,090 pages"
+  },
+  {
     "name": "Omarchy",
     "slug": "omarchy",
     "page": "sites/omarchy/",
@@ -363,5 +379,53 @@
     "experiment_repo": "https://github.com/nift-experiments/transformers-ci",
     "agent_repo": "https://github.com/nift-experiments/transformers-ci-agent",
     "date": "2026-12-29"
+  },
+  {
+    "name": "FastF1 Docs",
+    "slug": "fastf1-docs",
+    "page": "sites/fastf1-docs/",
+    "description": "Retained Python docstrings and Sphinx autodoc/gallery extraction with Nift publication: 170 routes, 916 anchors and 209 API signatures verified; 0.107 s full render and 0.15 s template edits against a 137 s Sphinx cold build.",
+    "category": "Documentation / API reference",
+    "status": "Results published",
+    "upstream_framework": "Sphinx / pydata-sphinx-theme",
+    "page_count": 170,
+    "upstream_repo": "https://github.com/theOehrly/Fast-F1",
+    "upstream_commit": "07d83bdc2676a75064da77ba6c3f185a9014fcbf",
+    "experiment_repo": "https://github.com/nift-experiments/fastf1-docs",
+    "agent_repo": "https://github.com/nift-experiments/fastf1-docs-agent",
+    "date": "2026-12-29",
+    "corpus_label": "170 pages"
+  },
+  {
+    "name": "F1 Dash",
+    "slug": "f1-dash",
+    "page": "sites/f1-dash/",
+    "description": "Live Formula One timing dashboard migration retaining React 19 components and Rust SSE/API services with Nift publication, plus a zero-dependency agent frontend: 14.43 s Next build vs 6.27 s faithful and 13.7 ms agent publication, fixture-tested live behaviour and accessibility comparison.",
+    "category": "Live application / islands",
+    "status": "Results published",
+    "upstream_framework": "Next.js App Router / Rust Axum",
+    "page_count": 9,
+    "upstream_repo": "https://github.com/slowlydev/f1-dash",
+    "upstream_commit": "7d566ab79e21a2a40da6f8dcd961a397cffe86a3",
+    "experiment_repo": "https://github.com/nift-experiments/f1-dash",
+    "agent_repo": "https://github.com/nift-experiments/f1-dash-agent",
+    "date": "2026-12-29",
+    "corpus_label": "9 pages"
+  },
+  {
+    "name": "Monaco",
+    "slug": "monaco",
+    "page": "sites/monaco/",
+    "description": "Single-route Next.js live timing dashboard with retained React/styled-components and Node WebSocket/SignalR server published by Nift: 7.22 s Next build vs 1.356 s faithful and 13.3 ms agent complete publication, fixture-tested live behaviour and accessibility improvement.",
+    "category": "Live application / single-route",
+    "status": "Results published",
+    "upstream_framework": "Next.js Pages Router",
+    "page_count": 1,
+    "upstream_repo": "https://github.com/tdjsnelling/monaco",
+    "upstream_commit": "cc51ac7d2845499c3e7241e2c85455f5b466e2e9",
+    "experiment_repo": "https://github.com/nift-experiments/monaco",
+    "agent_repo": "https://github.com/nift-experiments/monaco-agent",
+    "date": "2026-12-29",
+    "corpus_label": "1 pages"
   }
 ]
