@@ -19,7 +19,7 @@
     "name": "Smithsonian Open Access",
     "slug": "smithsonian",
     "page": "sites/smithsonian/",
-    "description": "Two independent Nift v4.24.0 migrations of 17,359,996 Smithsonian Open Access metadata records: corrected duplicate-canonical restoration and search units, official-release full builds, 16/32/64/90 GiB global-validation memory series, full-corpus SIGTERM cancellation and maintenance/restoration, targeted builds, sitemap and search-facet fixes, and a candid production opinion.",
+    "description": "Two independent experimental Nift v4.24.0 migrations of 17,359,996 unique Smithsonian Open Access records (17,364,719 raw occurrences; 52 units; metadata only). The faithful publication generates 17,501,234 routes and the agent publication 17,360,055 routes, including non-record pages. Verified on complete projects: 74.4 / 77.8-minute full builds on 8 dedicated vCPUs, 51 ms targeted builds, exact full-corpus update/add/delete/restore with search and sitemap restoration, and recoverable interrupted publication.",
     "category": "Migration / archival-scale collection study",
     "status": "Results published",
     "upstream_framework": "Smithsonian Open Access EDAN metadata repository (S3 bulk JSONL)",
