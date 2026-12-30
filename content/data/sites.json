@@ -3,9 +3,9 @@
     "name": "Open Library",
     "slug": "openlibrary",
     "page": "sites/openlibrary/",
-    "description": "Two independent Nift v4.24.0 projects per migration publishing the verified 115,143,338-record Open Library catalogue. Round 3 verified the complete 115,143,338 record catalogue as a deterministic five-way partitioned faithful deployment (ten partition projects), and certified clean 90 GiB high-memory agent recovery of the 16.43M-page works-and-authors subset with 14.33 GiB peak RSS; monolithic 57M-page projects and block-storage IOPS limits are reported explicitly.",
+    "description": "Two complete Nift v4.24.0 architectures (faithful and agent-optimised) each publishing the verified 115,143,338-record Open Library catalogue as deterministic five-way partitions (ten Nift projects per architecture). Round 4 completed and certified the full agent migration, exhaustive source/route verification, SQLite search identity, full-catalogue search benchmarks, genuine October→November diff, bounded genuine reconciliation, incremental maintenance to 10,000 changes and unified serving with partition failure isolation. Experimental serving only; not a permanent production deployment.",
     "category": "Migration / bibliographic catalogue scale study",
-    "status": "v4.24 Round-3 full catalogue partitioned publication",
+    "status": "v4.24 Round-4 full faithful + agent catalogue, correctness and integrated serving publication",
     "upstream_framework": "Open Library monthly bulk data dumps (works, editions, authors, redirects, deletes)",
     "page_count": 115143338,
     "corpus_label": "115,143,338 pages",
@@ -13,7 +13,7 @@
     "upstream_commit": "86c9a97d1c4536f395ab5462d4e23a0bb8143437",
     "experiment_repo": "https://github.com/nift-experiments/openlibrary",
     "agent_repo": "https://github.com/nift-experiments/openlibrary-agent",
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   {
     "name": "Smithsonian Open Access",
