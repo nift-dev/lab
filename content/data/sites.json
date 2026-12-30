@@ -159,6 +159,22 @@
     "corpus_label": "8,803 pages"
   },
   {
+    "name": "Operation Imagineering",
+    "slug": "disney",
+    "page": "sites/disney/",
+    "description": "Nift v4.24.0 experimental campaign migrating five Disney-related open-source engineering websites: Newton Physics (Sphinx/Python/Warp), Pixar OpenUSD (Sphinx + Doxygen C++ XML), Disney Open Source Program Office (Next.js/React, catalogue licensing withheld), Smithy4s (sbt/mdoc + Docusaurus) and MaterialX (Eleventy + Doxygen + specs). Each has faithful and agent-optimised Nift migrations, complete-pipeline and incremental benchmarks, API symbol verification, negative controls, browser/axe samples, licensing limits and maintenance opinions. 7,500 distinct verified canonical pages counted once per original website.",
+    "category": "Migration / multi-ecosystem engineering campaign",
+    "status": "Consolidated report published; five faithful + five agent-optimised repositories",
+    "upstream_framework": "Sphinx, Doxygen, Next.js/React, sbt/mdoc, Eleventy, CMake",
+    "page_count": 7500,
+    "corpus_label": "7,500 pages",
+    "upstream_repo": null,
+    "upstream_commit": null,
+    "experiment_repo": "https://github.com/nift-experiments/newton-physics",
+    "agent_repo": "https://github.com/nift-experiments/newton-physics-agent",
+    "date": "2026-12-30"
+  },
+  {
     "name": "OpenAI Agents SDK (TypeScript)",
     "slug": "openai-agents-js",
     "page": "sites/openai-agents-js/",

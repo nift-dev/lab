@@ -204,6 +204,11 @@
       "name": "sites/formula-one/",
       "title": "Operation 1.80 \u2014 Formula One",
       "template": "templates/sites/formula-one/template.html"
+    },
+    {
+      "name": "sites/disney/",
+      "title": "Operation Imagineering \u2014 five Disney-ecosystem website migrations | Nift Labs",
+      "template": "templates/sites/disney/template.html"
     }
   ]
 }
