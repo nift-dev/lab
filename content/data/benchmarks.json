@@ -70,5 +70,14 @@
     "description": "Five runtimes traverse, inspect, fingerprint and transform identical project trees. Exact outputs, controlled mutations, warm-state boundaries and separate syscall/allocation diagnostics.",
     "systems": "Nift, Python, Node, Bun, Go",
     "workload": "77 scenarios / 752 supported cells"
+  },
+  {
+    "name": "Nift v4.25 Task Runner",
+    "slug": "task-runner-v425",
+    "page": "benchmarks/task-runner-v425/",
+    "category": "Agentic task runner / caching",
+    "description": "Nift v4.25 competitive dispatch and graph scaling, cross-worktree caching, concurrent agent loops, website-generator isolation and retained paired measurements.",
+    "systems": "Nift, Make, Ninja, Just, Task, Turborepo, Nx, Bazel",
+    "workload": "Dispatch + 100\u201310,000 tasks + agentic workflows"
   }
 ]

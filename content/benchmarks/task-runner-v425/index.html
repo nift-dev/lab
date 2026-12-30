@@ -1,0 +1,93 @@
+<main id="main">
+<div class="hero"><div>
+<p class="eyebrow">Nift v4.25 / release evidence</p>
+<h1>Work becomes<br><em>reusable.</em></h1>
+<p class="lede">Nift v4.25 adds a dependency-aware, cache-aware task runner without compromising the website generator. This report collects the retained paired benchmarks, agentic workflows, isolation audits and qualifications.</p>
+<p class="label">Linux x86_64 / dedicated Linode hosts / paired ABBA measurements</p>
+</div><div class="console"><div class="console-top"><span>V4.25 / TASK RUNNER</span><span class="state">EVIDENCE RETAINED</span></div>
+<div class="lanes"><div class="lane"><span>plan</span><div class="nodes"><span class="node">inputs</span><span class="arrow">→</span><span class="node">fingerprint</span><span class="arrow">→</span><span class="node">cache key</span></div></div><div class="lane"><span>execute</span><div class="nodes"><span class="node">parallel</span><span class="arrow">→</span><span class="node">dedup</span><span class="arrow">→</span><span class="node">verified publish</span></div></div><div class="lane"><span>reuse</span><div class="nodes"><span class="node">up-to-date</span><span class="arrow">→</span><span class="node">cache-hit</span><span class="arrow">→</span><span class="node">restore</span></div></div><div class="lane"><span>protect</span><div class="nodes"><span class="node">website builds</span><span class="arrow">→</span><span class="node">same syscalls</span><span class="arrow">→</span><span class="node">same bytes</span></div></div></div>
+<p>Local content-addressed artifacts, shared worktree caches and website isolation are separate boundaries. <a href="#methodology">Methodology ↓</a></p></div></div>
+<div class="counts"><span><b>300</b> paired blocks (formal suite)</span><span><b>100</b> paired blocks (competitor dispatch)</span><span><b>718 + 95</b> task regression checks</span><span><b>0</b> extra task-cache accesses in website builds</span></div>
+<nav class="jump" aria-label="Report sections"><a href="#competitive">Competitive performance</a><a href="#scaling">Graph scaling</a><a href="#agentic">Agentic workflows</a><a href="#website">Website isolation</a><a href="#methodology">Methodology &amp; evidence</a></nav>
+
+<section class="section" id="competitive">
+<p class="eyebrow">01 / dispatch</p><h2>Competitive performance.</h2>
+<p>Equivalent trivial dispatch command measured in clean paired ABBA blocks. Ratios are Nift/tool means: below 1 means Nift is faster. This is a dispatch-overhead experiment, not an overall product ranking.</p>
+<div class="table-scroll"><table><thead><tr><th>Tool</th><th>Nift mean</th><th>Tool mean</th><th>Nift/tool</th><th>Paired 95% CI half-width</th></tr></thead><tbody>
+<tr><td>Ninja</td><td>7.149 ms</td><td>7.034 ms</td><td>1.016x</td><td>2.48%</td></tr>
+<tr><td>Make</td><td>7.663 ms</td><td>3.622 ms</td><td>2.116x</td><td>0.10%</td></tr>
+<tr><td>Just</td><td>7.577 ms</td><td>3.679 ms</td><td>2.059x</td><td>2.01%</td></tr>
+<tr><td>Task</td><td>7.686 ms</td><td>33.100 ms</td><td>0.232x (4.3x faster)</td><td>1.92%</td></tr>
+<tr><td>Turborepo</td><td>7.826 ms</td><td>229.10 ms</td><td>0.034x (29.2x faster)</td><td>1.43%</td></tr>
+<tr><td>Nx (daemon enabled)</td><td>7.875 ms</td><td>705.79 ms</td><td>0.011x (89.3x faster)</td><td>1.35%</td></tr>
+<tr><td>Bazel</td><td>7.747 ms</td><td>391.11 ms</td><td>0.020x (50.5x faster)</td><td>2.55%</td></tr>
+<tr><td><code>/bin/sh -c 'printf hi'</code></td><td>7.7 ms (reference)</td><td>1.49 ms</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Transparent result:</strong> Make and Just are about 2.1x faster than Nift for a trivial uncached command because Nift parses configuration, validates declarations and plans a graph. Nift is comparable to Ninja and faster than Task, Turborepo, Nx and Bazel on this shared fixture. Make and Ninja are not penalised for lacking Nift’s graph/cache features.</div>
+<p>All tools were measured with the same <code>printf hi</code> work on one temporary dedicated Linode. The full per-run samples and versions (Bun 1.5.0, Just 1.43.0, Task 3.44.1, Turbo 2.5.6, Nx 20.8.2, Bazel 9.4.0) are retained in <code>competitive_runners_evidence.json</code>.</p>
+</section>
+
+<section class="section" id="scaling">
+<p class="eyebrow">02 / graph scaling</p><h2>More tasks, same contract.</h2>
+<p>Each row shows cold execution and unchanged re-run time for the same graph size. Nift is not the fastest engine at large unchanged-graph evaluation: Ninja remains considerably faster. Nift’s advantage is combining caching, scripting, dependency awareness and website generation.</p>
+<div class="table-scroll"><table><thead><tr><th>Scale / workload</th><th>Nift</th><th>Make</th><th>Ninja</th><th>Task</th><th>Nx</th><th>Turbo</th><th>Bazel</th></tr></thead><tbody>
+<tr><td>100 tasks, cold</td><td>0.309 s</td><td>0.124 s</td><td>0.153 s</td><td>0.757 s</td><td>2.422 s</td><td>1.428 s</td><td>2.611 s</td></tr>
+<tr><td>100 tasks, unchanged</td><td>26.8 ms</td><td>32.0 ms</td><td>5.0 ms</td><td>315.6 ms</td><td>1,963 ms</td><td>615.8 ms</td><td>701.5 ms</td></tr>
+<tr><td>1,000 tasks, cold</td><td>3.027 s</td><td>1.245 s</td><td>1.498 s</td><td>6.742 s</td><td>12.368 s</td><td>11.916 s</td><td>not run</td></tr>
+<tr><td>1,000 tasks, unchanged</td><td>114.6 ms</td><td>214.5 ms</td><td>15.9 ms</td><td>2,658 ms</td><td>7,059 ms</td><td>3,825.7 ms</td><td>not run</td></tr>
+<tr><td>10,000 tasks, cold</td><td>37.41 s</td><td>13.16 s</td><td>15.05 s</td><td>71.80 s</td><td>not run</td><td>not run</td><td>not run</td></tr>
+<tr><td>10,000 tasks, unchanged</td><td>1,468 ms</td><td>2,773 ms</td><td>114 ms</td><td>29,761 ms</td><td>not run</td><td>not run</td><td>not run</td></tr>
+</tbody></table></div>
+<p>Every scaled run produced the expected updated output. Nx scaling used daemon-disabled startup so its fixed CLI cost dominates these tiny-task fixtures; scales marked effectively not applicable were not measured rather than being claimed as wins.</p>
+</section>
+
+<section class="section" id="agentic">
+<p class="eyebrow">03 / agentic development</p><h2>Results survive the loop.</h2>
+<p>A bounded Python/C++ workflow and multi-worktree experiments measured the behaviours coding agents repeat: editing, checking, reverting, switching branches, recovering deleted outputs and competing for the same work.</p>
+<div class="table-scroll"><table><thead><tr><th>Scenario</th><th>Measured outcome</th></tr></thead><tbody>
+<tr><td>Python tests repeated unchanged</td><td>63.1 ms cold → 3.2 ms <code>up-to-date</code></td></tr>
+<tr><td>Agent reverts to an earlier revision</td><td>3.6 ms <code>cache-hit</code> (original 58 ms)</td></tr>
+<tr><td>Git branch switch back to base</td><td>3.5 ms <code>cache-hit</code></td></tr>
+<tr><td>Fresh Git worktree, shared cache</td><td>3.3 ms <code>cache-hit</code></td></tr>
+<tr><td>24-unit C++ cold build/link/test</td><td>3.205 s; single-file edit 0.378 s (obj07 + link + test)</td></tr>
+<tr><td>Deleted <code>build/</code> directory</td><td>16.7 ms restored executable; no compiler</td></tr>
+<tr><td>Failed pipeline then fix</td><td>failure 10.9 ms; fixed run executed only <code>badcheck</code> 10.4 ms (link reused)</td></tr>
+<tr><td>Six concurrent agents, identical slow check</td><td>0.525 s wall; 1 execution; 5 <code>cache-hit</code></td></tr>
+<tr><td>Eight concurrent identical processes (dedicated run)</td><td>0.530 s wall; 1 producer; 7 <code>cache-hit</code></td></tr>
+<tr><td>8 MiB artifact A → B → A restore</td><td>32.2 ms restore vs 51.3 ms original execution</td></tr>
+</tbody></table></div>
+<p>Worktrees of one repository share a default namespace when pointed at one shared cache directory; explicit namespaces let trusted separate clones share entries. Cache hits restore independent files into each worktree and failed/cancelled tasks are never cached. Remote/distributed caching and OS-enforced memory limits are not implemented in v4.25.</p>
+</section>
+
+<section class="section" id="website">
+<p class="eyebrow">04 / website generator</p><h2>No burden on ordinary builds.</h2>
+<p>The website generator retains its own fast paths, incremental metadata and output semantics. Paired v4.24/v4.25 runs on 1,000, 10,000 and 100,000-page fixtures produced byte-identical output trees.</p>
+<div class="table-scroll"><table><thead><tr><th>Website workload</th><th>v4.25 / v4.24</th><th>95% CI half-width</th></tr></thead><tbody>
+<tr><td>1,000 pages, incremental no-op</td><td>0.999x</td><td>0.45% paired</td></tr>
+<tr><td>1,000 pages, targeted single page</td><td>1.001x</td><td>0.42% paired</td></tr>
+<tr><td>1,000 pages, full build</td><td>1.006x</td><td>0.97%</td></tr>
+<tr><td>10,000 pages, incremental no-op (120 blocks)</td><td>1.000x</td><td>2.38% paired</td></tr>
+<tr><td>10,000 pages, single edit (60 blocks)</td><td>0.995x</td><td>0.68% paired</td></tr>
+<tr><td>10,000 pages, full build (5 blocks)</td><td>1.001x</td><td>0.16%</td></tr>
+<tr><td>100,000 pages, incremental no-op</td><td>1.014x</td><td>1.77% paired</td></tr>
+<tr><td>100,000 pages, targeted single page</td><td>1.000x</td><td>0.20% paired</td></tr>
+<tr><td>100,000 pages, full build</td><td>1.002x</td><td>2.15%</td></tr>
+<tr><td>100,000 pages, single edit (focused 80 blocks)</td><td>1.024x</td><td>1.38% paired</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Qualification:</strong> the 100k focused single-edit difference was investigated with 80-block unpinned/pinned diagnostics on the 4-core host: wall ratio +1.5% unpinned / +2.3% pinned, median block ratio +0.2%/+1.2%, stable user CPU and slightly higher system CPU. A paired <code>strace -f -c</code> profile showed practically identical filesystem call counts (100,554 vs 100,539 <code>newfstatat</code>, 155 <code>openat</code>, 103 <code>getdents64</code>, 28 <code>read</code>) and identical startup. No metadata scan, config parse or task-cache work is added; the residual is within the 3% release threshold and consistent with host/filesystem scheduling variation rather than an algorithmic regression.</div>
+<p>An ordinary incremental website build also had identical 82-file syscall traces with <strong>zero</strong> <code>.nift/task-cache</code> or <code>.nift/tasks</code> references for both binaries. Website full-build peak RSS was 8,944 KiB vs 9,072 KiB at 1,000 pages and unchanged at 100,000 pages (74,080 vs 73,976 KiB).</p>
+</section>
+
+<section class="section" id="methodology">
+<p class="eyebrow">05 / method</p><h2>What was measured, and how.</h2>
+<ul>
+<li><strong>Candidate:</strong> Nift v4.25.0 Linux x86_64 SHA-256 <code>505eecf1697c871bc2f7dfc207fabbcd9c76e5c7b283a263102895baaf0f4ba9</code>; baseline v4.24.0 <code>1de2f2bc439097b1225755c16b4ab56e3e69d899f85b583542d1833f05ad35c9</code>.</li>
+<li><strong>Hosts:</strong> temporary dedicated Linodes, deleted after collection; 2-vCPU/4-GiB <code>g6-dedicated-2</code> for the formal 300-block suite and 100k run, 4-vCPU/8-GiB <code>g6-dedicated-4</code> for the final 10k precision and 100k cause diagnostics. Absolute milliseconds differ across hosts; only within-run paired ratios support conclusions.</li>
+<li><strong>Statistics:</strong> paired interleaved ABBA blocks; 95% CI = mean ± 1.96·sd/√n; paired ratios use per-block ratios. Every final reported category has a CI half-width ≤3%. Website full builds use fresh copies and filesystem synchronisation outside timing; RSS via <code>/usr/bin/time -f %M</code>.</li>
+<li><strong>Scope:</strong> synthetic dispatch/scaling and generated website fixtures are controlled benchmarks, not full CI migrations. The bounded agentic workflow is a self-contained Python/C++ demonstration, not a Hugging Face Transformers migration. The competitor suite uses separate fixtures/instrumentation from the 300-block suite.</li>
+<li><strong>Reproduction and raw data:</strong> all commands, JSON samples, build hashes and CI run links are in the Nift repository <code>docs/evidence/release-4.25.0/</code>; scripts live in <code>benchmarks/</code>. The candidate and baseline binaries are reproducible from documented clean builds/tags.</li>
+</ul>
+<p>Certification evidence includes clean Linux x86_64 and i386 builds, 718 POSIX task checks, 95 portable cross-platform checks, the full Runtime 2.0 value suite, and native Linux/macOS/Windows plus FreeBSD CI. See <code>certification.md</code>, <code>benchmark.md</code> and <code>release-candidate-verification.md</code> in the repository evidence directory.</p>
+<div class="related"><a href="@path('benchmarks/')">All Nift Labs benchmarks ↗</a><a href="@path('sites/')">Website experiments ↗</a></div>
+</section>
+</main>
