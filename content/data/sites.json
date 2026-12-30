@@ -130,7 +130,7 @@
     "name": "CERN scientific publication infrastructure",
     "slug": "cern",
     "page": "sites/cern/",
-    "description": "Operation Hadron Banana Round 2: faithful and agent-optimised Nift migrations of ROOT Reference (base + expanded coverage), ROOT main website, CMS Open Data Guide and CERN Open Data metadata catalogue, with temporary-Linode benchmark samples, batch maintenance tests, search/serving, browser audits, verification and honest limitations.",
+    "description": "Operation Hadron Banana Round 3 “Precision at Scale”: exact CERN Open Data incremental reconciliation, hybrid publication, expanded ROOT Reference zero-issue verification, ROOT web parity classification, FTS5/exact search architecture, responsive report repairs and raw Linode evidence with honest targets.",
     "category": "Migration / scientific publication infrastructure",
     "status": "Results published",
     "upstream_framework": "Doxygen · Jekyll · MkDocs · Invenio metadata",
