@@ -127,6 +127,20 @@
     "corpus_label": "62,860 pages"
   },
   {
+    "name": "CERN scientific publication infrastructure",
+    "slug": "cern",
+    "page": "sites/cern/",
+    "description": "Operation Hadron Banana: faithful and agent-optimised Nift migrations of ROOT Reference (core subset), ROOT main website, CMS Open Data Guide and CERN Open Data metadata catalogue, with exhaustive verification, negative controls, incremental maintenance, search/serving and honest benchmark limits.",
+    "category": "Migration / scientific publication infrastructure",
+    "status": "Results published",
+    "upstream_framework": "Doxygen · Jekyll · MkDocs · Invenio metadata",
+    "page_count": 34229,
+    "corpus_label": "34,229 pages",
+    "upstream_repo": "https://github.com/root-project/root",
+    "experiment_repo": "https://github.com/nift-experiments/cern-root-reference",
+    "date": "2026-12-31"
+  },
+  {
     "name": "TanStack.com",
     "slug": "tanstack",
     "page": "sites/tanstack/",

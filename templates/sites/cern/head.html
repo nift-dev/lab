@@ -1,0 +1,46 @@
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Hadron Banana — Accelerating CERN's scientific publication infrastructure</title>
+<meta name="description" content="Unofficial Nift Labs engineering campaign: experimental Nift migrations of ROOT Reference, ROOT web, CMS Open Data Guide and CERN Open Data metadata, with verification, benchmarks and honest limitations.">
+<meta name="theme-color" content="#071426">
+<style>
+:root{--bg:#071426;--bg2:#0b1d33;--panel:#0d223d;--line:#21456d;--fg:#e8f2ff;--muted:#9eb6d4;--cyan:#62e6ff;--mag:#ff62c4;--violet:#a98bff;--green:#74f0a7;--amber:#ffd166;--red:#ff7b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 75% -10%,#17345c 0,transparent 60%),linear-gradient(180deg,#071426,#06101f 70%,#040b14);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:auto;padding:0 1.2rem}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:99}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,20,38,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;padding:.65rem 1.2rem;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em;color:#fff;text-decoration:none}
+.brand span{color:var(--cyan)}
+nav.top-nav{margin-left:auto;display:flex;gap:.8rem;flex-wrap:wrap;font-size:.86rem}
+nav.top-nav a{color:var(--muted);text-decoration:none}nav.top-nav a:hover{color:#fff}
+header.hero{padding:3.2rem 0 2.2rem;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:2rem;align-items:center}
+.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.4rem 0 1rem;background:linear-gradient(90deg,#fff,#9ef1ff 45%,#ff9ae0);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;margin:0 0 .8rem}h3{font-size:1.15rem;margin:1.4rem 0 .5rem}
+p.lede{font-size:1.08rem;color:#c9dcf3;max-width:62rem}.hero-note{font-size:.84rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1.4rem}
+.stat{border:1px solid var(--line);border-radius:12px;padding:.8rem;background:linear-gradient(160deg,rgba(20,48,84,.9),rgba(10,25,46,.9))}
+.stat b{display:block;font-size:1.65rem;color:var(--cyan)}.stat span{font-size:.79rem;color:var(--muted)}
+main{padding:1.5rem 0 4rem}.report{display:grid;grid-template-columns:230px minmax(0,1fr);gap:2rem}
+.side{position:sticky;top:5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto;border:1px solid var(--line);border-radius:12px;padding:1rem;background:rgba(10,25,46,.65)}
+.side strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.5rem}
+.side ol{list-style:none;padding:0;margin:0;counter-reset:s}.side li{counter-increment:s;margin:.16rem 0}.side li a{display:block;text-decoration:none;color:var(--muted);font-size:.84rem;padding:.16rem .3rem;border-radius:4px}.side li a:hover{color:#fff;background:rgba(98,230,255,.08)}.side li a::before{content:counter(s) ". ";color:var(--violet)}
+section.card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(13,34,61,.82),rgba(8,21,39,.82));padding:1.25rem 1.35rem;margin:0 0 1rem;scroll-margin-top:5rem}
+section.card h2{color:#fff}section.card h3{color:var(--cyan)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.1rem .5rem;font-size:.75rem;color:var(--muted);margin:.1rem .2rem .1rem 0}.tag.ok{border-color:#1f7d55;color:var(--green)}.tag.warn{border-color:#8c6a1f;color:var(--amber)}.tag.no{border-color:#8c2f4a;color:#ff9b9b}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem;display:block;overflow:auto}th,td{border:1px solid var(--line);padding:.45rem .55rem;text-align:left;vertical-align:top}th{background:rgba(23,52,92,.75);color:#d9ecff}tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{overflow:auto;background:#04101d;border:1px solid var(--line);border-radius:8px;padding:.85rem;font-size:.84rem;color:#c9efff}code{color:#b7edff}
+.callout{border-left:4px solid var(--cyan);background:rgba(98,230,255,.07);padding:.7rem .9rem;border-radius:0 8px 8px 0;margin:1rem 0}.callout.warn{border-color:var(--amber);background:rgba(255,209,102,.07)}.callout.green{border-color:var(--green);background:rgba(116,240,167,.06)}
+ul.checks{list-style:none;padding:0;columns:2;column-gap:2rem}ul.checks li{break-inside:avoid;margin:.25rem 0}ul.checks li::before{content:"✓ ";color:var(--green);font-weight:700}
+.chart{border:1px solid var(--line);border-radius:12px;background:#07182b;padding:1rem;margin:1rem 0;overflow:auto}.chart svg{display:block;width:100%;height:auto;min-width:520px}.chart figcaption{font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.panel{border:1px solid var(--line);border-radius:10px;padding:.9rem;background:rgba(7,24,43,.6)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.86rem}
+.svg-hero{width:100%;height:auto;filter:drop-shadow(0 0 22px rgba(98,230,255,.18))}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.report{grid-template-columns:1fr}.side{position:relative;top:0;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}ul.checks{columns:1}.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
