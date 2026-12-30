@@ -35,7 +35,7 @@ a{color:var(--accent2);text-decoration-thickness:1px;text-underline-offset:3px}a
 .stat .num{font-family:Georgia,serif;font-size:1.8rem;line-height:1.1;color:var(--accent2);display:block}
 .stat .lbl{font-size:.78rem;color:var(--muted);display:block;margin-top:.25rem}
 .stat.orange .num{color:var(--accent)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;margin:1rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;margin:1rem 0}.grid2>*{min-width:0}.card,.box{overflow-wrap:anywhere}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem}
 .card h3{margin:.1rem 0 .4rem}
 .table-scroll{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:.55rem}
@@ -69,3 +69,5 @@ footer.report-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:
 @media(max-width:850px){.hero-grid,.arch{grid-template-columns:1fr}.mast nav{display:none}.section-nav{top:54px}.hero{padding-top:2rem}}
 @media(max-width:520px){.wrap{padding:0 .85rem}.stat .num{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.chart-grid{grid-template-columns:1fr}.hero-art{max-width:100%}}
