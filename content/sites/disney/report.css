@@ -31,7 +31,7 @@ main.report{min-width:0}
 .hero h1{font-size:clamp(2.4rem,5.2vw,4.3rem)}
 .hero h2{font-size:clamp(1.1rem,2vw,1.45rem)}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-.architecture-section{padding:0 0 2.2rem;border-bottom:1px solid var(--line)}
+.architecture-section{padding-block:2.25rem;border-bottom:1px solid var(--line)}
 .architecture-section .wrap{max-width:1180px}
 .architecture{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem 1.4rem}
 .architecture h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .35rem;border:0;padding:0;color:var(--ink)}
@@ -67,6 +67,7 @@ main.report{min-width:0}
  .hero-art{max-width:100%}
  .chart-grid{grid-template-columns:1fr}
 }
+@media(max-width:768px){.architecture-section{padding-block:1.25rem}}
 @media(max-width:640px){
  .stats{grid-template-columns:1fr 1fr}
  .architecture{padding:.9rem}
