@@ -10,46 +10,96 @@
 </div>
 <aside class="hero-art">
 <figure class="arch-diagram">
-<svg viewBox="0 0 400 380" role="img" aria-label="Architecture of the Open Library experiment: one source corpus of 115,143,338 canonical records is split into five deterministic partitions P0 to P4. Each partition builds a works-and-authors project and an editions project, giving 10 independent Nift projects per architecture. Two complete implementations, faithful in Round 3 and agent-optimised in Round 4, are built from the same source corpus. Both feed one unified catalogue router offering static HTML, federated search, redirects and sitemaps.">
+<svg class="arch-desktop" viewBox="0 0 560 620" role="img" aria-label="Architecture of the Open Library experiment. One pinned source corpus of 115,143,338 canonical records is split deterministically into five partitions, P0 to P4. Each partition builds two projects: works and authors, and editions. Five partitions times two projects equals ten independent Nift projects per architecture. Faithful, Round 3, and agent-optimised, Round 4, are alternative complete implementations of the same source corpus and each has ten Nift projects. Both feed one unified catalogue router providing static HTML, federated search, redirects and sitemaps.">
 <title>Open Library experiment architecture</title>
-<desc>One source corpus of 115,143,338 canonical records, split into five deterministic partitions P0 to P4. Each partition has a works-and-authors project and an editions project: 10 independent Nift projects per architecture. Two complete implementations, faithful (Round 3) and agent-optimised (Round 4), use the same source corpus. Both feed a unified catalogue router: static HTML, federated search, redirects and sitemaps.</desc>
-<rect x="0" y="0" width="400" height="380" rx="12" fill="#17140f" stroke="#3b3428"/>
-<text x="200" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="17.5" font-weight="700" fill="#efe6d2">115,143,338 canonical records</text>
-<text x="200" y="47" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#a99d86">pinned 2026-11-30 snapshot · one source corpus</text>
-<path d="M200 55v20" stroke="#a8b883" stroke-width="1.6"/><path d="M196 75h8l-4 6z" fill="#a8b883"/>
-<text x="200" y="86" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#a8b883">Five deterministic partitions · hash(family/id) mod 5</text>
-<g font-family="ui-monospace,monospace">
-<rect x="14" y="94" width="66" height="42" rx="5" fill="#201c15" stroke="#3b3428"/><text x="47" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#d9a13d">P0</text>
-<rect x="89" y="94" width="66" height="42" rx="5" fill="#201c15" stroke="#3b3428"/><text x="122" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#d9a13d">P1</text>
-<rect x="164" y="94" width="66" height="42" rx="5" fill="#201c15" stroke="#3b3428"/><text x="197" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#d9a13d">P2</text>
-<rect x="239" y="94" width="66" height="42" rx="5" fill="#201c15" stroke="#3b3428"/><text x="272" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#d9a13d">P3</text>
-<rect x="314" y="94" width="66" height="42" rx="5" fill="#201c15" stroke="#3b3428"/><text x="347" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#d9a13d">P4</text>
+<desc>One pinned source corpus of 115,143,338 canonical records is split into five deterministic partitions P0 to P4. Each partition builds two projects: works and authors, and editions. Five partitions times two projects equals ten independent Nift projects per architecture. Faithful Round 3 and agent-optimised Round 4 are alternative complete implementations of the same source corpus. Both feed a unified catalogue router: static HTML, federated search, redirects and sitemaps.</desc>
+<rect x="80" y="22" width="400" height="74" rx="10" fill="#221d16" stroke="#e2af4b" stroke-width="1.3"/>
+<text x="280" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#f3ead7">115,143,338 canonical records</text>
+<text x="280" y="79" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14.5" fill="#c2b7a0">one pinned 2026-11-30 source corpus</text>
+<path d="M280 100v26" stroke="#b7c995" stroke-width="2"/><path d="M275 126h10l-5 7z" fill="#b7c995"/>
+<text x="280" y="155" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#e2af4b">Five deterministic partitions</text>
+<text x="280" y="175" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13.5" fill="#c2b7a0">hash(family/id) mod 5</text>
+<path d="M280 187v22" stroke="#b7c995" stroke-width="2"/><path d="M275 209h10l-5 7z" fill="#b7c995"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle">
+<rect x="9" y="220" width="102" height="104" rx="9" fill="#201c15" stroke="#6b5b42"/>
+<text x="60" y="251" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700" fill="#e2af4b">P0</text>
+<line x1="25" y1="263" x2="95" y2="263" stroke="#3b3428"/>
+<text x="60" y="284" font-size="12.5" fill="#f3ead7">Works &amp; authors</text>
+<text x="60" y="304" font-size="12.5" fill="#b7c995">Editions</text>
+<rect x="119" y="220" width="102" height="104" rx="9" fill="#201c15" stroke="#6b5b42"/>
+<text x="170" y="251" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700" fill="#e2af4b">P1</text>
+<line x1="135" y1="263" x2="205" y2="263" stroke="#3b3428"/>
+<text x="170" y="284" font-size="12.5" fill="#f3ead7">Works &amp; authors</text>
+<text x="170" y="304" font-size="12.5" fill="#b7c995">Editions</text>
+<rect x="229" y="220" width="102" height="104" rx="9" fill="#201c15" stroke="#6b5b42"/>
+<text x="280" y="251" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700" fill="#e2af4b">P2</text>
+<line x1="245" y1="263" x2="315" y2="263" stroke="#3b3428"/>
+<text x="280" y="284" font-size="12.5" fill="#f3ead7">Works &amp; authors</text>
+<text x="280" y="304" font-size="12.5" fill="#b7c995">Editions</text>
+<rect x="339" y="220" width="102" height="104" rx="9" fill="#201c15" stroke="#6b5b42"/>
+<text x="390" y="251" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700" fill="#e2af4b">P3</text>
+<line x1="355" y1="263" x2="425" y2="263" stroke="#3b3428"/>
+<text x="390" y="284" font-size="12.5" fill="#f3ead7">Works &amp; authors</text>
+<text x="390" y="304" font-size="12.5" fill="#b7c995">Editions</text>
+<rect x="449" y="220" width="102" height="104" rx="9" fill="#201c15" stroke="#6b5b42"/>
+<text x="500" y="251" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700" fill="#e2af4b">P4</text>
+<line x1="465" y1="263" x2="535" y2="263" stroke="#3b3428"/>
+<text x="500" y="284" font-size="12.5" fill="#f3ead7">Works &amp; authors</text>
+<text x="500" y="304" font-size="12.5" fill="#b7c995">Editions</text>
 </g>
-<text x="200" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#efe6d2">Each partition: works + authors project and editions project</text>
-<path d="M200 162v18" stroke="#a8b883" stroke-width="1.6"/><path d="M196 180h8l-4 6z" fill="#a8b883"/>
-<rect x="30" y="190" width="340" height="44" rx="6" fill="#201c15" stroke="#a8b883"/>
-<text x="200" y="209" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#a8b883">10 independent Nift projects per architecture</text>
-<text x="200" y="224" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#a99d86">5 partitions × (works + authors + editions)</text>
-<path d="M200 234v18" stroke="#a8b883" stroke-width="1.6"/><path d="M196 252h8l-4 6z" fill="#a8b883"/>
-<text x="200" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#efe6d2">Two complete implementations — same source corpus</text>
-<rect x="20" y="276" width="168" height="40" rx="6" fill="#201c15" stroke="#d9a13d"/>
-<text x="104" y="293" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#d9a13d">Faithful · Round 3</text>
-<text x="104" y="307" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#a99d86">10 Nift projects</text>
-<rect x="212" y="276" width="168" height="40" rx="6" fill="#201c15" stroke="#a8b883"/>
-<text x="296" y="293" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#a8b883">Agent-optimised · Round 4</text>
-<text x="296" y="307" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#a99d86">10 Nift projects</text>
-<path d="M104 316v6h192v-6M200 322v10" fill="none" stroke="#5a4b35" stroke-width="1.4"/><path d="M196 330h8l-4 6z" fill="#d9a13d"/>
-<rect x="30" y="336" width="340" height="36" rx="6" fill="#201c15" stroke="#d9a13d"/>
-<text x="200" y="351" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#efe6d2">Unified catalogue router</text>
-<text x="200" y="365" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#a99d86">Static HTML · federated search · redirects · sitemaps</text>
+<text x="280" y="354" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17.5" font-weight="700" fill="#b7c995">5 partitions × 2 projects = 10 Nift projects per architecture</text>
+<path d="M280 368v22" stroke="#b7c995" stroke-width="2"/><path d="M275 390h10l-5 7z" fill="#b7c995"/>
+<text x="280" y="421" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14.5" fill="#f3ead7">Two complete implementations — alternative builds of the same source corpus</text>
+<rect x="40" y="436" width="230" height="84" rx="10" fill="#201c15" stroke="#e2af4b" stroke-width="1.3"/>
+<text x="155" y="470" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17.5" font-weight="700" fill="#e2af4b">Faithful</text>
+<text x="155" y="494" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13.5" fill="#c2b7a0">Round 3 · 10 Nift projects</text>
+<rect x="290" y="436" width="230" height="84" rx="10" fill="#201c15" stroke="#b7c995" stroke-width="1.3"/>
+<text x="405" y="470" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17.5" font-weight="700" fill="#b7c995">Agent-optimised</text>
+<text x="405" y="494" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13.5" fill="#c2b7a0">Round 4 · 10 Nift projects</text>
+<path d="M155 520v10h250v-10M280 530v12" fill="none" stroke="#8f7c5e" stroke-width="1.8"/><path d="M274 542h12l-6 8z" fill="#e2af4b"/>
+<rect x="70" y="552" width="420" height="56" rx="10" fill="#201c15" stroke="#e2af4b" stroke-width="1.3"/>
+<text x="280" y="580" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#f3ead7">Unified catalogue router</text>
+<text x="280" y="600" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" fill="#c2b7a0">Static HTML · federated search · redirects · sitemaps</text>
 </svg>
-<figcaption>Architecture overview: one corpus, five partitions, ten projects per architecture.</figcaption>
+<svg class="arch-mobile" viewBox="0 0 320 756" role="img" aria-label="Architecture of the Open Library experiment. One pinned source corpus of 115,143,338 canonical records is split into five deterministic partitions, P0 to P4. Each partition builds two projects: works and authors, and editions. Five partitions times two projects equals ten Nift projects per architecture. Faithful Round 3 and agent-optimised Round 4 are alternative complete implementations of the same source corpus. Both feed a unified catalogue router providing static HTML, federated search, redirects and sitemaps.">
+<title>Open Library experiment architecture</title>
+<desc>One pinned source corpus of 115,143,338 canonical records is split into five deterministic partitions P0 to P4. Each partition builds two projects: works and authors, and editions. Five partitions times two projects equals ten Nift projects per architecture. Faithful Round 3 and agent-optimised Round 4 are alternative complete implementations of the same source corpus. Both feed a unified catalogue router: static HTML, federated search, redirects and sitemaps.</desc>
+<rect x="10" y="14" width="300" height="68" rx="10" fill="#221d16" stroke="#e2af4b" stroke-width="1.2"/>
+<text x="160" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#f3ead7">115,143,338 canonical records</text>
+<text x="160" y="63" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" fill="#c2b7a0">one pinned 2026-11-30 source corpus</text>
+<path d="M160 86v18" stroke="#b7c995" stroke-width="1.8"/><path d="M155 104h10l-5 6z" fill="#b7c995"/>
+<text x="160" y="134" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#e2af4b">Five deterministic partitions</text>
+<text x="160" y="154" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" fill="#c2b7a0">hash(family/id) mod 5</text>
+<path d="M160 165v17" stroke="#b7c995" stroke-width="1.8"/><path d="M155 182h10l-5 6z" fill="#b7c995"/>
+<g font-family="system-ui,sans-serif">
+<rect x="10" y="192" width="300" height="48" rx="8" fill="#201c15" stroke="#6b5b42"/><text x="30" y="222" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700" fill="#e2af4b">P0</text><text x="68" y="222" font-size="13" fill="#f3ead7">Works &amp; authors ·</text><text x="205" y="222" font-size="13" fill="#b7c995">Editions</text>
+<rect x="10" y="250" width="300" height="48" rx="8" fill="#201c15" stroke="#6b5b42"/><text x="30" y="280" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700" fill="#e2af4b">P1</text><text x="68" y="280" font-size="13" fill="#f3ead7">Works &amp; authors ·</text><text x="205" y="280" font-size="13" fill="#b7c995">Editions</text>
+<rect x="10" y="308" width="300" height="48" rx="8" fill="#201c15" stroke="#6b5b42"/><text x="30" y="338" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700" fill="#e2af4b">P2</text><text x="68" y="338" font-size="13" fill="#f3ead7">Works &amp; authors ·</text><text x="205" y="338" font-size="13" fill="#b7c995">Editions</text>
+<rect x="10" y="366" width="300" height="48" rx="8" fill="#201c15" stroke="#6b5b42"/><text x="30" y="396" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700" fill="#e2af4b">P3</text><text x="68" y="396" font-size="13" fill="#f3ead7">Works &amp; authors ·</text><text x="205" y="396" font-size="13" fill="#b7c995">Editions</text>
+<rect x="10" y="424" width="300" height="48" rx="8" fill="#201c15" stroke="#6b5b42"/><text x="30" y="454" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700" fill="#e2af4b">P4</text><text x="68" y="454" font-size="13" fill="#f3ead7">Works &amp; authors ·</text><text x="205" y="454" font-size="13" fill="#b7c995">Editions</text>
+</g>
+<text x="160" y="502" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#b7c995">5 partitions × 2 projects</text>
+<text x="160" y="523" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#b7c995">= 10 Nift projects per architecture</text>
+<path d="M160 535v17" stroke="#b7c995" stroke-width="1.8"/><path d="M155 552h10l-5 6z" fill="#b7c995"/>
+<text x="160" y="582" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#f3ead7">Two complete implementations</text>
+<text x="160" y="601" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" fill="#c2b7a0">same source corpus · alternative builds</text>
+<rect x="10" y="616" width="142" height="58" rx="9" fill="#201c15" stroke="#e2af4b" stroke-width="1.2"/>
+<text x="81" y="640" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.8" font-weight="700" fill="#e2af4b">Faithful</text>
+<text x="81" y="660" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#c2b7a0">Round 3 · 10 projects</text>
+<rect x="168" y="616" width="142" height="58" rx="9" fill="#201c15" stroke="#b7c995" stroke-width="1.2"/>
+<text x="239" y="640" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.8" font-weight="700" fill="#b7c995">Agent-optimised</text>
+<text x="239" y="660" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#c2b7a0">Round 4 · 10 projects</text>
+<path d="M81 674v8h158v-8M160 682v10" fill="none" stroke="#8f7c5e" stroke-width="1.6"/><path d="M154 692h12l-6 7z" fill="#e2af4b"/>
+<rect x="10" y="702" width="300" height="48" rx="9" fill="#201c15" stroke="#e2af4b" stroke-width="1.2"/>
+<text x="160" y="723" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#f3ead7">Unified catalogue router</text>
+<text x="160" y="740" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#c2b7a0">Static HTML · search · redirects · sitemaps</text>
+</svg>
 </figure>
 </aside>
 </div>
 <div class="stats">
 <div class="stat orange"><span class="num">115,143,338</span><span class="lbl">verified canonical records built in both architectures (5-way partitioned)</span></div>
-<div class="stat"><span class="num">115,143,378</span><span class="lbl">Nift pages built in Round 4 (records + 40 base/static pages)</span></div>
+<div class="stat"><span class="num">52–128 ms</span><span class="lbl">native targeted single-page builds on full catalogue partitions</span></div>
 <div class="stat"><span class="num">4 h 02 m</span><span class="lbl">parallel wall time for the five-partition Round 4 pipeline</span></div>
 <div class="stat"><span class="num">30.8 GiB</span><span class="lbl">peak preparation RSS per host (90 GiB hosts; Nift peak ~10.1 GiB)</span></div>
 </div>
@@ -291,7 +341,7 @@
 </div>
 </section><section class="chapter wrap" id="evidence"><p class="eyebrow">18 · Reproducible evidence and repositories</p><h2>Everything needed to inspect or rerun the experiment.</h2>
 <div class="grid2">
-<div class="card"><h3>Repositories and publication</h3><ul><li><a href="https://github.com/nift-experiments/openlibrary">nift-experiments/openlibrary</a> — faithful migration, shared tools, docs and evidence</li><li><a href="https://github.com/nift-experiments/openlibrary-agent">nift-experiments/openlibrary-agent</a> — agent-optimised migration, shared tools, docs and evidence</li><li>Report: <span>https://lab.nift.dev/sites/openlibrary/</span></li></ul><p class="note">Migration repository revisions: <code>openlibrary-agent</code> main <code>08761db74b11fd5ff28fd5a92515db2d48414649</code> (initial Round-4 evidence commit <code>dbf8cf1d779aa47acf7fa1719038b6e6d2b408da</code>); <code>openlibrary</code> main <code>03524cd6f5353db5dd4184d8f0aace3078e6cb94</code> (initial Round-4 evidence commit <code>e136b354e7e2df50b61372d250574f009abc5e3d</code>). Publication receipt for the first Round-4 publication is recorded in both HANDOVER files; final editorial audit commit hashes are recorded in the campaign publication receipt.</p><p class="note">Snapshots, generated contexts, output trees, search databases and Nift caches are excluded from Git; acquisition manifests/checksums, compact benchmark/verification JSON, operational scripts and selected monitoring logs are retained. Experiment code is AGPL-3.0-or-later.</p></div>
+<div class="card"><h3>Repositories and publication</h3><ul><li><a href="https://github.com/nift-experiments/openlibrary">nift-experiments/openlibrary</a> — faithful migration, shared tools, docs and evidence</li><li><a href="https://github.com/nift-experiments/openlibrary-agent">nift-experiments/openlibrary-agent</a> — agent-optimised migration, shared tools, docs and evidence</li><li>Report: <span>https://lab.nift.dev/sites/openlibrary/</span></li></ul><p class="note">Migration repository revisions: <code>openlibrary-agent</code> main <code>068bc87ae80bd9a699d46d940d5c7014f667f58e</code> (initial Round-4 evidence commit <code>dbf8cf1d779aa47acf7fa1719038b6e6d2b408da</code>); <code>openlibrary</code> main <code>705e2c653eee1d991c7313931c419e08f5088bcd</code> (initial Round-4 evidence commit <code>e136b354e7e2df50b61372d250574f009abc5e3d</code>). Publication receipt for the first Round-4 publication is recorded in both HANDOVER files; final editorial audit commit hashes are recorded in the campaign publication receipt.</p><p class="note">Snapshots, generated contexts, output trees, search databases and Nift caches are excluded from Git; acquisition manifests/checksums, compact benchmark/verification JSON, operational scripts and selected monitoring logs are retained. Experiment code is AGPL-3.0-or-later.</p></div>
 <div class="card"><h3>Key evidence files</h3><ul><li><code>openlibrary/evidence/census.json</code> — 115,143,338-record census and checksums; <code>docs/DATA-AND-RIGHTS.md</code> — snapshot provenance/rights</li><li><code>openlibrary/evidence/r3-*</code>, <code>openlibrary-agent/evidence/r3-*</code> — full faithful partition reports, high-memory certification, cancellation/resume and cleanup lifecycle</li><li><code>openlibrary-agent/evidence/r4/build-p*.json</code>, <code>verify-go-p*.json</code>, <code>sqlite-identity-p*.json</code>, <code>nift-mon-r4-*.jsonl</code>, <code>time-r4-*.txt</code> — Round-4 per-partition build, verification, SQLite identity, memory and stage timing evidence</li><li><code>evidence/r4/r4-sourcecheck.json</code>, <code>r4-linkcheck.json</code>, <code>r4-transfer-verify.json</code>, <code>r4-unified-tests.json</code>, <code>r4-search-baseline.json</code>, <code>r4-search-optimised-clean.json</code>, <code>r4-negative-controls.json</code> — full-catalogue identity, link, serving and search evidence</li><li><code>evidence/r4/batches-r4-p0-final-fix3.json</code> (canonical final; <code>batches-r4-p0-final.json</code> duplicates it), <code>targeted-r4-p0-final.json</code>, <code>e2e-r4-p0-final-fix3.json</code>, <code>r4-genuine-reconciliation.json</code>, <code>r4-oct-nov-diff.json</code>, <code>r4-oct-nov-distribution.json</code> — maintenance, bounded reconciliation and genuine monthly diff evidence; superseded pre-repair measurement files are identified in <code>evidence/r4/README.md</code></li><li><code>evidence/r4/r4-oct-nov-events-manifest.json</code> — retained 2.1 GB event-stream manifest: <strong>2,221,696,893 bytes</strong>, <strong>2,403,074 lines</strong>, SHA-256 <code>be18c18a3c38b893390e026260ffb45b7028ade7bf2e16dc44fd6ca336a21774</code> (stream kept outside Git in campaign <code>inputs/oct-nov-events.jsonl</code>)</li><li><code>evidence/r4/r4-benchmark-summary.md</code> — concise verified outreach/infographic summary with caveats; <code>r4-publication-validation.json</code> / <code>r4-browser-audit.json</code> — local build-validation diagnostic and four-viewport Playwright layout audit (zero overflow, zero chart clipping/overlaps, zero console/request errors)</li><li><code>tools/experiment/</code> — exact Round-4 operational scripts (partition task, backends/router, unified tests, search benchmark, reconciliation/repair and batching); <code>tools/prepare_go/</code> — strengthened Go prepare/apply/verify/sourcecheck/linkcheck tooling shared by both repositories</li><li><code>HANDOVER.md</code> in both repositories — reproduction commands, host lifecycle, costs, fixes and remaining limitations</li></ul></div>
 </div>
 <p class="note"><strong>Local lab publication validation audit:</strong> an initial local full-site build failed because the ignored <code>public/</code> worktree lacked static assets for concurrent campaigns, and <code>validate.py</code> consequently reported missing linked sites. After restoring those untracked deployment assets locally from <code>lab-public</code> (no tracked changes to other campaigns), <code>nift build --all</code> built 41/41 files and validation reported only the pre-existing LeftToSolve CSS/dark-scheme errors; there were zero Open Library errors. A Playwright audit at 1440/1024/390/320 px confirmed zero page horizontal overflow, zero chart-label clipping/overlaps, all local anchors valid and no failed requests; Open Library report fixes are recorded in the audit evidence. Published site bytes were verified live separately.</p>
