@@ -219,6 +219,11 @@
       "name": "benchmarks/task-runner-v425/",
       "title": "Nift v4.25 Task Runner \u2014 Nift Labs",
       "template": "templates/benchmarks/task-runner-v425/template.html"
+    },
+    {
+      "name": "sites/task-runners/",
+      "title": "Operation Silverback Pipeline \u2014 dependency-aware engineering for the agentic coding era",
+      "template": "templates/sites/task-runners/template.html"
     }
   ]
 }
