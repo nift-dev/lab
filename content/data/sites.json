@@ -414,7 +414,7 @@
     "name": "Operation Silverback Pipeline",
     "slug": "task-runners",
     "page": "sites/task-runners/",
-    "description": "Round 2: eight real open-source engineering workspaces migrated to Nift v4.25.0 task orchestration, with v2 fingerprints, exact test identities, 20-step semantic sessions, invalidation matrices, worker scaling, cache portability and hosted GitHub CI.",
+    "description": "Round 2.1 reconciled report: eight real engineering workspaces migrated to Nift v4.25.0, with v2 fingerprints, exact test identities (31,789 per variant), 20-step semantic sessions, resource/invalidation evidence, native baselines and hosted CI.",
     "category": "Task runner / engineering infrastructure",
     "status": "Results published",
     "upstream_framework": "Turbo / Nx / Bun / pnpm / pytest / Jest / Vitest / custom",
