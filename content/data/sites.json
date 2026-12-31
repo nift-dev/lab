@@ -130,7 +130,7 @@
     "name": "CERN scientific publication infrastructure",
     "slug": "cern",
     "page": "sites/cern/",
-    "description": "Operation Hadron Banana Round 4 “Accelerating the Collider”: corrected batch methodology, orjson/parallel Open Data preparation and maintenance, thin pre-rendered ROOT Reference publication, lazy-import ROOT web/CMS preparation, search semantics tests, v4.25 configs and honest remaining performance gaps.",
+    "description": "Operation Hadron Banana Round 6.1 “Final Report Reconciliation”: corrected units, serving extraction, targeted adaptive attribution, qualified corpus coverage and Rounds 2–6 cost; certified optimisations, search and Nift v4.25 task results retained with honest misses.",
     "category": "Migration / scientific publication infrastructure",
     "status": "Results published",
     "upstream_framework": "Doxygen · Jekyll · MkDocs · Invenio metadata",
