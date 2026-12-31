@@ -87,3 +87,21 @@ ul{margin:.5rem 0;padding-left:1.15rem;color:#d8d3c8}li{margin:.25rem 0}
 @media(max-width:760px){.mast .wrap{padding:.55rem .7rem}.mast nav{display:none}.wrap{width:min(100% - 1.2rem,1320px)}.grid-2,.grid-3,.two-col{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:minmax(90px,1fr) minmax(0,1.6fr);gap:.25rem .5rem}.bar-row .val{grid-column:2;text-align:right;margin-top:-.35rem}.kv{grid-template-columns:1fr}.kv dt{margin-top:.3rem}}
 @media(max-width:400px){.stats{grid-template-columns:1fr}section{padding:1.1rem 0}h1{font-size:1.85rem}.tag{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:1rem 0;align-items:stretch}
+.flow .stage{border:1px solid var(--line);background:var(--panel);padding:.75rem;min-width:0;position:relative}
+.flow .stage b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--amber);margin-bottom:.25rem}
+.flow .stage h4{margin:.1rem 0 .35rem;color:var(--lime);font-size:.76rem}
+.flow .stage p{font-size:.75rem;margin:0;color:var(--muted)}
+.flow .stage strong{color:#fff}
+.diagram-note{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin:.4rem 0 0}
+.pill{display:inline-block;font-family:var(--mono);font-size:.65rem;border:1px solid var(--line);padding:.05rem .35rem;margin:.1rem .15rem .1rem 0;color:var(--muted);white-space:nowrap}
+.kv.compact{font-size:.78rem}
+details{background:var(--panel);border:1px solid var(--line);padding:.6rem .8rem;margin:1rem 0}
+summary{cursor:pointer;font-family:var(--mono);font-size:.78rem;color:var(--lime)}
+details[open] summary{margin-bottom:.5rem}
+.small{font-size:.78rem;color:var(--muted)}
+.status-legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.status-legend .tag{white-space:normal}
+.arch .node p{overflow-wrap:anywhere}
+@media(max-width:1024px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
