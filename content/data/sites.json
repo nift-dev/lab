@@ -176,17 +176,17 @@
     "name": "Operation Imagineering",
     "slug": "disney",
     "page": "sites/disney/",
-    "description": "Nift Operation Imagineering Round 5.2 final certification: five ecosystems, ten migrations, 7,500 verified canonical pages, corrected ABBA benchmarks, v4.25 task orchestration and shared-cache evidence, OpenUSD 6,782 pages, verified parity and honest limits.",
+    "description": "Nift Operation Imagineering Round 9: engineering optimisation, Newton scheduling matrix, OpenUSD 50.56 s complete, Smithy4s/MaterialX improvements, 7,501 routes freshly certified, v4.25 task caching and honest target misses.",
     "category": "Migration / multi-ecosystem engineering campaign",
-    "status": "Final engineering report and certification published",
+    "status": "Round 9 engineering and fresh certification published",
     "upstream_framework": "Sphinx, Doxygen, Next.js/React, sbt/mdoc, Eleventy, CMake",
-    "page_count": 7500,
-    "corpus_label": "7,500 pages",
+    "page_count": 7501,
+    "corpus_label": "7,501 routes",
     "upstream_repo": null,
     "upstream_commit": null,
     "experiment_repo": "https://github.com/nift-experiments/newton-physics",
     "agent_repo": "https://github.com/nift-experiments/newton-physics-agent",
-    "date": "2026-12-30"
+    "date": "2026-12-31"
   },
   {
     "name": "OpenAI Agents SDK (TypeScript)",
