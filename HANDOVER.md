@@ -460,3 +460,14 @@ references, and `scripts/migration_inventory.py` passes. A fresh clean build of
 authoritative source reproduces the reconciled publication deterministically
 (settled incremental rebuild 0 pages). Final audit and receipt:
 `../v425-retrospective/reports/LAB_V425_PROVENANCE_RECONCILIATION.md`.
+
+## Evidence storage policy reconciliation and CI closure — 2027-01-01
+
+The Lab website exceeded the 11 MiB tracked-size policy because five report/evidence JSON files (11.56 MiB) remained in `content/`. They were classified and reconciled without changing benchmark values or report content:
+
+- Smithsonian `content/sites/smithsonian/data/{published,final}.json` (6.33 MB + 4.15 MB) moved byte-for-byte to `nift-experiments/lab-evidence` `sites/smithsonian/20261229-v424/` at commit `da23dddcf11aedf1dee6a0a7651210bbfae1b3cb`; `scripts/render_smithsonian.py` is the reproducible Lab generator and fetches/verifies them only when explicitly regenerating.
+- ACL `content/sites/acl-anthology/results.json` (371,658 bytes) moved byte-for-byte to `sites/acl-anthology/20261224-v420-r3/results.json` at the same evidence commit; `content/sites/acl-anthology/publication.json` is a bounded 13 KB rendering dataset containing the round-three subset used by `scripts/render_acl.py`.
+- v4.24 benchmark `content/benchmarks/data/v424-large-project.json` and `v424-targeted.json` were already present byte-identically in lab-evidence at pinned commit `ca0cc08a88cfccdb105c9faf58be8e76ff016786`; the Lab copies were removed. `v424-targeted-publication.json` is a bounded 175 KB rendering dataset; `render_v424_large.py` fetches the pinned full large-project evidence with checksum verification.
+- `scripts/evidence_sources.py` now provides verified single-file access with actionable missing/corrupt/wrong-revision errors. `content/data/evidence-sources.json` records all relocated paths, pinned commits and SHA-256 hashes.
+
+Ordinary Nift builds remain offline. Explicit report regeneration commands and the relocation manifest are documented in `docs/EVIDENCE-STORAGE.md`; local validation (`validate.py`, `migration_inventory.py`, `check_storage_policy.py`) passes under the unchanged limits. Final audit: `../v425-retrospective/reports/LAB_STORAGE_POLICY_RECONCILIATION.md`.

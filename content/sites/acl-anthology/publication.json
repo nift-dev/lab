@@ -1,0 +1,522 @@
+{
+  "schema": 1,
+  "slug": "acl-anthology",
+  "publication_dataset": true,
+  "description": "Deterministic bounded rendering dataset for the ACL Anthology round-three report. The complete historical results.json (rounds one to three and full verification evidence) is preserved in nift-experiments/lab-evidence.",
+  "source_full_evidence": {
+    "repo": "nift-experiments/lab-evidence",
+    "commit": "da23dddcf11aedf1dee6a0a7651210bbfae1b3cb",
+    "path": "sites/acl-anthology/20261224-v420-r3/results.json",
+    "sha256": "a26567fdc853f4da3e71d2c6f1fc3cbc65cd0640ee271dc4ac99a39cd0913bd9",
+    "original_lab_path": "content/sites/acl-anthology/results.json"
+  },
+  "round3": {
+    "host": {
+      "id": 114625411,
+      "type": "g6-standard-6",
+      "vcpu": 6,
+      "ram_gib": 16,
+      "region": "ap-southeast",
+      "label": "nift-acl-anthology-r3"
+    },
+    "baseline": {
+      "faithful": {
+        "prep_s": 390.1,
+        "prep_rss_gib": 1.88,
+        "nift_fresh_s": 93.31,
+        "nift_warm_s": 39.77,
+        "nift_noop_s": [
+          2.08,
+          2.19
+        ],
+        "prep_noop_s": 0.72
+      },
+      "agent": {
+        "prep_s": 320.53,
+        "prep_rss_gib": 1.98,
+        "nift_fresh_s": 72.67,
+        "nift_warm_s": 42.6,
+        "nift_noop_s": [
+          1.81,
+          2.16
+        ],
+        "prep_noop_s": 0.86
+      }
+    },
+    "final_full": {
+      "faithful": {
+        "full_prepare": {
+          "wall_s": 180.048,
+          "max_rss_kib": 1325980,
+          "rc": 0
+        },
+        "nift_fresh": {
+          "wall_s": 35.473,
+          "max_rss_kib": 357440,
+          "rc": 0
+        },
+        "nift_warm_full": {
+          "wall_s": 28.191,
+          "max_rss_kib": 280180,
+          "rc": 0
+        },
+        "noop": [
+          1.05,
+          0.966,
+          0.927
+        ],
+        "prep_noop": [
+          0.126,
+          0.099,
+          0.093
+        ],
+        "complete_publication_s": 215.521
+      },
+      "agent": {
+        "full_prepare": {
+          "wall_s": 173.214,
+          "max_rss_kib": 1325548,
+          "rc": 0
+        },
+        "nift_fresh": {
+          "wall_s": 35.663,
+          "max_rss_kib": 358692,
+          "rc": 0
+        },
+        "nift_warm_full": {
+          "wall_s": 27.756,
+          "max_rss_kib": 279332,
+          "rc": 0
+        },
+        "noop": [
+          1.427,
+          0.977,
+          0.881
+        ],
+        "prep_noop": [
+          0.158,
+          0.094,
+          0.098
+        ],
+        "complete_publication_s": 208.877
+      }
+    },
+    "incremental": {
+      "no_changes": {
+        "faithful": {
+          "prep": 0.09,
+          "nift": 1.27,
+          "total": 1.36,
+          "verified": true
+        },
+        "agent": {
+          "prep": 0.1,
+          "nift": 1.36,
+          "total": 1.45,
+          "verified": true
+        }
+      },
+      "title_edit": {
+        "faithful": {
+          "prep": 2.89,
+          "nift": 2.15,
+          "total": 5.05,
+          "verified": true
+        },
+        "agent": {
+          "prep": 3.04,
+          "nift": 2.24,
+          "total": 5.28,
+          "verified": true
+        }
+      },
+      "abstract_edit": {
+        "faithful": {
+          "prep": 2.47,
+          "nift": 2.23,
+          "total": 4.72,
+          "verified": true
+        },
+        "agent": {
+          "prep": 2.1,
+          "nift": 2.19,
+          "total": 4.29,
+          "verified": true
+        }
+      },
+      "10_paper_edits": {
+        "faithful": {
+          "prep": 3.18,
+          "nift": 2.33,
+          "total": 5.51,
+          "verified": true
+        },
+        "agent": {
+          "prep": 4.04,
+          "nift": 2.35,
+          "total": 6.39,
+          "verified": true
+        }
+      },
+      "100_paper_edits": {
+        "faithful": {
+          "prep": 4.42,
+          "nift": 2.26,
+          "total": 6.67,
+          "verified": true
+        },
+        "agent": {
+          "prep": 4.95,
+          "nift": 2.21,
+          "total": 7.16,
+          "verified": true
+        }
+      },
+      "author_edit": {
+        "faithful": {
+          "prep": 3.31,
+          "nift": 2.49,
+          "total": 5.8,
+          "verified": true
+        },
+        "agent": {
+          "prep": 3.35,
+          "nift": 2.61,
+          "total": 5.71,
+          "verified": true
+        }
+      },
+      "add_paper": {
+        "faithful": {
+          "prep": 4.89,
+          "nift": 3.04,
+          "total": 7.93,
+          "verified": true
+        },
+        "agent": {
+          "prep": 5.18,
+          "nift": 3.48,
+          "total": 8.87,
+          "verified": true
+        }
+      },
+      "remove_added_paper": {
+        "faithful": {
+          "prep": 4.7,
+          "nift": 3.08,
+          "total": 7.77,
+          "verified": true
+        },
+        "agent": {
+          "prep": 5.25,
+          "nift": 3.05,
+          "total": 8.3,
+          "verified": true
+        }
+      },
+      "volume_metadata_edit": {
+        "faithful": {
+          "prep": 3.01,
+          "nift": 2.31,
+          "total": 5.33,
+          "verified": true
+        },
+        "agent": {
+          "prep": 2.73,
+          "nift": 2.17,
+          "total": 4.91,
+          "verified": true
+        }
+      },
+      "shared_paper_template_edit": {
+        "faithful": {
+          "prep": 0.11,
+          "nift": 17.42,
+          "total": 17.53,
+          "verified": true
+        },
+        "agent": {
+          "prep": 0.13,
+          "nift": 18.41,
+          "total": 18.54,
+          "verified": true
+        }
+      },
+      "shared_page_template_edit": {
+        "faithful": {
+          "prep": 0.12,
+          "nift": 20.98,
+          "total": 21.09,
+          "verified": true
+        },
+        "agent": {
+          "prep": 0.16,
+          "nift": 34.8,
+          "total": 34.95,
+          "verified": true
+        }
+      },
+      "shared_stylesheet_edit": {
+        "faithful": {
+          "prep": 0.17,
+          "nift": 2.27,
+          "total": 2.44,
+          "verified": true
+        },
+        "agent": {
+          "prep": 0.1,
+          "nift": 1.92,
+          "total": 2.02,
+          "verified": true
+        }
+      }
+    },
+    "workflows": {
+      "deferred_title": {
+        "faithful": {
+          "deferred": {
+            "prep": 1.85,
+            "nift": 2.15,
+            "total": 4.0
+          },
+          "finalize_s": 3.34,
+          "verified": true
+        },
+        "agent": {
+          "deferred": {
+            "prep": 1.71,
+            "nift": 2.12,
+            "total": 3.83
+          },
+          "finalize_s": 3.54,
+          "verified": true
+        }
+      }
+    },
+    "route_verification": {
+      "faithful": {
+        "expected_routes": 300278,
+        "missing_routes": 0,
+        "missing_sample": [],
+        "extra_routes": 5,
+        "extra_sample": [
+          "/404/",
+          "/google1675cfdc3c492111/",
+          "/google8ff8feffd5c8f6ac/",
+          "/old/",
+          "/watermark/"
+        ],
+        "missing_author_ids": 0,
+        "alias_redirect_count": 3773,
+        "sample_page_checks": true,
+        "citation_bundles_present": true
+      },
+      "agent": {
+        "expected_routes": 300278,
+        "missing_routes": 0,
+        "missing_sample": [],
+        "extra_routes": 5,
+        "extra_sample": [
+          "/404/",
+          "/google1675cfdc3c492111/",
+          "/google8ff8feffd5c8f6ac/",
+          "/old/",
+          "/watermark/"
+        ],
+        "missing_author_ids": 0,
+        "alias_redirect_count": 3773,
+        "sample_page_checks": true,
+        "citation_bundles_present": true
+      }
+    },
+    "scaling": {
+      "faithful": {
+        "10000": {
+          "full_s": 2.06,
+          "full_rss_mib": 16.7,
+          "noop_s": 0.27,
+          "edit_s": 0.21,
+          "edit_rss_mib": 17.1,
+          "edit_verified": null
+        },
+        "50000": {
+          "full_s": 8.98,
+          "full_rss_mib": 51.4,
+          "noop_s": 0.17,
+          "edit_s": 0.21,
+          "edit_rss_mib": 32.8,
+          "edit_verified": null
+        },
+        "100000": {
+          "full_s": 12.84,
+          "full_rss_mib": 91.7,
+          "noop_s": 0.35,
+          "edit_s": 0.44,
+          "edit_rss_mib": 53.0,
+          "edit_verified": null
+        },
+        "200000": {
+          "full_s": 26.7,
+          "full_rss_mib": 168.4,
+          "noop_s": 0.76,
+          "edit_s": 1.03,
+          "edit_rss_mib": 97.2,
+          "edit_verified": null
+        }
+      },
+      "agent": {
+        "10000": {
+          "full_s": 1.57,
+          "full_rss_mib": 16.7,
+          "noop_s": 0.24,
+          "edit_s": 0.23,
+          "edit_rss_mib": 17.1,
+          "edit_verified": null
+        },
+        "50000": {
+          "full_s": 5.94,
+          "full_rss_mib": 50.2,
+          "noop_s": 0.21,
+          "edit_s": 0.25,
+          "edit_rss_mib": 32.5,
+          "edit_verified": null
+        },
+        "100000": {
+          "full_s": 10.28,
+          "full_rss_mib": 89.1,
+          "noop_s": 0.39,
+          "edit_s": 0.43,
+          "edit_rss_mib": 53.3,
+          "edit_verified": null
+        },
+        "200000": {
+          "full_s": 23.03,
+          "full_rss_mib": 168.6,
+          "noop_s": 0.79,
+          "edit_s": 0.95,
+          "edit_rss_mib": 96.8,
+          "edit_verified": null
+        }
+      }
+    },
+    "modes": {
+      "faithful": {
+        "modified": {
+          "no_changes": [
+            0.95,
+            1.05,
+            1.28
+          ],
+          "single_edit_s": 2.01,
+          "single_edit_verified": true,
+          "same_second_s": 1.26,
+          "same_second_verified": false,
+          "ten_edit_s": 1.39,
+          "shared_template_s": 12.39,
+          "shared_template_verified": true,
+          "missing_output_s": 1.87,
+          "missing_output_verified": true,
+          "relocation_s": 1.23,
+          "metadata_warmup_s": 29.24
+        },
+        "hybrid": {
+          "no_changes": [
+            21.2
+          ],
+          "single_edit_s": 13.38,
+          "single_edit_verified": true,
+          "same_second_s": 18.92,
+          "same_second_verified": true,
+          "ten_edit_s": 14.45,
+          "shared_template_s": 46.5,
+          "shared_template_verified": true,
+          "missing_output_s": 15.64,
+          "missing_output_verified": true,
+          "relocation_s": 14.26,
+          "metadata_warmup_s": 146.24
+        },
+        "hash": {
+          "no_changes": [
+            18.7
+          ],
+          "single_edit_s": 13.37,
+          "single_edit_verified": true,
+          "same_second_s": 15.07,
+          "same_second_verified": true,
+          "ten_edit_s": 14.97,
+          "shared_template_s": 47.01,
+          "shared_template_verified": true,
+          "missing_output_s": 15.13,
+          "missing_output_verified": true,
+          "relocation_s": 16.48,
+          "metadata_warmup_s": 60.4
+        }
+      },
+      "agent": {
+        "modified": {
+          "no_changes": [
+            1.16,
+            0.99,
+            1.11
+          ],
+          "single_edit_s": 1.37,
+          "single_edit_verified": true,
+          "same_second_s": 1.12,
+          "same_second_verified": false,
+          "ten_edit_s": 1.26,
+          "shared_template_s": 17.63,
+          "shared_template_verified": true,
+          "missing_output_s": 1.65,
+          "missing_output_verified": true,
+          "relocation_s": 1.31,
+          "metadata_warmup_s": 52.66
+        },
+        "hybrid": {
+          "no_changes": [
+            24.62
+          ],
+          "single_edit_s": 18.49,
+          "single_edit_verified": true,
+          "same_second_s": 13.27,
+          "same_second_verified": true,
+          "ten_edit_s": 13.22,
+          "shared_template_s": 48.31,
+          "shared_template_verified": true,
+          "missing_output_s": 14.78,
+          "missing_output_verified": true,
+          "relocation_s": 18.63,
+          "metadata_warmup_s": 67.72
+        },
+        "hash": {
+          "no_changes": [
+            17.34
+          ],
+          "single_edit_s": 14.63,
+          "single_edit_verified": true,
+          "same_second_s": 13.67,
+          "same_second_verified": true,
+          "ten_edit_s": 13.31,
+          "shared_template_s": 45.51,
+          "shared_template_verified": true,
+          "missing_output_s": 13.91,
+          "missing_output_verified": true,
+          "relocation_s": 17.14,
+          "metadata_warmup_s": 85.61
+        }
+      }
+    },
+    "hugo_history": {
+      "complete_s": 3069,
+      "hugo_s": 2747,
+      "hugo_rss_gib": 12.73,
+      "host": "round-two 16 GiB + 24 GiB swap; retained baseline"
+    },
+    "decisions": [
+      "optional-content:true with compact per-page JSON contexts injected per template and line-oriented tracked metadata",
+      "flat tracked outputs with nginx directory-to-flat rewrite; static/alias/section routes remain HTML shells",
+      "parallel authoritative full export, state parts, citation conversion and render; cached citation members and shards",
+      "incremental resolver cache, people resolver update, citation invalidation and deferred bundle workflow",
+      "fixed volume BibTeX abstract leak, people-name global scope, and incremental invalidation correctness bugs"
+    ]
+  }
+}

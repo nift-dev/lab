@@ -1,0 +1,5076 @@
+{
+  "schema": 1,
+  "publication_dataset": true,
+  "description": "Deterministic bounded rendering dataset for the v4.24 targeted-build website sections. The complete v4.24-targeted evidence (including the large-project comparison block) is preserved in nift-experiments/lab-evidence.",
+  "source_full_evidence": {
+    "repo": "nift-experiments/lab-evidence",
+    "commit": "ca0cc08a88cfccdb105c9faf58be8e76ff016786",
+    "path": "benchmarks/website-generator/20261229-v4240-allcore/v424-targeted.json",
+    "sha256": "79163722ecf3e850399684cfda467a7999541ab0162a2dfd7f45283440e3ef71",
+    "original_lab_path": "content/benchmarks/data/v424-targeted.json"
+  },
+  "meta": {
+    "nift_version": "4.24.0",
+    "binary_sha256": "43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92",
+    "archive_sha256": "704d397fd8b7c1a41c6f0eb39b211e19b94f6b0acac6b208bacb10f297f2e642",
+    "baseline_version": "4.23.0",
+    "baseline_binary_sha256": "0cc22a835dc22474f8b38bbfccf24e72a770856741715495fc9756d45088d2a9",
+    "baseline_v422_binary_sha256": "3e890ff16455873af590fdd774615d02642ab04fb7233887c93ab103f69d8f47",
+    "source_revision": "b1c5d875d00fba06e6851f54e579c109468250ec",
+    "date_local": "2026-12-29",
+    "campaign": "20261229-v4240-competitive-benchmark",
+    "hosts": {
+      "website": "g6-dedicated-4 (4 dedicated vCPU / 8 GiB, AMD EPYC 7713, Sydney)",
+      "special": "g6-dedicated-8 (8 dedicated vCPU / 16 GiB, AMD EPYC 7713, Sydney)",
+      "build": "g6-dedicated-4 (4 dedicated vCPU / 8 GiB, AMD EPYC 7713, Sydney)",
+      "large": "g6-dedicated-8 (8 dedicated vCPU / 16 GiB, AMD EPYC 7713, Sydney) + 1 TiB ext4 volume"
+    }
+  },
+  "website": {
+    "schema": 1,
+    "versions": {
+      "v4.22.0": {
+        "version": "Nift v4.22.0",
+        "sha256": "3e890ff16455873af590fdd774615d02642ab04fb7233887c93ab103f69d8f47"
+      },
+      "v4.23.0": {
+        "version": "Nift v4.23.0",
+        "sha256": "0cc22a835dc22474f8b38bbfccf24e72a770856741715495fc9756d45088d2a9"
+      },
+      "v4.24.0": {
+        "version": "Nift v4.24.0",
+        "sha256": "43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92"
+      }
+    },
+    "samples": 5,
+    "warmups": 1,
+    "notes": [
+      "Identical website-generator minimal fixtures per version; all-core, build-threads=-1; separate copies per version to avoid state-format interference; rotated measurement order.",
+      "Explicit targeted builds always rebuild the named target; multiple target uses root plus nine record pages."
+    ],
+    "fixtures": {
+      "100": {
+        "pages": 100,
+        "full_build": {
+          "v4.22.0": {
+            "wall_ms": 63.605812,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 100,
+            "peak_rss_kib": 8704,
+            "cpu_ms": 57.34,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.22.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 100,
+              "content_checked": 100
+            },
+            "stdout_tail": "📦 100 files built successfully\ntime taken: 0.060345 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.23.0": {
+            "wall_ms": 19.065858,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 100,
+            "peak_rss_kib": 8576,
+            "cpu_ms": 50.28,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.23.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 100,
+              "content_checked": 100
+            },
+            "stdout_tail": "📦 100 files built successfully\ntime taken: 0.015584 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.24.0": {
+            "wall_ms": 18.292001,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 100,
+            "peak_rss_kib": 8704,
+            "cpu_ms": 48.011,
+            "command": [
+              "/opt/campaign/tools/bin/nift",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 100,
+              "content_checked": 100
+            },
+            "stdout_tail": "📦 100 files built successfully\ntime taken: 0.015283 seconds\n",
+            "stderr_tail": ""
+          }
+        },
+        "operations": {
+          "targeted_no_change_record": {
+            "samples": [
+              {
+                "wall_ms": 6.623495,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.466,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003313 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.346439,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.326,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003285 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.380799,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.353,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003233 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.850909,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 4.89,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002961 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.002292,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.108,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003031 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.972511,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 5.042,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002972 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.952321,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.063,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002894 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.983331,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.046,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003044 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.893309,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 4.937,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00297 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.785497,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 4.885,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002863 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.081364,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.06,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003106 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.867329,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 4.968,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002937 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.819248,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 4.887,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00293 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.199556,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.285,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003036 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.169145,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.145,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003168 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.975981,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.076,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002894 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.313968,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.452,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003014 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.193796,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 5.355,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002987 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 5.975981,
+              "min_ms": 5.785497,
+              "max_ms": 6.313968,
+              "median_peak_rss_kib": 8192
+            }
+          },
+          "targeted_root": {
+            "samples": [
+              {
+                "wall_ms": 6.228606,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.313,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002977 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.474771,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.581,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003121 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.175256,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.258,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002989 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.117064,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.237,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002864 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.41493,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 5.479,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003116 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.975321,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.142,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002842 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.075303,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.064,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002928 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.230938,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.283,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002992 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.053973,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.183,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002898 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.89123,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.001,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002833 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.316658,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.433,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003049 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.073263,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 5.195,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002979 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.8854,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.017,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002796 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.277917,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.347,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003079 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.94228,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.118,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002869 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.241987,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.238,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003079 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.549142,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.613,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003168 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.299187,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.329,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003057 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 6.117064,
+              "min_ms": 5.8854,
+              "max_ms": 6.549142,
+              "median_peak_rss_kib": 8192
+            }
+          },
+          "multiple_targets_10": {
+            "samples": [
+              {
+                "wall_ms": 7.508632,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 10.825,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004097 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.923211,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.629,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004306 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.918721,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.74,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004494 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 8.273898,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 11.641,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004557 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.90908,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.939,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004412 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.601565,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.112,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004204 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.936561,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.408,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004284 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 8.404491,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 11.811,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004577 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 8.067634,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 11.555,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004538 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.587055,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 11.032,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.00421 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 8.108025,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.642,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004548 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.956271,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 11.24,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004412 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.549294,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 10.985,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004254 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.609645,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 10.843,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004119 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.657455,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8448,
+                "cpu_ms": 11.08,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004273 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.716877,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 10.854,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004286 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.990702,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 11.693,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004368 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 7.737948,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 11.139,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 100,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.004308 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 7.90908,
+              "min_ms": 7.549294,
+              "max_ms": 8.404491,
+              "median_peak_rss_kib": 8448
+            }
+          },
+          "targeted_after_content_change": {
+            "samples": [
+              {
+                "wall_ms": 6.32846,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.361,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 6.237228,
+                "marker": "TC-100-v4.22.0-0",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002998 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.678005,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.745,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 6.556483,
+                "marker": "TC-100-v4.23.0-0",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003129 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.281067,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.362,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 6.282538,
+                "marker": "TC-100-v4.24.0-0",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003053 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.226266,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.272,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 5.94483,
+                "marker": "TC-100-v4.24.0-1",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002996 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.463561,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.635,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.348329,
+                "marker": "TC-100-v4.23.0-1",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00308 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.108634,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.257,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.269277,
+                "marker": "TC-100-v4.22.0-1",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002951 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 5.983131,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.096,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.39785,
+                "marker": "TC-100-v4.22.0-2",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002877 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.518792,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.516,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.681266,
+                "marker": "TC-100-v4.23.0-2",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003272 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.586843,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.625,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.531843,
+                "marker": "TC-100-v4.24.0-2",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003146 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.477501,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.506,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.607485,
+                "marker": "TC-100-v4.24.0-3",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003108 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.739777,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.755,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.431761,
+                "marker": "TC-100-v4.23.0-3",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003229 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.534003,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.58,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.40368,
+                "marker": "TC-100-v4.22.0-3",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003174 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.340738,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8064,
+                "cpu_ms": 5.352,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.193775,
+                "marker": "TC-100-v4.22.0-4",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003089 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.689876,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.679,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.672156,
+                "marker": "TC-100-v4.23.0-4",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003287 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.458662,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.532,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.380359,
+                "marker": "TC-100-v4.24.0-4",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003112 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.215796,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8320,
+                "cpu_ms": 5.24,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 5.987822,
+                "marker": "TC-100-v4.24.0-5",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003003 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.85757,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.732,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 6.42196,
+                "marker": "TC-100-v4.23.0-5",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.003421 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 6.280768,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8192,
+                "cpu_ms": 5.422,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 5.838449,
+                "marker": "TC-100-v4.22.0-5",
+                "output_files": 100,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.002973 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 6.463561,
+              "min_ms": 5.983131,
+              "max_ms": 6.85757,
+              "median_peak_rss_kib": 8192
+            }
+          }
+        }
+      },
+      "1000": {
+        "pages": 1000,
+        "full_build": {
+          "v4.22.0": {
+            "wall_ms": 154.233382,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 1000,
+            "peak_rss_kib": 9472,
+            "cpu_ms": 514.426,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.22.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 1000,
+              "content_checked": 1000
+            },
+            "stdout_tail": "📦 1000 files built successfully\ntime taken: 0.150495 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.23.0": {
+            "wall_ms": 145.177357,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 1000,
+            "peak_rss_kib": 9472,
+            "cpu_ms": 501.663,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.23.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 1000,
+              "content_checked": 1000
+            },
+            "stdout_tail": "📦 1000 files built successfully\ntime taken: 0.141161 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.24.0": {
+            "wall_ms": 140.473313,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 1000,
+            "peak_rss_kib": 9088,
+            "cpu_ms": 484.373,
+            "command": [
+              "/opt/campaign/tools/bin/nift",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 1000,
+              "content_checked": 1000
+            },
+            "stdout_tail": "📦 1000 files built successfully\ntime taken: 0.136592 seconds\n",
+            "stderr_tail": ""
+          }
+        },
+        "operations": {
+          "targeted_no_change_record": {
+            "samples": [
+              {
+                "wall_ms": 16.24884,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 10.052,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.012763 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.249128,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.996,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007542 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.121595,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.816,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007563 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.310309,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.033,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007564 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.81946,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.628,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007331 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.586985,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.487,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007106 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.311989,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.268,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007054 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.974092,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.864,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007201 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.484013,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.315,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007191 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.8368,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.784,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007158 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.759748,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.588,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007213 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.756569,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.679,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007164 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.38954,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.306,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007123 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.241578,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.018,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007414 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.510825,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.535,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006916 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.599475,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.556,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007048 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.765789,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.664,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007069 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.583575,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.465,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006986 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 10.756569,
+              "min_ms": 10.311989,
+              "max_ms": 11.310309,
+              "median_peak_rss_kib": 8832
+            }
+          },
+          "targeted_root": {
+            "samples": [
+              {
+                "wall_ms": 10.444622,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.169,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007107 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.253628,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.1,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007342 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.180086,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.06,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006901 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.147036,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.115,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006945 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.84894,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.642,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007453 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.37503,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.154,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007103 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.874042,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.64,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007251 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.318699,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 10.192,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007485 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.078234,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.045,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006909 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.571095,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.553,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00696 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.449903,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.366,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007078 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.945863,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.735,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007221 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.34937,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 9.233,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007021 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.728317,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.72,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007038 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.100625,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 8.967,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006973 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.85331,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.855,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007257 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.421532,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.349,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007099 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.465142,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 9.306,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007111 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 10.465142,
+              "min_ms": 10.078234,
+              "max_ms": 11.318699,
+              "median_peak_rss_kib": 8832
+            }
+          },
+          "multiple_targets_10": {
+            "samples": [
+              {
+                "wall_ms": 11.447313,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 14.444,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008033 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.581655,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 15.251,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008231 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.523174,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 14.885,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008127 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.703358,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 15.02,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008132 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.438142,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 15.166,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008054 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.365971,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 16.143,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008746 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.510924,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 16.176,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.00871 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.668507,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 16.365,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008691 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.010774,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 15.535,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008588 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.649856,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 16.104,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.00888 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.513153,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 16.211,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008607 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.455352,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 15.997,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008634 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.27636,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 15.859,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008449 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.181827,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 15.955,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008365 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.769219,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 14.88,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008329 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 12.044645,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 15.605,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.00842 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.80197,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 15.683,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008298 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.926492,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 15.256,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 1000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.008461 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 12.181827,
+              "min_ms": 11.438142,
+              "max_ms": 12.668507,
+              "median_peak_rss_kib": 8832
+            }
+          },
+          "targeted_after_content_change": {
+            "samples": [
+              {
+                "wall_ms": 10.206427,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.196,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 10.429272,
+                "marker": "TC-1000-v4.22.0-0",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006957 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.101726,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.062,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 10.714987,
+                "marker": "TC-1000-v4.23.0-0",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007348 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 9.912481,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 8.971,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 10.795488,
+                "marker": "TC-1000-v4.24.0-0",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006814 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.452542,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.437,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 11.36791,
+                "marker": "TC-1000-v4.24.0-1",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007089 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.554524,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.571,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.685688,
+                "marker": "TC-1000-v4.23.0-1",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007162 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 11.207338,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 10.148,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.491072,
+                "marker": "TC-1000-v4.22.0-1",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00743 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.87466,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.776,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.581125,
+                "marker": "TC-1000-v4.22.0-2",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007236 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.412751,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.508,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 11.345161,
+                "marker": "TC-1000-v4.23.0-2",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00705 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.530564,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.545,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 11.078534,
+                "marker": "TC-1000-v4.24.0-2",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.0072 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.491683,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.211,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.658117,
+                "marker": "TC-1000-v4.24.0-3",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007205 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.868061,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.495,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.85448,
+                "marker": "TC-1000-v4.23.0-3",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007434 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.244658,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8704,
+                "cpu_ms": 9.202,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.408292,
+                "marker": "TC-1000-v4.22.0-3",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007028 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.541394,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.607,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.127406,
+                "marker": "TC-1000-v4.22.0-4",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006973 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.752648,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.812,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.523674,
+                "marker": "TC-1000-v4.23.0-4",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007068 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.151196,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.182,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.265688,
+                "marker": "TC-1000-v4.24.0-4",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006818 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.472112,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8832,
+                "cpu_ms": 9.456,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.573734,
+                "marker": "TC-1000-v4.24.0-5",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.00693 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 10.80145,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8960,
+                "cpu_ms": 9.838,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.35177,
+                "marker": "TC-1000-v4.23.0-5",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.007033 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 9.895841,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 8576,
+                "cpu_ms": 8.953,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 10.33271,
+                "marker": "TC-1000-v4.22.0-5",
+                "output_files": 1000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.006582 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 10.530564,
+              "min_ms": 9.895841,
+              "max_ms": 11.207338,
+              "median_peak_rss_kib": 8832
+            }
+          }
+        }
+      },
+      "10000": {
+        "pages": 10000,
+        "full_build": {
+          "v4.22.0": {
+            "wall_ms": 1423.245142,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 10000,
+            "peak_rss_kib": 14244,
+            "cpu_ms": 4981.925,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.22.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 10000,
+              "content_checked": 10000
+            },
+            "stdout_tail": "📦 10000 files built successfully\ntime taken: 1.41903 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.23.0": {
+            "wall_ms": 1544.392776,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 10000,
+            "peak_rss_kib": 15276,
+            "cpu_ms": 5267.161,
+            "command": [
+              "/opt/campaign/tools/bin/nift-4.23.0",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 10000,
+              "content_checked": 10000
+            },
+            "stdout_tail": "📦 10000 files built successfully\ntime taken: 1.539832 seconds\n",
+            "stderr_tail": ""
+          },
+          "v4.24.0": {
+            "wall_ms": 1436.41594,
+            "timeout": false,
+            "exit_code": 0,
+            "built": 10000,
+            "peak_rss_kib": 11624,
+            "cpu_ms": 4954.662,
+            "command": [
+              "/opt/campaign/tools/bin/nift",
+              "build",
+              "--all"
+            ],
+            "validation": {
+              "routes": 10000,
+              "content_checked": 10000
+            },
+            "stdout_tail": "📦 10000 files built successfully\ntime taken: 1.432583 seconds\n",
+            "stderr_tail": ""
+          }
+        },
+        "operations": {
+          "targeted_no_change_record": {
+            "samples": [
+              {
+                "wall_ms": 61.265423,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 52.641,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.057815 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.047896,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10796,
+                "cpu_ms": 52.731,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05042 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 52.348032,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 50.653,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.04873 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.239417,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 52.991,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050685 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.521916,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 53.023,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050719 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.458117,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 53.118,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05392 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.985017,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 54.831,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052071 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.72864,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 52.558,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049885 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.788341,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 54.568,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05186 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.635018,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 55.349,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052887 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.071688,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 52.579,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050491 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.512581,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10408,
+                "cpu_ms": 52.129,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049907 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.232352,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 52.016,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049601 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.487402,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10796,
+                "cpu_ms": 52.275,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049895 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.171455,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 51.838,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049609 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.184744,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 52.062,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049729 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.336814,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 53.179,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050611 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 62.574898,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.133,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05906 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 54.239417,
+              "min_ms": 53.171455,
+              "max_ms": 62.574898,
+              "median_peak_rss_kib": 10664
+            }
+          },
+          "targeted_root": {
+            "samples": [
+              {
+                "wall_ms": 53.219245,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 52.09,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049906 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.968038,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 52.677,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050338 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.718373,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.137,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05205 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.818127,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 55.57,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052928 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.594945,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10408,
+                "cpu_ms": 52.923,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05277 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.140738,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 53.902,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051283 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.414434,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 53.24,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050697 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.335772,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 55.884,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052977 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.97197,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.943,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.053069 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 60.118718,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 54.516,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.056154 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.657039,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 52.332,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050128 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.733468,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 54.451,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051779 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.989569,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 55.473,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.053084 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.608074,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10408,
+                "cpu_ms": 53.618,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.053985 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.860327,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 52.5,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05032 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.568651,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 52.248,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050117 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.032839,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 55.629,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.05311 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.410546,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 54.05,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051771 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 56.594945,
+              "min_ms": 53.568651,
+              "max_ms": 60.118718,
+              "median_peak_rss_kib": 10536
+            }
+          },
+          "multiple_targets_10": {
+            "samples": [
+              {
+                "wall_ms": 58.159324,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 62.232,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.054121 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 63.781888,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10280,
+                "cpu_ms": 68.396,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.059882 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 67.924915,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 71.936,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.063737 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.312363,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 59.824,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052316 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.053837,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 60.189,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052057 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.101651,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 60.79,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.053185 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 57.774249,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 61.594,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.053777 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.958887,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 60.359,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052058 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.642824,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10672,
+                "cpu_ms": 60.314,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052807 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.43984,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 60.074,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052618 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 59.46266,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 63.822,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.054911 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 58.477365,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 11052,
+                "cpu_ms": 62.586,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.054294 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 48.295601,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10544,
+                "cpu_ms": 51.795,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.045102 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.761203,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 60.628,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.052787 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.612164,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 56.96,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.0504 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.519292,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 58.057,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.051113 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.314675,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10672,
+                "cpu_ms": 59.171,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.051809 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.313549,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 10,
+                "peak_rss_kib": 10416,
+                "cpu_ms": 57.734,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "/",
+                  "page-1",
+                  "page-2",
+                  "page-3",
+                  "page-4",
+                  "page-5",
+                  "page-6",
+                  "page-7",
+                  "page-8",
+                  "page-9"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "output_files": 10000,
+                "stdout_tail": "📦 all 10 specified files built successfully\ntime taken: 0.050911 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 56.312363,
+              "min_ms": 48.295601,
+              "max_ms": 59.46266,
+              "median_peak_rss_kib": 10540
+            }
+          },
+          "targeted_after_content_change": {
+            "samples": [
+              {
+                "wall_ms": 53.104793,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 51.859,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 53.476337,
+                "marker": "TC-10000-v4.22.0-0",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049768 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.719375,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10672,
+                "cpu_ms": 52.447,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 55.560091,
+                "marker": "TC-10000-v4.23.0-0",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050226 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.460736,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.231,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 0,
+                "warmup": true,
+                "correct": true,
+                "restore_ms": 53.469365,
+                "marker": "TC-10000-v4.24.0-0",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051801 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.109175,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 53.792,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.960242,
+                "marker": "TC-10000-v4.24.0-1",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051498 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.377781,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10796,
+                "cpu_ms": 54.091,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 55.671041,
+                "marker": "TC-10000-v4.23.0-1",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051613 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.502958,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 53.287,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 1,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.258095,
+                "marker": "TC-10000-v4.22.0-1",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050637 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.880947,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 52.576,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.283459,
+                "marker": "TC-10000-v4.22.0-2",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050331 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.754519,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.421,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.488015,
+                "marker": "TC-10000-v4.23.0-2",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052068 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.435272,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 53.489,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 2,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.444788,
+                "marker": "TC-10000-v4.24.0-2",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051766 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 53.076318,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 51.792,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.801915,
+                "marker": "TC-10000-v4.24.0-3",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.049485 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 56.334809,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 54.951,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.779151,
+                "marker": "TC-10000-v4.23.0-3",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.052443 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.047589,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 52.836,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 3,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.280095,
+                "marker": "TC-10000-v4.22.0-3",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050608 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.346628,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 54.043,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.950928,
+                "marker": "TC-10000-v4.22.0-4",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051675 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.342381,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10536,
+                "cpu_ms": 52.93,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.964325,
+                "marker": "TC-10000-v4.23.0-4",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050551 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 55.109748,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10540,
+                "cpu_ms": 53.885,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 4,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 63.846168,
+                "marker": "TC-10000-v4.24.0-4",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.051345 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 60.991307,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10668,
+                "cpu_ms": 59.576,
+                "command": [
+                  "/opt/campaign/tools/bin/nift",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 55.503796,
+                "marker": "TC-10000-v4.24.0-5",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.057056 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.711841,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10664,
+                "cpu_ms": 53.21,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.23.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 54.871076,
+                "marker": "TC-10000-v4.23.0-5",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050931 seconds\n",
+                "stderr_tail": ""
+              },
+              {
+                "wall_ms": 54.498647,
+                "timeout": false,
+                "exit_code": 0,
+                "built": 1,
+                "peak_rss_kib": 10412,
+                "cpu_ms": 53.24,
+                "command": [
+                  "/opt/campaign/tools/bin/nift-4.22.0",
+                  "build",
+                  "page-1"
+                ],
+                "round": 5,
+                "warmup": false,
+                "correct": true,
+                "restore_ms": 53.859509,
+                "marker": "TC-10000-v4.22.0-5",
+                "output_files": 10000,
+                "stdout_tail": "📦 all 1 specified files built successfully\ntime taken: 0.050748 seconds\n",
+                "stderr_tail": ""
+              }
+            ],
+            "summary": {
+              "samples": 15,
+              "median_ms": 55.109175,
+              "min_ms": 53.076318,
+              "max_ms": 60.991307,
+              "median_peak_rss_kib": 10540
+            }
+          }
+        }
+      }
+    }
+  }
+}

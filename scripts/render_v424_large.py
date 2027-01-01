@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render v4.24 large-project scaling, targeted scaling, tracking and metadata sections."""
 from render_v424_common import *
+from evidence_sources import fetch_file, EvidenceError
 import json, statistics, re
 
 def val(d,*ks):
@@ -23,9 +24,16 @@ def mib_kib(x): return '—' if x is None else f'{x/1024:,.1f}'
 def mib_bytes(x): return '—' if x is None else f'{x/1048576:,.1f}'
 
 def render():
-    f=DATA/'v424-large-project.json'
-    if not f.exists(): print('missing',f); return ''
-    d=json.loads(f.read_text()); track=d.get('tracking',{}); glob=d.get('global',{})
+    try:
+        f=fetch_file('content/benchmarks/data/v424-large-project.json')
+        d=json.loads(f.read_text())
+    except EvidenceError as e:
+        raise SystemExit(f'v4.24 large-project report regeneration failed: {e}; no page was written.')
+    except Exception as e:
+        raise SystemExit(f'v4.24 large-project report regeneration failed: invalid evidence JSON: {e}; no page was written.')
+    if not isinstance(d.get('tracking'),dict) or not isinstance(d.get('global'),dict) or not d['tracking'] or not d['global']:
+        raise SystemExit('v4.24 large-project report regeneration failed: evidence is missing required tracking/global publication data; no page was written.')
+    track=d['tracking']; glob=d['global']
     body='<p>Large-project measurements use the official v4.22.0, v4.23.0 and v4.24.0 Linux artifacts on one dedicated Sydney <code>g6-dedicated-8</code> Linode (8 dedicated vCPUs, 16 GiB RAM, AMD EPYC 7713) with a 1 TiB ext4 volume (134M inodes), Ubuntu 24.04.5, kernel 6.8.0-155-generic. This dedicated-CPU host is not the shared-CPU host of the v4.23 series, so same-campaign same-host v4.23/v4.24 comparisons are the controlled comparison; earlier v4.22/v4.23 values remain historical context. Tracking registries are synthetic tracked-entry states from 100,000 to 10,000,000 entries. Global/targeted fixtures are synthetic NHM-shaped flat layouts and Smithsonian-shaped 256-shard layouts with content, shared partials/record templates and generated outputs. These controlled synthetic results are distinct from real-world migration reports; no migration repository was modified.</p>'
     # ---- tracking ----
     scales=sorted([int(k) for k in track],key=int)

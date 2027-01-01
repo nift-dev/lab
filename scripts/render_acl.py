@@ -3,7 +3,17 @@ from pathlib import Path
 import json, html
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / 'content/sites/acl-anthology'
-d = json.loads((D / 'results.json').read_text())
+PUBLICATION = D / 'publication.json'
+if not PUBLICATION.exists():
+    raise SystemExit(f'ACL report regeneration failed: missing bounded publication data {PUBLICATION}; no page was written.')
+d = json.loads(PUBLICATION.read_text())
+missing = [key for key in ('round3',) if key not in d]
+required_r3 = ('final_full', 'incremental', 'workflows', 'route_verification', 'scaling', 'modes')
+missing_r3 = [key for key in required_r3 if not isinstance(d.get('round3'), dict) or key not in d['round3']]
+if missing or missing_r3:
+    raise SystemExit(
+        'ACL report regeneration failed: bounded publication data is incomplete '
+        f'(missing top-level={missing}, round3={missing_r3}); no page was written.')
 pub = json.loads((D / 'published.json').read_text())
 r3 = d['round3']
 M = pub['measured_commits']

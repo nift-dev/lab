@@ -1,6 +1,6 @@
 {
   "evidence_repo": "nift-experiments/lab-evidence",
-  "evidence_commit": "ca0cc08a88cfccdb105c9faf58be8e76ff016786",
+  "evidence_commit": "da23dddcf11aedf1dee6a0a7651210bbfae1b3cb",
   "files": {
     "public/benchmarks/evidence/README.md": {
       "repo": "nift-experiments/lab-evidence",
@@ -5703,6 +5703,27 @@
       "path": "benchmarks/cancellation/20261229-v4240/v424-cancellation.json",
       "sha256": "97d7d2f745994f7d0c10d6b800e00dec59ca32c93a1864a16ee31311687b2952",
       "origin_sha256": "97d7d2f745994f7d0c10d6b800e00dec59ca32c93a1864a16ee31311687b2952"
+    },
+    "content/sites/acl-anthology/results.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "da23dddcf11aedf1dee6a0a7651210bbfae1b3cb",
+      "path": "sites/acl-anthology/20261224-v420-r3/results.json",
+      "sha256": "a26567fdc853f4da3e71d2c6f1fc3cbc65cd0640ee271dc4ac99a39cd0913bd9",
+      "origin_sha256": "a26567fdc853f4da3e71d2c6f1fc3cbc65cd0640ee271dc4ac99a39cd0913bd9"
+    },
+    "content/sites/smithsonian/data/published.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "da23dddcf11aedf1dee6a0a7651210bbfae1b3cb",
+      "path": "sites/smithsonian/20261229-v424/published.json",
+      "sha256": "34fda67b9452dc4733d6b09ccb0076cd6dbe8990d80b6b4ad413d32da3e631bf",
+      "origin_sha256": "34fda67b9452dc4733d6b09ccb0076cd6dbe8990d80b6b4ad413d32da3e631bf"
+    },
+    "content/sites/smithsonian/data/final.json": {
+      "repo": "nift-experiments/lab-evidence",
+      "commit": "da23dddcf11aedf1dee6a0a7651210bbfae1b3cb",
+      "path": "sites/smithsonian/20261229-v424/final.json",
+      "sha256": "cf1405d7feb984886f33e41ce9ad08f1d336a179b9e73a031c58ad47b6930dc7",
+      "origin_sha256": "cf1405d7feb984886f33e41ce9ad08f1d336a179b9e73a031c58ad47b6930dc7"
     }
   }
 }

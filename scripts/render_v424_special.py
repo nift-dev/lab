@@ -213,10 +213,15 @@ def render_cancellation():
     return section('cancellation-v424','v4.24 / cancellation and resumable recovery','Cooperative cancellation preserves completed work.',body)
 
 def render_targeted_website():
-    f=DATA/'v424-targeted.json'
-    if not f.exists(): print('missing',f); return ''
-    d=json.loads(f.read_text()); web=d.get('website') or {}; fixtures=web.get('fixtures',{})
-    if not fixtures: return ''
+    f=DATA/'v424-targeted-publication.json'
+    if not f.exists():
+        raise SystemExit(f'v4.24 targeted-website report regeneration failed: missing bounded publication data {f}; no page was written.')
+    try:
+        d=json.loads(f.read_text()); web=d.get('website') or {}; fixtures=web.get('fixtures',{})
+    except Exception as e:
+        raise SystemExit(f'v4.24 targeted-website report regeneration failed: invalid bounded publication JSON: {e}; no page was written.')
+    if not fixtures:
+        raise SystemExit('v4.24 targeted-website report regeneration failed: bounded publication data is missing website fixture data; no page was written.')
     meta=d.get('meta',{})
     body='<p>Direct same-host comparison of official v4.22.0, v4.23.0 and v4.24.0 on identical website-generator minimal fixtures (100, 1,000 and 10,000 pages). Each version used its own built copy to avoid state-format interference; measurement order rotated across samples; five measured samples plus one warm-up per cell. All runs used the dedicated 4-vCPU/8-GiB host, all four vCPUs and <code>build-threads=-1</code>. Every targeted operation verified route/content correctness, unchanged unrelated output, and output equality with a full rebuild. Root-page targeting uses <code>nift build /</code>; multiple targets uses the root plus nine record pages.</p>'
     # Samples are retained per operation with the command path identifying the official version.
