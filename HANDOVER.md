@@ -428,3 +428,35 @@ US$2.03. Limitations include dedicated-CPU host change, content-only synthetic
 large fixtures, historical v4.22 global values, single 10M v4.24 full
 observation, retained v4.23 cross-machine evidence and higher cancellation
 resume memory. No Nift core code was changed. Published source commit `fedcf787f04565520f22300aa07be903af2701f5` (receipt commit follows) on `origin/methodology-2026`; deployment commit `470cb3805264c2df2b7bf5962cf4d5c03c8fbca2` on `origin/main`. Live pages, new assets and pinned evidence links verified HTTP 200 with exact local/deployed hashes; 1440/390/320 px browser checks found no page-level horizontal overflow, failed images/links or chart overlap/clipping.
+
+## Nift v4.25 provenance reconciliation and LeftToSolve validation resolution — 2027-01-01
+
+Final closure of the Lab v4.25 release-provenance reconciliation. Retrospective
+certification workflow `53061479354` (`Test integrity guards`, clean Linux
+test-all) completed successfully on released source revision
+`a1e63417ec7346b7bb0caa17d5210bd1f6d9a147`; all mandatory retrospective
+release-guard workflows completed successfully. Genuine limitations remain
+documented (published GitHub Linux v4.25.0 executable requires x86-64-v3 while
+the original certified executable and Snap amd64 retain baseline compatibility;
+no fix was applied to v4.25.0).
+
+Report updates: Operation Silverback Pipeline retains separate dedicated-host
+(`505eecf1…`) and hosted-CI (`2c50eeaf…`) executable provenance with the
+retrospective explanation consolidated under methodology/limitations; CERN
+states the retained-evidence provenance boundary honestly (Rounds 5–6 used
+v4.25.0 `/root/nift425` but no retained executable SHA-256 exists; earlier
+ROUND4 tarball/binary mislabelling noted); the v4.25 Task Runner benchmark
+retains its original certified checksum and adds the qualified retrospective
+comparison; Operation Imagineering remains correct with public executable
+identity and compatibility limitation. Historical evidence and benchmark
+numbers/graphs are preserved.
+
+LeftToSolve validation: `public/sites/lefttosolve/assets/report.css` (maintained
+in the publication branch) and the source report template/hero SVG were updated
+to a dark-only, non-blue warm charcoal/olive/sage palette with explicit
+`color-scheme:dark`; the report's text, tables, chart values and layout remain
+unchanged. `scripts/validate.py` now passes all 47 HTML pages and local
+references, and `scripts/migration_inventory.py` passes. A fresh clean build of
+authoritative source reproduces the reconciled publication deterministically
+(settled incremental rebuild 0 pages). Final audit and receipt:
+`../v425-retrospective/reports/LAB_V425_PROVENANCE_RECONCILIATION.md`.
